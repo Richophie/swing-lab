@@ -85,6 +85,9 @@ main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-righ
 .block{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);margin-top:12px;overflow:hidden}
 .h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:22px 22px 4px;min-height:44px}
 .h h2{margin:0;font-size:var(--fs-title);font-weight:700;letter-spacing:-.035em}
+.seg{display:flex;gap:2px;background:var(--fill);border-radius:10px;padding:2px;flex:none}
+.sc{font-size:12.5px;font-weight:600;color:var(--t3);padding:0 10px;height:30px;border-radius:8px;transition:background .15s,color .15s}
+.sc.on{background:var(--surface);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .h .aside{font-size:var(--fs-sub);color:var(--t3);font-weight:500}
 .caption{font-size:var(--fs-sub);color:var(--t3)}
 
@@ -402,10 +405,12 @@ function todo(items,ctx){
     ${ctx.notice?`<div class="notice ${ctx.noticeTone||""}">${ctx.noticeIcon||I.info}<span>${ctx.notice}</span></div>`:""}
     ${groups||`<div class="empty${ctx.emptyWhy?"":" compact"}">${EMPTY_ART}<b>오늘은 할 일이 없어요</b>${ctx.emptyWhy?`<span>${ctx.emptyWhy}</span>`:""}</div>`}</section>`;
 }
-let ROWS=[];
+let ROWS=[],SORT="";try{SORT=localStorage.getItem("sort")||""}catch(e){}
+const SORTS=[["","기본"],["ret","수익률순"],["name","이름순"]];
 function holdings(m,emptyText){
   if(!ROWS.length)return"";
-  return `<section class="block" aria-label="보유 종목"><div class="h"><h2>보유 종목</h2><span class="aside">눌러서 자세히</span></div>
+  if(SORT==="ret")ROWS.sort((a,b)=>(b.ret??-9)-(a.ret??-9));else if(SORT==="name")ROWS.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
+  return `<section class="block" aria-label="보유 종목"><div class="h"><h2>보유 종목</h2>${ROWS.length>1?`<div class="seg" role="group" aria-label="보유 종목 정렬">${SORTS.map(([k,t])=>`<button class="sc${SORT===k?" on":""}" data-sort="${k}" aria-pressed="${SORT===k}">${t}</button>`).join("")}</div>`:`<span class="aside">눌러서 자세히</span>`}</div>
    ${ROWS.length?`<div class="list">${ROWS.map((o,i)=>`<button class="row" data-i="${i}" aria-label="${esc(o.name)} 상세 보기">${avatar(o.name,o.code,o.day,o.hold)}
      <div class="mid"><div class="nm">${esc(o.name)}</div><div class="sb"><span class="chip c-${o.near?"soon":o.k}">${o.near?"손절 근접":CHIP[o.k]}</span><span>${o.sub}</span></div></div>
      ${spark(o.spark,o.base)}
@@ -526,6 +531,7 @@ function render(anim){
   $("#app").innerHTML=`<div class="view">${banner}${TAB==="kr"?viewKR(DATA.kr):viewUS(DATA.us)}<p class="foot">연습용 가상매매예요. 실제 주문은 나가지 않아요.<br>시세는 네이버·야후 기준이며 몇 분 늦을 수 있어요.</p></div>`;
   $("#app").setAttribute("aria-busy","false");
   document.querySelectorAll(".row[data-i]").forEach(b=>b.onclick=()=>openSheet(ROWS[+b.dataset.i]));
+  document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{if(SORT===b.dataset.sort)return;SORT=b.dataset.sort;try{localStorage.setItem("sort",SORT)}catch(e){};render(false);});
   document.querySelectorAll("button.it[data-c]").forEach(b=>b.onclick=()=>{const o=ROWS.find(r=>r.code===b.dataset.c);if(o)openSheet(o);});
   const io=$("#introOk");if(io)io.onclick=()=>{INTRO=false;try{localStorage.setItem("intro","1")}catch(e){};const el=$(".intro");el.style.transition="opacity .25s,transform .25s";el.style.opacity=0;el.style.transform="scale(.97)";setTimeout(()=>render(false),250);};
   document.querySelectorAll(".acc>button").forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});
