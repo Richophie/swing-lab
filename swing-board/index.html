@@ -162,6 +162,10 @@ main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-righ
 .wb{display:flex;gap:3px;height:8px;margin:10px 0 6px}
 .wb i{background:var(--up);border-radius:4px}.wb em{background:var(--down);border-radius:4px}
 .wl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}
+.cum{grid-column:1/-1;background:var(--surface2);border-radius:18px;padding:14px 16px 12px}
+.cum .wh b{font-size:15px;font-weight:750;letter-spacing:-.02em}
+.cumc{margin:10px -4px 2px}.cumc svg{display:block;width:100%;height:56px;overflow:visible}
+.cum .wl{font-weight:500;color:var(--t3)}
 .wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .wc{font-size:12.5px;color:var(--t3);font-weight:500}.wc b{color:var(--t1);font-weight:700}
 .wb{background:var(--fill);border-radius:4px}
@@ -417,11 +421,14 @@ function holdings(m,emptyText){
      <div class="rt tnum"><div class="p">${m==="kr"?won(o.price):usd(o.price)}</div><div class="r ${cls(o.ret)}">${pct(o.ret,1)}</div></div></button>`).join("")}</div>`
    :`<div class="empty">${EMPTY_ART}<b>보유 종목이 없어요</b><span>${emptyText}</span></div>`}</section>`;
 }
-function perf(s,costNote){
-  if(!s||!s.n)return"";const wn=Math.round(s.win*s.n),w=Math.round(wn/s.n*100);
+function perf(s,costNote,cum){
+  if(!s||!s.n)return"";
+  /* cum: {rets:[판 순서대로 수익률], m} → 한 번에 같은 금액씩 샀다고 할 때 누적 손익 미니 그래프 */
+  let cumH="";if(cum&&cum.rets.length>=3){const u=UNIT[cum.m],f=cum.m==="kr"?wonS:usdS;let a=0;const v=[0,...cum.rets.map(r=>a+=u*(r||0))];
+    cumH=`<div class="cum"><div class="wh"><span class="caption" style="font-weight:600">${cum.m==="kr"?"100만 원씩":"1,000달러씩"} 샀다면 누적</span><b class="tnum ${cls(a)}">${f(a)}</b></div><div class="cumc">${area(v,{w:300,h:56,base:0,label:"판 순서대로 쌓은 손익"})}</div><div class="wl caption"><span>첫 거래</span><span>최근</span></div></div>`;}const wn=Math.round(s.win*s.n),w=Math.round(wn/s.n*100);
   return `<section class="block" aria-label="지금까지 성적"><div class="h"><h2>지금까지 성적</h2><span class="aside">${costNote}</span></div>
    <div class="perf tnum"><div class="pc"><span>판 횟수</span><b>${s.n}번</b></div><div class="pc"><span>한 번 평균</span><b class="${cls(s.avg)}">${pct(s.avg,2)}</b></div>
-   <div class="winbar"><div class="wh"><span class="caption" style="font-weight:600">수익 낸 비율</span><span class="wc">${s.n}번 중 <b>${wn}번</b> 수익</span></div><div class="wb">${wn?`<i style="flex:${wn}"></i>`:""}${s.n-wn?`<em style="flex:${s.n-wn}"></em>`:""}</div><div class="wl"><span class="up">▲ 수익 ${wn}번 · ${w}%</span><span class="down">▼ 손실 ${s.n-wn}번 · ${100-w}%</span></div></div></div></section>`;
+   <div class="winbar"><div class="wh"><span class="caption" style="font-weight:600">수익 낸 비율</span><span class="wc">${s.n}번 중 <b>${wn}번</b> 수익</span></div><div class="wb">${wn?`<i style="flex:${wn}"></i>`:""}${s.n-wn?`<em style="flex:${s.n-wn}"></em>`:""}</div><div class="wl"><span class="up">▲ 수익 ${wn}번 · ${w}%</span><span class="down">▼ 손실 ${s.n-wn}번 · ${100-w}%</span></div></div>${cumH}</div></section>`;
 }
 const acc=(t,inner)=>`<div class="acc"><button aria-expanded="false">${t}${I.caret}</button><div class="body"><div>${inner}</div></div></div>`;
 const sold=rows=>`<div class="mini">${rows.map(r=>`<div class="row">${avatar(r.name,r.code,1,1)}<div class="mid"><div class="nm">${esc(r.name)}</div><div class="sb">${mdS(r.d0)} → ${mdS(r.d1)} · ${esc(r.why)}</div></div><div class="rt tnum"><div class="p ${cls(r.ret)}">${pct(r.ret,1)}</div></div></div>`).join("")}</div>`;
@@ -448,7 +455,7 @@ function viewKR(k){
     notice:k.regime?(down?"코스피가 약한 날이라 새로 사지 않고 쉬어요.":"코스피 흐름이 좋아서 새로 살 수 있는 날이에요."):"평일 오후 3시쯤 추천이 나와요. 산 지 5거래일째 팔고, 7% 떨어지면 먼저 팔아요.",noticeTone:k.regime?(down?"bad":"good"):"",noticeIcon:k.regime?(down?I.rain:I.sun):"",
     emptyWhy:down?"":"새 추천이 나오면 여기에 할 일이 생겨요"});
   h+=holdings("kr","11월 16일(월) 오후 3시부터 새 방식으로 추천해요");
-  h+=perf(k.stats,"수수료·세금 0.25% 반영");
+  h+=perf(k.stats,"수수료·세금 0.25% 반영",{m:"kr",rets:(k.closed||[]).slice().sort((a,b)=>String(a.exit_date).localeCompare(String(b.exit_date))).map(c=>c.ret_net)});
   let a="";
   if((k.closed||[]).length)a+=acc("최근에 판 종목",sold(k.closed.slice(0,15).map(c=>({name:c.name,code:c.code,d0:c.date,d1:c.exit_date,why:/손절/.test(c.reason||"")?"손절":"기간 끝",ret:c.ret_net}))));
   a+=acc("종목은 이렇게 골라요",`<ol class="steps"><li>요즘 가장 강한 업종을 찾고, 그 안에서 제일 센 종목을 골라요</li><li>오후 3시 20분 전에 그날 가격(종가)으로 사요</li><li>5거래일째 되는 날 장 마감 가격으로 팔아요 · 기간 끝</li><li>그 전에 산 값보다 7% 떨어지면 바로 팔아요 · 손절</li><li>한 번에 최대 10종목, 코스피가 약한 날은 쉬어요</li></ol>`);
@@ -472,7 +479,7 @@ function viewUS(u){
     soonWhy:"추천에서 빠졌거나 기간이 하루 남았어요",soonWhen:"다음 거래일",
     notice:"매일 상위 5종목을 사고 3거래일째 팔아요. 다시 5위 안에 들면 계속 들고 가요.",emptyWhy:"새 추천이 나오면 여기에 할 일이 생겨요"});
   h+=holdings("us","평일 새벽에 새 추천이 나와요");
-  h+=perf(stats,"수수료 0.2% 반영");
+  h+=perf(stats,"수수료 0.2% 반영",{m:"us",rets:done.slice().sort((a,b)=>String(a.exitDate).localeCompare(String(b.exitDate))).map(r=>r.ret)});
   let a="";
   if(done.length)a+=acc("최근에 판 종목",sold(done.sort((x,y)=>(y.exitDate||"").localeCompare(x.exitDate||"")).slice(0,15).map(r=>({name:r.name,code:r.code,d0:r.date,d1:r.exitDate,why:"기간 끝",ret:r.ret}))));
   a+=acc("종목은 이렇게 골라요",`<ol class="steps"><li>지난 1년 동안 가장 많이 오른 종목 5개를 골라요 (최근 한 달은 빼고 봐요)</li><li>매일 장 마감 직전에 그날의 5종목을 사요</li><li>산 지 3거래일째 되는 날 장 마감 때 팔아요 · 기간 끝</li><li>목표가나 손절 없이 날짜로만 팔아요</li><li>오늘도 5위 안에 들면 사실상 계속 들고 가는 셈이에요</li></ol>`);
