@@ -67,6 +67,8 @@ svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
 main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 36px) max(16px,env(safe-area-inset-left))}
 .view{animation:rise .42s var(--ease) both}
+.cols>div{min-width:0}
+@media (min-width:900px){main,.bar-in{max-width:1040px}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}.c2>.block:first-child{margin-top:4px}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ───────── 시장 선택 (비교 겸용) ───────── */
@@ -454,7 +456,7 @@ function viewKR(k){
     soonWhy:"보유 기간이 하루 남았어요",soonWhen:"다음 거래일",
     notice:k.regime?(down?"코스피가 약한 날이라 새로 사지 않고 쉬어요.":"코스피 흐름이 좋아서 새로 살 수 있는 날이에요."):"평일 오후 3시쯤 추천이 나와요. 산 지 5거래일째 팔고, 7% 떨어지면 먼저 팔아요.",noticeTone:k.regime?(down?"bad":"good"):"",noticeIcon:k.regime?(down?I.rain:I.sun):"",
     emptyWhy:down?"":"새 추천이 나오면 여기에 할 일이 생겨요"});
-  h+=holdings("kr","11월 16일(월) 오후 3시부터 새 방식으로 추천해요");
+  h+="<!--c2-->"+holdings("kr","11월 16일(월) 오후 3시부터 새 방식으로 추천해요");
   h+=perf(k.stats,"수수료·세금 0.25% 반영",{m:"kr",rets:(k.closed||[]).slice().sort((a,b)=>String(a.exit_date).localeCompare(String(b.exit_date))).map(c=>c.ret_net)});
   let a="";
   if((k.closed||[]).length)a+=acc("최근에 판 종목",sold(k.closed.slice(0,15).map(c=>({name:c.name,code:c.code,d0:c.date,d1:c.exit_date,why:/손절/.test(c.reason||"")?"손절":"기간 끝",ret:c.ret_net}))));
@@ -478,7 +480,7 @@ function viewUS(u){
   h+=todo(items,{hold:u.hold,dateLabel:`${md(u.asof)} 추천`,buyWhy:"미국 장 마감 가격으로 사요",buyWhen:"새벽 5:50 전",sellWhen:"장 마감",
     soonWhy:"추천에서 빠졌거나 기간이 하루 남았어요",soonWhen:"다음 거래일",
     notice:"매일 상위 5종목을 사고 3거래일째 팔아요. 다시 5위 안에 들면 계속 들고 가요.",emptyWhy:"새 추천이 나오면 여기에 할 일이 생겨요"});
-  h+=holdings("us","평일 새벽에 새 추천이 나와요");
+  h+="<!--c2-->"+holdings("us","평일 새벽에 새 추천이 나와요");
   h+=perf(stats,"수수료 0.2% 반영",{m:"us",rets:done.slice().sort((a,b)=>String(a.exitDate).localeCompare(String(b.exitDate))).map(r=>r.ret)});
   let a="";
   if(done.length)a+=acc("최근에 판 종목",sold(done.sort((x,y)=>(y.exitDate||"").localeCompare(x.exitDate||"")).slice(0,15).map(r=>({name:r.name,code:r.code,d0:r.date,d1:r.exitDate,why:"기간 끝",ret:r.ret}))));
@@ -531,11 +533,13 @@ function countUp(){document.querySelectorAll("[data-count]").forEach(el=>{const 
 function stamp(){const s=$("#stamp");if(!DATA){return;}
   const off=!navigator.onLine||FROM_CACHE,open=DATA[TAB]&&DATA[TAB].sessionOpen;
   s.className="stamp "+(off?"stale":open?"live":"");s.querySelector("span").textContent=off?"저장된 정보":(open?"실시간 · ":"")+ago(FETCHED_AT);}
+/* 넓은 화면(900px 이상)에서 왼쪽: 시장·요약·오늘 할 일 / 오른쪽: 보유 종목·성적·설명. 폰에서는 그냥 한 줄 */
+const cols=h=>{const i=h.indexOf("<!--c2-->");return i<0?h:`<div class="cols"><div class="c1">${h.slice(0,i)}</div><div class="c2">${h.slice(i+9)}</div></div>`};
 function render(anim){
   if(!DATA){$("#app").innerHTML=skeleton();return;}
   if(!TAB_SAVED){const k=summarize("kr").n,u=summarize("us").n;TAB=k||!u?"kr":"us";}
   const banner=(!navigator.onLine||FROM_CACHE)?`<div class="banner" role="alert">${I.wifi}<span>인터넷 연결이 불안정해요. 마지막으로 받은 정보를 보여 드려요.</span></div>`:"";
-  $("#app").innerHTML=`<div class="view">${banner}${TAB==="kr"?viewKR(DATA.kr):viewUS(DATA.us)}<p class="foot">연습용 가상매매예요. 실제 주문은 나가지 않아요.<br>시세는 네이버·야후 기준이며 몇 분 늦을 수 있어요.</p></div>`;
+  $("#app").innerHTML=`<div class="view">${banner}${cols(TAB==="kr"?viewKR(DATA.kr):viewUS(DATA.us))}<p class="foot">연습용 가상매매예요. 실제 주문은 나가지 않아요.<br>시세는 네이버·야후 기준이며 몇 분 늦을 수 있어요.</p></div>`;
   $("#app").setAttribute("aria-busy","false");
   document.querySelectorAll(".row[data-i]").forEach(b=>b.onclick=()=>openSheet(ROWS[+b.dataset.i]));
   document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{if(SORT===b.dataset.sort)return;SORT=b.dataset.sort;try{localStorage.setItem("sort",SORT)}catch(e){};render(false);});
