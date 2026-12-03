@@ -1,44 +1,43 @@
 {
   "version": 1,
   "ready": true,
-  "generated_at": "2026-12-02T18:07:06+00:00",
+  "generated_at": "2026-12-03T21:51:49+00:00",
   "executed": 12,
   "results": [
     {
-      "id": "exp-b3b68f8e23dc",
-      "key": "volatility_state_sizing_v2:donchian_core",
+      "id": "exp-616b43c7943c",
+      "key": "volatility_state_sizing_v2:donchian_momentum",
       "kind": "volatility_state_sizing_v2",
-      "family_id": "donchian_core",
-      "family_name": "Donchian 단독",
+      "family_id": "donchian_momentum",
+      "family_name": "Donchian + 모멘텀",
       "status": "WATCH",
       "decision": "변동성 상태별 재배분이 일부 OOS에서 개선됐지만 승격 기준에는 아직 부족합니다.",
-      "result_summary": "3/6 fold 개선 · stitched Δ +17.76%p",
+      "result_summary": "4/6 fold 개선 · stitched Δ -1.88%p",
       "evidence": {
         "fold_count": 6,
-        "folds_beating_baseline": 3,
-        "non_baseline_selected_folds": 4,
-        "mean_delta_return_pct": 2.65,
-        "median_delta_return_pct": 0.14,
-        "stitched_experiment_return_pct": 44.41,
-        "stitched_baseline_return_pct": 26.65,
-        "stitched_delta_pct": 17.76,
-        "worst_experiment_mdd_pct": -22.56,
-        "worst_baseline_mdd_pct": -20.99,
+        "folds_beating_baseline": 4,
+        "non_baseline_selected_folds": 6,
+        "mean_delta_return_pct": 0.33,
+        "median_delta_return_pct": 1.64,
+        "stitched_experiment_return_pct": 27.85,
+        "stitched_baseline_return_pct": 29.73,
+        "stitched_delta_pct": -1.88,
+        "worst_experiment_mdd_pct": -22.88,
+        "worst_baseline_mdd_pct": -20.08,
         "selected_profile_counts": {
-          "high_focus": 3,
-          "trim_low": 1,
-          "baseline": 2
+          "high_focus": 5,
+          "trim_low_mid": 1
         },
         "latest_market_state": {
-          "date": "2026-12-02",
+          "date": "2026-12-03",
           "state": "mixed",
           "label": "혼조 · SPY/QQQ 장기추세 불일치",
-          "spy_close": 740.495,
-          "spy_sma200": 734.1755,
-          "qqq_close": 668.1699,
-          "qqq_sma200": 684.6507,
-          "spy_rv20_pct": 32.17,
-          "spy_vol_percentile": 99.2
+          "spy_close": 739.18,
+          "spy_sma200": 734.4317,
+          "qqq_close": 672.16,
+          "qqq_sma200": 684.973,
+          "spy_rv20_pct": 31.5,
+          "spy_vol_percentile": 97.2
         }
       },
       "method": {
@@ -74,44 +73,44 @@
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-09-28",
+          "train_start": "2017-10-02",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
           "selected_quality_intensity": "strong",
           "selected_state_profile": "high_focus",
           "train_scores": {
-            "baseline": -3.9262,
-            "trim_low": -3.0742,
-            "trim_low_mid": -0.9769,
-            "high_focus": 0.1234
+            "baseline": -1.2403,
+            "trim_low": -2.1301,
+            "trim_low_mid": 0.9161,
+            "high_focus": 2.5607
           },
           "test_experiment": {
-            "ending": 3341506.38,
-            "return_pct": 11.38,
-            "cagr_pct": 11.42,
-            "mdd_pct": -9.27,
-            "trades": 30,
-            "win_rate_pct": 43.33,
-            "avg_trade_pct": 1.269,
-            "trades_per_year": 30.1,
-            "max_open": 4,
-            "underwater_days": 117
+            "ending": 3383135.5,
+            "return_pct": 12.77,
+            "cagr_pct": 12.82,
+            "mdd_pct": -7.88,
+            "trades": 33,
+            "win_rate_pct": 45.45,
+            "avg_trade_pct": 1.614,
+            "trades_per_year": 33.1,
+            "max_open": 5,
+            "underwater_days": 85
           },
           "test_baseline": {
-            "ending": 3333004.07,
-            "return_pct": 11.1,
-            "cagr_pct": 11.14,
-            "mdd_pct": -7.96,
-            "trades": 44,
-            "win_rate_pct": 40.91,
-            "avg_trade_pct": 1.059,
-            "trades_per_year": 44.2,
-            "max_open": 7,
-            "underwater_days": 200
+            "ending": 3318357.03,
+            "return_pct": 10.61,
+            "cagr_pct": 10.65,
+            "mdd_pct": -7.19,
+            "trades": 46,
+            "win_rate_pct": 43.48,
+            "avg_trade_pct": 1.268,
+            "trades_per_year": 46.2,
+            "max_open": 8,
+            "underwater_days": 45
           },
-          "delta_return_pct": 0.28,
-          "delta_mdd_pct": -1.31
+          "delta_return_pct": 2.16,
+          "delta_mdd_pct": -0.69
         },
         {
           "fold": "2022",
@@ -122,32 +121,32 @@
           "selected_quality_intensity": "strong",
           "selected_state_profile": "high_focus",
           "train_scores": {
-            "baseline": 5.1977,
-            "trim_low": 7.4825,
-            "trim_low_mid": 10.1112,
-            "high_focus": 10.3458
+            "baseline": 6.7555,
+            "trim_low": 5.3394,
+            "trim_low_mid": 9.0102,
+            "high_focus": 10.6464
           },
           "test_experiment": {
-            "ending": 2994317.91,
-            "return_pct": -0.19,
-            "cagr_pct": -0.19,
+            "ending": 3026383.17,
+            "return_pct": 0.88,
+            "cagr_pct": 0.88,
             "mdd_pct": -12.11,
-            "trades": 16,
-            "win_rate_pct": 18.75,
-            "avg_trade_pct": -0.621,
-            "trades_per_year": 16.1,
+            "trades": 15,
+            "win_rate_pct": 20.0,
+            "avg_trade_pct": -0.371,
+            "trades_per_year": 15.1,
             "max_open": 4,
             "underwater_days": 68
           },
           "test_baseline": {
-            "ending": 2994317.91,
-            "return_pct": -0.19,
-            "cagr_pct": -0.19,
+            "ending": 3026383.17,
+            "return_pct": 0.88,
+            "cagr_pct": 0.88,
             "mdd_pct": -12.11,
-            "trades": 16,
-            "win_rate_pct": 18.75,
-            "avg_trade_pct": -0.621,
-            "trades_per_year": 16.1,
+            "trades": 15,
+            "win_rate_pct": 20.0,
+            "avg_trade_pct": -0.371,
+            "trades_per_year": 15.1,
             "max_open": 4,
             "underwater_days": 68
           },
@@ -161,18 +160,334 @@
           "test_start": "2023-01-01",
           "test_end": "2023-12-31",
           "selected_quality_intensity": "strong",
-          "selected_state_profile": "trim_low",
+          "selected_state_profile": "trim_low_mid",
           "train_scores": {
-            "baseline": 11.4641,
-            "trim_low": 13.2851,
-            "trim_low_mid": 10.2141,
-            "high_focus": 10.8419
+            "baseline": 12.8817,
+            "trim_low": 12.0359,
+            "trim_low_mid": 13.3365,
+            "high_focus": 12.4904
           },
           "test_experiment": {
-            "ending": 3131957.15,
-            "return_pct": 4.4,
-            "cagr_pct": 4.41,
-            "mdd_pct": -8.06,
+            "ending": 3114240.38,
+            "return_pct": 3.81,
+            "cagr_pct": 3.82,
+            "mdd_pct": -9.75,
+            "trades": 33,
+            "win_rate_pct": 36.36,
+            "avg_trade_pct": 1.29,
+            "trades_per_year": 33.1,
+            "max_open": 5,
+            "underwater_days": 117
+          },
+          "test_baseline": {
+            "ending": 3042110.25,
+            "return_pct": 1.4,
+            "cagr_pct": 1.41,
+            "mdd_pct": -8.02,
+            "trades": 43,
+            "win_rate_pct": 37.21,
+            "avg_trade_pct": 0.996,
+            "trades_per_year": 43.1,
+            "max_open": 7,
+            "underwater_days": 114
+          },
+          "delta_return_pct": 2.41,
+          "delta_mdd_pct": -1.73
+        },
+        {
+          "fold": "2024",
+          "train_start": "2020-01-01",
+          "train_end": "2023-12-31",
+          "test_start": "2024-01-01",
+          "test_end": "2024-12-31",
+          "selected_quality_intensity": "raw",
+          "selected_state_profile": "high_focus",
+          "train_scores": {
+            "baseline": 5.4609,
+            "trim_low": 1.0223,
+            "trim_low_mid": 2.2107,
+            "high_focus": 6.3934
+          },
+          "test_experiment": {
+            "ending": 2574075.26,
+            "return_pct": -14.2,
+            "cagr_pct": -14.21,
+            "mdd_pct": -18.7,
+            "trades": 57,
+            "win_rate_pct": 24.56,
+            "avg_trade_pct": -1.295,
+            "trades_per_year": 57.0,
+            "max_open": 8,
+            "underwater_days": 206
+          },
+          "test_baseline": {
+            "ending": 2972870.32,
+            "return_pct": -0.9,
+            "cagr_pct": -0.9,
+            "mdd_pct": -15.16,
+            "trades": 77,
+            "win_rate_pct": 25.97,
+            "avg_trade_pct": -0.062,
+            "trades_per_year": 77.1,
+            "max_open": 8,
+            "underwater_days": 169
+          },
+          "delta_return_pct": -13.3,
+          "delta_mdd_pct": -3.54
+        },
+        {
+          "fold": "2025",
+          "train_start": "2021-01-01",
+          "train_end": "2024-12-31",
+          "test_start": "2025-01-01",
+          "test_end": "2025-12-31",
+          "selected_quality_intensity": "loose",
+          "selected_state_profile": "high_focus",
+          "train_scores": {
+            "baseline": 0.4683,
+            "trim_low": -0.7902,
+            "trim_low_mid": -0.2129,
+            "high_focus": 3.667
+          },
+          "test_experiment": {
+            "ending": 2837966.68,
+            "return_pct": -5.4,
+            "cagr_pct": -5.42,
+            "mdd_pct": -19.29,
+            "trades": 58,
+            "win_rate_pct": 27.59,
+            "avg_trade_pct": -0.15,
+            "trades_per_year": 58.2,
+            "max_open": 8,
+            "underwater_days": 157
+          },
+          "test_baseline": {
+            "ending": 2804555.03,
+            "return_pct": -6.51,
+            "cagr_pct": -6.54,
+            "mdd_pct": -13.88,
+            "trades": 76,
+            "win_rate_pct": 31.58,
+            "avg_trade_pct": 0.02,
+            "trades_per_year": 76.3,
+            "max_open": 10,
+            "underwater_days": 166
+          },
+          "delta_return_pct": 1.11,
+          "delta_mdd_pct": -5.41
+        },
+        {
+          "fold": "2026",
+          "train_start": "2022-01-01",
+          "train_end": "2025-12-31",
+          "test_start": "2026-01-01",
+          "test_end": "2026-12-03",
+          "selected_quality_intensity": "strong",
+          "selected_state_profile": "high_focus",
+          "train_scores": {
+            "baseline": -2.4859,
+            "trim_low": -3.5163,
+            "trim_low_mid": -1.7007,
+            "high_focus": -0.2265
+          },
+          "test_experiment": {
+            "ending": 4001319.96,
+            "return_pct": 33.38,
+            "cagr_pct": 36.76,
+            "mdd_pct": -22.88,
+            "trades": 42,
+            "win_rate_pct": 33.33,
+            "avg_trade_pct": 7.207,
+            "trades_per_year": 45.7,
+            "max_open": 9,
+            "underwater_days": 124
+          },
+          "test_baseline": {
+            "ending": 3712715.72,
+            "return_pct": 23.76,
+            "cagr_pct": 26.08,
+            "mdd_pct": -20.08,
+            "trades": 54,
+            "win_rate_pct": 31.48,
+            "avg_trade_pct": 4.776,
+            "trades_per_year": 58.7,
+            "max_open": 8,
+            "underwater_days": 106
+          },
+          "delta_return_pct": 9.62,
+          "delta_mdd_pct": -2.8
+        }
+      ]
+    },
+    {
+      "id": "exp-b3b68f8e23dc",
+      "key": "volatility_state_sizing_v2:donchian_core",
+      "kind": "volatility_state_sizing_v2",
+      "family_id": "donchian_core",
+      "family_name": "Donchian 단독",
+      "status": "DROP",
+      "decision": "고변동 우위 진단을 이용한 상태별 재배분이 다음 구간에서 안정적으로 재현되지 않았습니다.",
+      "result_summary": "3/6 fold 개선 · stitched Δ +12.23%p",
+      "evidence": {
+        "fold_count": 6,
+        "folds_beating_baseline": 3,
+        "non_baseline_selected_folds": 5,
+        "mean_delta_return_pct": 2.58,
+        "median_delta_return_pct": 1.08,
+        "stitched_experiment_return_pct": 13.31,
+        "stitched_baseline_return_pct": 1.08,
+        "stitched_delta_pct": 12.23,
+        "worst_experiment_mdd_pct": -34.41,
+        "worst_baseline_mdd_pct": -26.95,
+        "selected_profile_counts": {
+          "high_focus": 4,
+          "trim_low_mid": 1,
+          "baseline": 1
+        },
+        "latest_market_state": {
+          "date": "2026-12-03",
+          "state": "mixed",
+          "label": "혼조 · SPY/QQQ 장기추세 불일치",
+          "spy_close": 739.18,
+          "spy_sma200": 734.4317,
+          "qqq_close": 672.16,
+          "qqq_sma200": 684.973,
+          "spy_rv20_pct": 31.5,
+          "spy_vol_percentile": 97.2
+        }
+      },
+      "method": {
+        "type": "rolling TRAIN-selected green-volatility state risk profile",
+        "profiles": {
+          "baseline": {
+            "green_low_vol": 1.0,
+            "green_mid_vol": 1.0,
+            "green_high_vol": 1.0
+          },
+          "trim_low": {
+            "green_low_vol": 0.5,
+            "green_mid_vol": 1.0,
+            "green_high_vol": 1.0
+          },
+          "trim_low_mid": {
+            "green_low_vol": 0.5,
+            "green_mid_vol": 0.75,
+            "green_high_vol": 1.0
+          },
+          "high_focus": {
+            "green_low_vol": 0.25,
+            "green_mid_vol": 0.5,
+            "green_high_vol": 1.0
+          }
+        },
+        "quality_selection": "TRAIN only",
+        "profile_selection": "TRAIN only",
+        "max_risk_multiplier": 1.0,
+        "test": "next calendar year report only",
+        "production_mutation": false
+      },
+      "folds": [
+        {
+          "fold": "2021",
+          "train_start": "2017-10-02",
+          "train_end": "2020-12-31",
+          "test_start": "2021-01-01",
+          "test_end": "2021-12-31",
+          "selected_quality_intensity": "strong",
+          "selected_state_profile": "high_focus",
+          "train_scores": {
+            "baseline": -0.896,
+            "trim_low": -0.3063,
+            "trim_low_mid": 2.9547,
+            "high_focus": 5.3682
+          },
+          "test_experiment": {
+            "ending": 3383135.5,
+            "return_pct": 12.77,
+            "cagr_pct": 12.82,
+            "mdd_pct": -7.88,
+            "trades": 33,
+            "win_rate_pct": 45.45,
+            "avg_trade_pct": 1.614,
+            "trades_per_year": 33.1,
+            "max_open": 5,
+            "underwater_days": 85
+          },
+          "test_baseline": {
+            "ending": 3318357.03,
+            "return_pct": 10.61,
+            "cagr_pct": 10.65,
+            "mdd_pct": -7.19,
+            "trades": 46,
+            "win_rate_pct": 43.48,
+            "avg_trade_pct": 1.268,
+            "trades_per_year": 46.2,
+            "max_open": 8,
+            "underwater_days": 45
+          },
+          "delta_return_pct": 2.16,
+          "delta_mdd_pct": -0.69
+        },
+        {
+          "fold": "2022",
+          "train_start": "2018-01-01",
+          "train_end": "2021-12-31",
+          "test_start": "2022-01-01",
+          "test_end": "2022-12-31",
+          "selected_quality_intensity": "strong",
+          "selected_state_profile": "high_focus",
+          "train_scores": {
+            "baseline": 6.9954,
+            "trim_low": 7.6154,
+            "trim_low_mid": 11.876,
+            "high_focus": 13.23
+          },
+          "test_experiment": {
+            "ending": 3026383.17,
+            "return_pct": 0.88,
+            "cagr_pct": 0.88,
+            "mdd_pct": -12.11,
+            "trades": 15,
+            "win_rate_pct": 20.0,
+            "avg_trade_pct": -0.371,
+            "trades_per_year": 15.1,
+            "max_open": 4,
+            "underwater_days": 68
+          },
+          "test_baseline": {
+            "ending": 3026383.17,
+            "return_pct": 0.88,
+            "cagr_pct": 0.88,
+            "mdd_pct": -12.11,
+            "trades": 15,
+            "win_rate_pct": 20.0,
+            "avg_trade_pct": -0.371,
+            "trades_per_year": 15.1,
+            "max_open": 4,
+            "underwater_days": 68
+          },
+          "delta_return_pct": 0.0,
+          "delta_mdd_pct": 0.0
+        },
+        {
+          "fold": "2023",
+          "train_start": "2019-01-01",
+          "train_end": "2022-12-31",
+          "test_start": "2023-01-01",
+          "test_end": "2023-12-31",
+          "selected_quality_intensity": "strong",
+          "selected_state_profile": "trim_low_mid",
+          "train_scores": {
+            "baseline": 13.1317,
+            "trim_low": 14.3571,
+            "trim_low_mid": 16.2333,
+            "high_focus": 14.8414
+          },
+          "test_experiment": {
+            "ending": 3182707.92,
+            "return_pct": 6.09,
+            "cagr_pct": 6.11,
+            "mdd_pct": -7.71,
             "trades": 29,
             "win_rate_pct": 34.48,
             "avg_trade_pct": 1.793,
@@ -192,8 +507,8 @@
             "max_open": 7,
             "underwater_days": 114
           },
-          "delta_return_pct": 3.19,
-          "delta_mdd_pct": 0.29
+          "delta_return_pct": 4.88,
+          "delta_mdd_pct": 0.64
         },
         {
           "fold": "2024",
@@ -201,40 +516,40 @@
           "train_end": "2023-12-31",
           "test_start": "2024-01-01",
           "test_end": "2024-12-31",
-          "selected_quality_intensity": "loose",
-          "selected_state_profile": "baseline",
+          "selected_quality_intensity": "strong",
+          "selected_state_profile": "high_focus",
           "train_scores": {
-            "baseline": 4.0214,
-            "trim_low": -2.7934,
-            "trim_low_mid": -2.2301,
-            "high_focus": 1.8519
+            "baseline": 5.9926,
+            "trim_low": 5.0439,
+            "trim_low_mid": 7.4552,
+            "high_focus": 8.7378
           },
           "test_experiment": {
-            "ending": 2768273.62,
-            "return_pct": -7.72,
-            "cagr_pct": -7.73,
-            "mdd_pct": -19.89,
-            "trades": 73,
-            "win_rate_pct": 30.14,
-            "avg_trade_pct": -0.528,
-            "trades_per_year": 73.0,
-            "max_open": 9,
-            "underwater_days": 206
+            "ending": 2134094.32,
+            "return_pct": -28.86,
+            "cagr_pct": -28.88,
+            "mdd_pct": -34.41,
+            "trades": 47,
+            "win_rate_pct": 19.15,
+            "avg_trade_pct": -3.128,
+            "trades_per_year": 47.0,
+            "max_open": 6,
+            "underwater_days": 200
           },
           "test_baseline": {
-            "ending": 2768273.62,
-            "return_pct": -7.72,
-            "cagr_pct": -7.73,
-            "mdd_pct": -19.89,
-            "trades": 73,
-            "win_rate_pct": 30.14,
-            "avg_trade_pct": -0.528,
-            "trades_per_year": 73.0,
-            "max_open": 9,
-            "underwater_days": 206
+            "ending": 2225511.76,
+            "return_pct": -25.82,
+            "cagr_pct": -25.83,
+            "mdd_pct": -26.95,
+            "trades": 60,
+            "win_rate_pct": 16.67,
+            "avg_trade_pct": -3.098,
+            "trades_per_year": 60.0,
+            "max_open": 8,
+            "underwater_days": 200
           },
-          "delta_return_pct": 0.0,
-          "delta_mdd_pct": 0.0
+          "delta_return_pct": -3.04,
+          "delta_mdd_pct": -7.46
         },
         {
           "fold": "2025",
@@ -245,34 +560,34 @@
           "selected_quality_intensity": "loose",
           "selected_state_profile": "baseline",
           "train_scores": {
-            "baseline": -0.8056,
-            "trim_low": -5.8138,
-            "trim_low_mid": -4.8677,
-            "high_focus": -1.3262
+            "baseline": 1.7921,
+            "trim_low": -3.8388,
+            "trim_low_mid": -3.1472,
+            "high_focus": 1.3112
           },
           "test_experiment": {
-            "ending": 3027022.69,
-            "return_pct": 0.9,
-            "cagr_pct": 0.9,
-            "mdd_pct": -12.81,
-            "trades": 67,
-            "win_rate_pct": 29.85,
-            "avg_trade_pct": 0.386,
-            "trades_per_year": 67.2,
+            "ending": 2958987.81,
+            "return_pct": -1.37,
+            "cagr_pct": -1.37,
+            "mdd_pct": -14.06,
+            "trades": 66,
+            "win_rate_pct": 30.3,
+            "avg_trade_pct": 0.134,
+            "trades_per_year": 66.2,
             "max_open": 10,
-            "underwater_days": 99
+            "underwater_days": 97
           },
           "test_baseline": {
-            "ending": 3027022.69,
-            "return_pct": 0.9,
-            "cagr_pct": 0.9,
-            "mdd_pct": -12.81,
-            "trades": 67,
-            "win_rate_pct": 29.85,
-            "avg_trade_pct": 0.386,
-            "trades_per_year": 67.2,
+            "ending": 2958987.81,
+            "return_pct": -1.37,
+            "cagr_pct": -1.37,
+            "mdd_pct": -14.06,
+            "trades": 66,
+            "win_rate_pct": 30.3,
+            "avg_trade_pct": 0.134,
+            "trades_per_year": 66.2,
             "max_open": 10,
-            "underwater_days": 99
+            "underwater_days": 97
           },
           "delta_return_pct": 0.0,
           "delta_mdd_pct": 0.0
@@ -282,356 +597,41 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-02",
+          "test_end": "2026-12-03",
           "selected_quality_intensity": "strong",
           "selected_state_profile": "high_focus",
           "train_scores": {
-            "baseline": -3.8287,
-            "trim_low": -4.057,
-            "trim_low_mid": 1.8299,
-            "high_focus": 5.5049
+            "baseline": -3.0032,
+            "trim_low": -2.8885,
+            "trim_low_mid": 2.2885,
+            "high_focus": 5.2685
           },
           "test_experiment": {
-            "ending": 4008943.88,
-            "return_pct": 33.63,
-            "cagr_pct": 37.18,
-            "mdd_pct": -22.56,
-            "trades": 39,
-            "win_rate_pct": 33.33,
-            "avg_trade_pct": 7.897,
-            "trades_per_year": 42.5,
+            "ending": 4014286.62,
+            "return_pct": 33.81,
+            "cagr_pct": 37.25,
+            "mdd_pct": -22.63,
+            "trades": 41,
+            "win_rate_pct": 31.71,
+            "avg_trade_pct": 7.195,
+            "trades_per_year": 44.6,
             "max_open": 9,
-            "underwater_days": 123
-          },
-          "test_baseline": {
-            "ending": 3635962.35,
-            "return_pct": 21.2,
-            "cagr_pct": 23.32,
-            "mdd_pct": -20.99,
-            "trades": 54,
-            "win_rate_pct": 27.78,
-            "avg_trade_pct": 4.467,
-            "trades_per_year": 58.9,
-            "max_open": 8,
-            "underwater_days": 105
-          },
-          "delta_return_pct": 12.43,
-          "delta_mdd_pct": -1.57
-        }
-      ]
-    },
-    {
-      "id": "exp-616b43c7943c",
-      "key": "volatility_state_sizing_v2:donchian_momentum",
-      "kind": "volatility_state_sizing_v2",
-      "family_id": "donchian_momentum",
-      "family_name": "Donchian + 모멘텀",
-      "status": "DROP",
-      "decision": "고변동 우위 진단을 이용한 상태별 재배분이 다음 구간에서 안정적으로 재현되지 않았습니다.",
-      "result_summary": "2/6 fold 개선 · stitched Δ -10.32%p",
-      "evidence": {
-        "fold_count": 6,
-        "folds_beating_baseline": 2,
-        "non_baseline_selected_folds": 6,
-        "mean_delta_return_pct": -0.85,
-        "median_delta_return_pct": -0.78,
-        "stitched_experiment_return_pct": -1.62,
-        "stitched_baseline_return_pct": 8.7,
-        "stitched_delta_pct": -10.32,
-        "worst_experiment_mdd_pct": -28.6,
-        "worst_baseline_mdd_pct": -22.22,
-        "selected_profile_counts": {
-          "high_focus": 5,
-          "trim_low_mid": 1
-        },
-        "latest_market_state": {
-          "date": "2026-12-02",
-          "state": "mixed",
-          "label": "혼조 · SPY/QQQ 장기추세 불일치",
-          "spy_close": 740.495,
-          "spy_sma200": 734.1755,
-          "qqq_close": 668.1699,
-          "qqq_sma200": 684.6507,
-          "spy_rv20_pct": 32.17,
-          "spy_vol_percentile": 99.2
-        }
-      },
-      "method": {
-        "type": "rolling TRAIN-selected green-volatility state risk profile",
-        "profiles": {
-          "baseline": {
-            "green_low_vol": 1.0,
-            "green_mid_vol": 1.0,
-            "green_high_vol": 1.0
-          },
-          "trim_low": {
-            "green_low_vol": 0.5,
-            "green_mid_vol": 1.0,
-            "green_high_vol": 1.0
-          },
-          "trim_low_mid": {
-            "green_low_vol": 0.5,
-            "green_mid_vol": 0.75,
-            "green_high_vol": 1.0
-          },
-          "high_focus": {
-            "green_low_vol": 0.25,
-            "green_mid_vol": 0.5,
-            "green_high_vol": 1.0
-          }
-        },
-        "quality_selection": "TRAIN only",
-        "profile_selection": "TRAIN only",
-        "max_risk_multiplier": 1.0,
-        "test": "next calendar year report only",
-        "production_mutation": false
-      },
-      "folds": [
-        {
-          "fold": "2021",
-          "train_start": "2017-09-28",
-          "train_end": "2020-12-31",
-          "test_start": "2021-01-01",
-          "test_end": "2021-12-31",
-          "selected_quality_intensity": "loose",
-          "selected_state_profile": "high_focus",
-          "train_scores": {
-            "baseline": -2.8446,
-            "trim_low": -1.651,
-            "trim_low_mid": 1.1582,
-            "high_focus": 2.9842
-          },
-          "test_experiment": {
-            "ending": 3426555.05,
-            "return_pct": 14.22,
-            "cagr_pct": 14.27,
-            "mdd_pct": -15.83,
-            "trades": 42,
-            "win_rate_pct": 33.33,
-            "avg_trade_pct": 0.613,
-            "trades_per_year": 42.1,
-            "max_open": 5,
-            "underwater_days": 156
-          },
-          "test_baseline": {
-            "ending": 3368029.57,
-            "return_pct": 12.27,
-            "cagr_pct": 12.31,
-            "mdd_pct": -11.15,
-            "trades": 66,
-            "win_rate_pct": 34.85,
-            "avg_trade_pct": 1.046,
-            "trades_per_year": 66.2,
-            "max_open": 7,
-            "underwater_days": 96
-          },
-          "delta_return_pct": 1.95,
-          "delta_mdd_pct": -4.68
-        },
-        {
-          "fold": "2022",
-          "train_start": "2018-01-01",
-          "train_end": "2021-12-31",
-          "test_start": "2022-01-01",
-          "test_end": "2022-12-31",
-          "selected_quality_intensity": "strong",
-          "selected_state_profile": "trim_low_mid",
-          "train_scores": {
-            "baseline": 4.9798,
-            "trim_low": 5.5794,
-            "trim_low_mid": 7.7773,
-            "high_focus": 7.1099
-          },
-          "test_experiment": {
-            "ending": 2994317.91,
-            "return_pct": -0.19,
-            "cagr_pct": -0.19,
-            "mdd_pct": -12.11,
-            "trades": 16,
-            "win_rate_pct": 18.75,
-            "avg_trade_pct": -0.621,
-            "trades_per_year": 16.1,
-            "max_open": 4,
-            "underwater_days": 68
-          },
-          "test_baseline": {
-            "ending": 2994317.91,
-            "return_pct": -0.19,
-            "cagr_pct": -0.19,
-            "mdd_pct": -12.11,
-            "trades": 16,
-            "win_rate_pct": 18.75,
-            "avg_trade_pct": -0.621,
-            "trades_per_year": 16.1,
-            "max_open": 4,
-            "underwater_days": 68
-          },
-          "delta_return_pct": 0.0,
-          "delta_mdd_pct": 0.0
-        },
-        {
-          "fold": "2023",
-          "train_start": "2019-01-01",
-          "train_end": "2022-12-31",
-          "test_start": "2023-01-01",
-          "test_end": "2023-12-31",
-          "selected_quality_intensity": "loose",
-          "selected_state_profile": "high_focus",
-          "train_scores": {
-            "baseline": 11.5254,
-            "trim_low": 11.7015,
-            "trim_low_mid": 12.9512,
-            "high_focus": 14.9592
-          },
-          "test_experiment": {
-            "ending": 3050943.66,
-            "return_pct": 1.7,
-            "cagr_pct": 1.7,
-            "mdd_pct": -17.26,
-            "trades": 46,
-            "win_rate_pct": 26.09,
-            "avg_trade_pct": 0.456,
-            "trades_per_year": 46.2,
-            "max_open": 5,
             "underwater_days": 124
           },
           "test_baseline": {
-            "ending": 3128758.14,
-            "return_pct": 4.29,
-            "cagr_pct": 4.31,
-            "mdd_pct": -11.41,
-            "trades": 57,
-            "win_rate_pct": 31.58,
-            "avg_trade_pct": 1.652,
-            "trades_per_year": 57.2,
+            "ending": 3669827.2,
+            "return_pct": 22.33,
+            "cagr_pct": 24.49,
+            "mdd_pct": -21.01,
+            "trades": 55,
+            "win_rate_pct": 29.09,
+            "avg_trade_pct": 4.36,
+            "trades_per_year": 59.8,
             "max_open": 8,
             "underwater_days": 106
           },
-          "delta_return_pct": -2.59,
-          "delta_mdd_pct": -5.85
-        },
-        {
-          "fold": "2024",
-          "train_start": "2020-01-01",
-          "train_end": "2023-12-31",
-          "test_start": "2024-01-01",
-          "test_end": "2024-12-31",
-          "selected_quality_intensity": "strong",
-          "selected_state_profile": "high_focus",
-          "train_scores": {
-            "baseline": 3.9972,
-            "trim_low": 3.7079,
-            "trim_low_mid": 5.412,
-            "high_focus": 7.4958
-          },
-          "test_experiment": {
-            "ending": 2323064.29,
-            "return_pct": -22.56,
-            "cagr_pct": -22.58,
-            "mdd_pct": -28.6,
-            "trades": 48,
-            "win_rate_pct": 20.83,
-            "avg_trade_pct": -2.457,
-            "trades_per_year": 48.0,
-            "max_open": 6,
-            "underwater_days": 200
-          },
-          "test_baseline": {
-            "ending": 2369877.17,
-            "return_pct": -21.0,
-            "cagr_pct": -21.02,
-            "mdd_pct": -22.22,
-            "trades": 63,
-            "win_rate_pct": 17.46,
-            "avg_trade_pct": -2.606,
-            "trades_per_year": 63.0,
-            "max_open": 8,
-            "underwater_days": 200
-          },
-          "delta_return_pct": -1.56,
-          "delta_mdd_pct": -6.38
-        },
-        {
-          "fold": "2025",
-          "train_start": "2021-01-01",
-          "train_end": "2024-12-31",
-          "test_start": "2025-01-01",
-          "test_end": "2025-12-31",
-          "selected_quality_intensity": "raw",
-          "selected_state_profile": "high_focus",
-          "train_scores": {
-            "baseline": -0.5045,
-            "trim_low": 1.2634,
-            "trim_low_mid": 2.5742,
-            "high_focus": 2.6293
-          },
-          "test_experiment": {
-            "ending": 2455972.25,
-            "return_pct": -18.13,
-            "cagr_pct": -18.19,
-            "mdd_pct": -24.08,
-            "trades": 55,
-            "win_rate_pct": 27.27,
-            "avg_trade_pct": -1.319,
-            "trades_per_year": 55.2,
-            "max_open": 6,
-            "underwater_days": 125
-          },
-          "test_baseline": {
-            "ending": 2881260.85,
-            "return_pct": -3.96,
-            "cagr_pct": -3.97,
-            "mdd_pct": -17.25,
-            "trades": 71,
-            "win_rate_pct": 29.58,
-            "avg_trade_pct": -0.293,
-            "trades_per_year": 71.2,
-            "max_open": 9,
-            "underwater_days": 90
-          },
-          "delta_return_pct": -14.17,
-          "delta_mdd_pct": -6.83
-        },
-        {
-          "fold": "2026",
-          "train_start": "2022-01-01",
-          "train_end": "2025-12-31",
-          "test_start": "2026-01-01",
-          "test_end": "2026-12-02",
-          "selected_quality_intensity": "strong",
-          "selected_state_profile": "high_focus",
-          "train_scores": {
-            "baseline": -4.3158,
-            "trim_low": -4.2899,
-            "trim_low_mid": -2.0054,
-            "high_focus": 1.486
-          },
-          "test_experiment": {
-            "ending": 4015156.44,
-            "return_pct": 33.84,
-            "cagr_pct": 37.41,
-            "mdd_pct": -22.44,
-            "trades": 40,
-            "win_rate_pct": 35.0,
-            "avg_trade_pct": 7.892,
-            "trades_per_year": 43.6,
-            "max_open": 9,
-            "underwater_days": 123
-          },
-          "test_baseline": {
-            "ending": 3677657.77,
-            "return_pct": 22.59,
-            "cagr_pct": 24.86,
-            "mdd_pct": -20.08,
-            "trades": 54,
-            "win_rate_pct": 29.63,
-            "avg_trade_pct": 4.673,
-            "trades_per_year": 58.9,
-            "max_open": 8,
-            "underwater_days": 105
-          },
-          "delta_return_pct": 11.25,
-          "delta_mdd_pct": -2.36
+          "delta_return_pct": 11.48,
+          "delta_mdd_pct": -1.62
         }
       ]
     },
@@ -643,32 +643,32 @@
       "family_name": "확인형 + SMA200·20 + Donchian",
       "status": "DROP",
       "decision": "고변동 우위 진단을 이용한 상태별 재배분이 다음 구간에서 안정적으로 재현되지 않았습니다.",
-      "result_summary": "1/6 fold 개선 · stitched Δ +1.63%p",
+      "result_summary": "0/6 fold 개선 · stitched Δ +0.00%p",
       "evidence": {
         "fold_count": 6,
-        "folds_beating_baseline": 1,
-        "non_baseline_selected_folds": 2,
-        "mean_delta_return_pct": 0.21,
+        "folds_beating_baseline": 0,
+        "non_baseline_selected_folds": 1,
+        "mean_delta_return_pct": 0.0,
         "median_delta_return_pct": 0.0,
-        "stitched_experiment_return_pct": 34.6,
-        "stitched_baseline_return_pct": 32.97,
-        "stitched_delta_pct": 1.63,
-        "worst_experiment_mdd_pct": -26.96,
-        "worst_baseline_mdd_pct": -23.31,
+        "stitched_experiment_return_pct": -5.33,
+        "stitched_baseline_return_pct": -5.33,
+        "stitched_delta_pct": 0.0,
+        "worst_experiment_mdd_pct": -28.35,
+        "worst_baseline_mdd_pct": -28.35,
         "selected_profile_counts": {
-          "baseline": 4,
-          "trim_low_mid": 2
+          "baseline": 5,
+          "trim_low_mid": 1
         },
         "latest_market_state": {
-          "date": "2026-12-02",
+          "date": "2026-12-03",
           "state": "mixed",
           "label": "혼조 · SPY/QQQ 장기추세 불일치",
-          "spy_close": 740.495,
-          "spy_sma200": 734.1755,
-          "qqq_close": 668.1699,
-          "qqq_sma200": 684.6507,
-          "spy_rv20_pct": 32.17,
-          "spy_vol_percentile": 99.2
+          "spy_close": 739.18,
+          "spy_sma200": 734.4317,
+          "qqq_close": 672.16,
+          "qqq_sma200": 684.973,
+          "spy_rv20_pct": 31.5,
+          "spy_vol_percentile": 97.2
         }
       },
       "method": {
@@ -704,39 +704,39 @@
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-09-28",
+          "train_start": "2017-10-02",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
           "selected_quality_intensity": "raw",
           "selected_state_profile": "baseline",
           "train_scores": {
-            "baseline": -4.9203,
-            "trim_low": -7.2729,
-            "trim_low_mid": -6.6782,
-            "high_focus": -11.5535
+            "baseline": -4.5045,
+            "trim_low": -6.624,
+            "trim_low_mid": -8.5026,
+            "high_focus": -9.2055
           },
           "test_experiment": {
-            "ending": 3676779.58,
-            "return_pct": 22.56,
-            "cagr_pct": 22.64,
-            "mdd_pct": -8.6,
-            "trades": 73,
-            "win_rate_pct": 47.95,
-            "avg_trade_pct": 2.254,
-            "trades_per_year": 73.3,
+            "ending": 3502660.53,
+            "return_pct": 16.76,
+            "cagr_pct": 16.82,
+            "mdd_pct": -8.2,
+            "trades": 78,
+            "win_rate_pct": 44.87,
+            "avg_trade_pct": 1.464,
+            "trades_per_year": 78.3,
             "max_open": 9,
             "underwater_days": 61
           },
           "test_baseline": {
-            "ending": 3676779.58,
-            "return_pct": 22.56,
-            "cagr_pct": 22.64,
-            "mdd_pct": -8.6,
-            "trades": 73,
-            "win_rate_pct": 47.95,
-            "avg_trade_pct": 2.254,
-            "trades_per_year": 73.3,
+            "ending": 3502660.53,
+            "return_pct": 16.76,
+            "cagr_pct": 16.82,
+            "mdd_pct": -8.2,
+            "trades": 78,
+            "win_rate_pct": 44.87,
+            "avg_trade_pct": 1.464,
+            "trades_per_year": 78.3,
             "max_open": 9,
             "underwater_days": 61
           },
@@ -750,34 +750,34 @@
           "test_start": "2022-01-01",
           "test_end": "2022-12-31",
           "selected_quality_intensity": "strong",
-          "selected_state_profile": "baseline",
+          "selected_state_profile": "trim_low_mid",
           "train_scores": {
-            "baseline": 6.0497,
-            "trim_low": 4.4066,
-            "trim_low_mid": 4.0309,
-            "high_focus": 1.9676
+            "baseline": 5.2336,
+            "trim_low": 3.6887,
+            "trim_low_mid": 5.9374,
+            "high_focus": 5.5636
           },
           "test_experiment": {
-            "ending": 2959416.5,
-            "return_pct": -1.35,
-            "cagr_pct": -1.36,
+            "ending": 2991108.83,
+            "return_pct": -0.3,
+            "cagr_pct": -0.3,
             "mdd_pct": -12.8,
-            "trades": 18,
-            "win_rate_pct": 16.67,
-            "avg_trade_pct": -0.822,
-            "trades_per_year": 18.1,
+            "trades": 17,
+            "win_rate_pct": 17.65,
+            "avg_trade_pct": -0.613,
+            "trades_per_year": 17.1,
             "max_open": 4,
             "underwater_days": 73
           },
           "test_baseline": {
-            "ending": 2959416.5,
-            "return_pct": -1.35,
-            "cagr_pct": -1.36,
+            "ending": 2991108.83,
+            "return_pct": -0.3,
+            "cagr_pct": -0.3,
             "mdd_pct": -12.8,
-            "trades": 18,
-            "win_rate_pct": 16.67,
-            "avg_trade_pct": -0.822,
-            "trades_per_year": 18.1,
+            "trades": 17,
+            "win_rate_pct": 17.65,
+            "avg_trade_pct": -0.613,
+            "trades_per_year": 17.1,
             "max_open": 4,
             "underwater_days": 73
           },
@@ -790,40 +790,40 @@
           "train_end": "2022-12-31",
           "test_start": "2023-01-01",
           "test_end": "2023-12-31",
-          "selected_quality_intensity": "loose",
-          "selected_state_profile": "trim_low_mid",
+          "selected_quality_intensity": "strong",
+          "selected_state_profile": "baseline",
           "train_scores": {
-            "baseline": 10.7136,
-            "trim_low": 10.999,
-            "trim_low_mid": 13.504,
-            "high_focus": 9.7953
+            "baseline": 11.8714,
+            "trim_low": 8.5106,
+            "trim_low_mid": 10.0495,
+            "high_focus": 8.0476
           },
           "test_experiment": {
-            "ending": 3138135.78,
-            "return_pct": 4.6,
-            "cagr_pct": 4.62,
-            "mdd_pct": -11.19,
-            "trades": 50,
-            "win_rate_pct": 36.0,
-            "avg_trade_pct": 1.277,
-            "trades_per_year": 50.2,
-            "max_open": 6,
-            "underwater_days": 107
+            "ending": 3037817.73,
+            "return_pct": 1.26,
+            "cagr_pct": 1.26,
+            "mdd_pct": -7.6,
+            "trades": 44,
+            "win_rate_pct": 34.09,
+            "avg_trade_pct": 0.834,
+            "trades_per_year": 44.2,
+            "max_open": 7,
+            "underwater_days": 115
           },
           "test_baseline": {
-            "ending": 3090534.43,
-            "return_pct": 3.02,
-            "cagr_pct": 3.03,
-            "mdd_pct": -10.99,
-            "trades": 63,
-            "win_rate_pct": 33.33,
-            "avg_trade_pct": 0.554,
-            "trades_per_year": 63.2,
-            "max_open": 8,
-            "underwater_days": 116
+            "ending": 3037817.73,
+            "return_pct": 1.26,
+            "cagr_pct": 1.26,
+            "mdd_pct": -7.6,
+            "trades": 44,
+            "win_rate_pct": 34.09,
+            "avg_trade_pct": 0.834,
+            "trades_per_year": 44.2,
+            "max_open": 7,
+            "underwater_days": 115
           },
-          "delta_return_pct": 1.58,
-          "delta_mdd_pct": -0.2
+          "delta_return_pct": 0.0,
+          "delta_mdd_pct": 0.0
         },
         {
           "fold": "2024",
@@ -831,37 +831,37 @@
           "train_end": "2023-12-31",
           "test_start": "2024-01-01",
           "test_end": "2024-12-31",
-          "selected_quality_intensity": "loose",
+          "selected_quality_intensity": "strong",
           "selected_state_profile": "baseline",
           "train_scores": {
-            "baseline": 5.13,
-            "trim_low": 0.8322,
-            "trim_low_mid": 2.1806,
-            "high_focus": 2.8649
+            "baseline": 6.1534,
+            "trim_low": 2.9653,
+            "trim_low_mid": 5.3756,
+            "high_focus": 6.0145
           },
           "test_experiment": {
-            "ending": 2923872.59,
-            "return_pct": -2.54,
-            "cagr_pct": -2.54,
-            "mdd_pct": -17.86,
-            "trades": 67,
-            "win_rate_pct": 35.82,
-            "avg_trade_pct": 0.089,
-            "trades_per_year": 67.0,
-            "max_open": 8,
-            "underwater_days": 206
+            "ending": 2178166.73,
+            "return_pct": -27.39,
+            "cagr_pct": -27.41,
+            "mdd_pct": -28.35,
+            "trades": 63,
+            "win_rate_pct": 17.46,
+            "avg_trade_pct": -3.094,
+            "trades_per_year": 63.0,
+            "max_open": 7,
+            "underwater_days": 241
           },
           "test_baseline": {
-            "ending": 2923872.59,
-            "return_pct": -2.54,
-            "cagr_pct": -2.54,
-            "mdd_pct": -17.86,
-            "trades": 67,
-            "win_rate_pct": 35.82,
-            "avg_trade_pct": 0.089,
-            "trades_per_year": 67.0,
-            "max_open": 8,
-            "underwater_days": 206
+            "ending": 2178166.73,
+            "return_pct": -27.39,
+            "cagr_pct": -27.41,
+            "mdd_pct": -28.35,
+            "trades": 63,
+            "win_rate_pct": 17.46,
+            "avg_trade_pct": -3.094,
+            "trades_per_year": 63.0,
+            "max_open": 7,
+            "underwater_days": 241
           },
           "delta_return_pct": 0.0,
           "delta_mdd_pct": 0.0
@@ -875,34 +875,34 @@
           "selected_quality_intensity": "loose",
           "selected_state_profile": "baseline",
           "train_scores": {
-            "baseline": 4.8551,
-            "trim_low": 3.8826,
-            "trim_low_mid": 1.6968,
-            "high_focus": 4.4136
+            "baseline": 6.2381,
+            "trim_low": 4.542,
+            "trim_low_mid": 4.0221,
+            "high_focus": 4.8187
           },
           "test_experiment": {
-            "ending": 2970282.16,
-            "return_pct": -0.99,
-            "cagr_pct": -0.99,
-            "mdd_pct": -12.81,
-            "trades": 72,
-            "win_rate_pct": 33.33,
-            "avg_trade_pct": 0.253,
-            "trades_per_year": 72.2,
+            "ending": 2974698.09,
+            "return_pct": -0.84,
+            "cagr_pct": -0.85,
+            "mdd_pct": -12.54,
+            "trades": 73,
+            "win_rate_pct": 32.88,
+            "avg_trade_pct": 0.002,
+            "trades_per_year": 73.3,
             "max_open": 9,
-            "underwater_days": 148
+            "underwater_days": 163
           },
           "test_baseline": {
-            "ending": 2970282.16,
-            "return_pct": -0.99,
-            "cagr_pct": -0.99,
-            "mdd_pct": -12.81,
-            "trades": 72,
-            "win_rate_pct": 33.33,
-            "avg_trade_pct": 0.253,
-            "trades_per_year": 72.2,
+            "ending": 2974698.09,
+            "return_pct": -0.84,
+            "cagr_pct": -0.85,
+            "mdd_pct": -12.54,
+            "trades": 73,
+            "win_rate_pct": 32.88,
+            "avg_trade_pct": 0.002,
+            "trades_per_year": 73.3,
             "max_open": 9,
-            "underwater_days": 148
+            "underwater_days": 163
           },
           "delta_return_pct": 0.0,
           "delta_mdd_pct": 0.0
@@ -912,68 +912,43 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-02",
+          "test_end": "2026-12-03",
           "selected_quality_intensity": "normal",
-          "selected_state_profile": "trim_low_mid",
+          "selected_state_profile": "baseline",
           "train_scores": {
-            "baseline": 0.0163,
-            "trim_low": -1.3338,
-            "trim_low_mid": 0.2455,
-            "high_focus": -2.0178
+            "baseline": 3.3809,
+            "trim_low": 2.6271,
+            "trim_low_mid": 3.3111,
+            "high_focus": 0.8747
           },
           "test_experiment": {
-            "ending": 3309104.08,
-            "return_pct": 10.3,
-            "cagr_pct": 11.28,
-            "mdd_pct": -26.96,
-            "trades": 68,
-            "win_rate_pct": 35.29,
-            "avg_trade_pct": 2.958,
-            "trades_per_year": 74.1,
+            "ending": 3346338.3,
+            "return_pct": 11.54,
+            "cagr_pct": 12.61,
+            "mdd_pct": -23.5,
+            "trades": 73,
+            "win_rate_pct": 35.62,
+            "avg_trade_pct": 2.793,
+            "trades_per_year": 79.4,
             "max_open": 10,
-            "underwater_days": 126
+            "underwater_days": 127
           },
           "test_baseline": {
-            "ending": 3318914.81,
-            "return_pct": 10.63,
-            "cagr_pct": 11.64,
-            "mdd_pct": -23.31,
-            "trades": 76,
-            "win_rate_pct": 34.21,
-            "avg_trade_pct": 2.327,
-            "trades_per_year": 82.9,
+            "ending": 3346338.3,
+            "return_pct": 11.54,
+            "cagr_pct": 12.61,
+            "mdd_pct": -23.5,
+            "trades": 73,
+            "win_rate_pct": 35.62,
+            "avg_trade_pct": 2.793,
+            "trades_per_year": 79.4,
             "max_open": 10,
-            "underwater_days": 126
+            "underwater_days": 127
           },
-          "delta_return_pct": -0.33,
-          "delta_mdd_pct": -3.65
+          "delta_return_pct": 0.0,
+          "delta_mdd_pct": 0.0
         }
       ]
-    },
-    {
-      "id": "exp-d34eebe26f6f",
-      "key": "regime_gate_review:confirmed_sma_donchian",
-      "kind": "regime_gate_review",
-      "family_id": "confirmed_sma_donchian",
-      "family_name": "확인형 + SMA200·20 + Donchian",
-      "status": "WATCH",
-      "decision": "장세 gate가 일부 OOS 구간에서 도움됐지만 반복성 또는 등급이 충분하지 않습니다.",
-      "result_summary": "gate 도움 2/6 · stitched Δ +3.23%p",
-      "evidence": {
-        "grade": "C",
-        "fold_count": 6,
-        "gate_helped_folds": 2,
-        "mean_delta_return_pct": 0.65,
-        "stitched_delta_pct": 3.23,
-        "worst_mdd_delta_pct": 0.0,
-        "selected_gate_counts": {
-          "avoid_risk_off": 3,
-          "risk_on_only": 2,
-          "all": 1
-        }
-      },
-      "method": null,
-      "folds": null
     },
     {
       "id": "exp-f2b9c03164f4",
@@ -983,17 +958,42 @@
       "family_name": "Donchian + 모멘텀",
       "status": "WATCH",
       "decision": "장세 gate가 일부 OOS 구간에서 도움됐지만 반복성 또는 등급이 충분하지 않습니다.",
-      "result_summary": "gate 도움 2/6 · stitched Δ +2.63%p",
+      "result_summary": "gate 도움 2/6 · stitched Δ +2.31%p",
       "evidence": {
         "grade": "C",
         "fold_count": 6,
         "gate_helped_folds": 2,
         "mean_delta_return_pct": 0.47,
-        "stitched_delta_pct": 2.63,
+        "stitched_delta_pct": 2.31,
         "worst_mdd_delta_pct": 0.0,
         "selected_gate_counts": {
           "avoid_risk_off": 3,
           "risk_on_only": 3
+        }
+      },
+      "method": null,
+      "folds": null
+    },
+    {
+      "id": "exp-d34eebe26f6f",
+      "key": "regime_gate_review:confirmed_sma_donchian",
+      "kind": "regime_gate_review",
+      "family_id": "confirmed_sma_donchian",
+      "family_name": "확인형 + SMA200·20 + Donchian",
+      "status": "DROP",
+      "decision": "장세 gate의 OOS 개선이 반복되지 않아 현재 가설은 폐기합니다.",
+      "result_summary": "gate 도움 1/6 · stitched Δ +2.44%p",
+      "evidence": {
+        "grade": "C",
+        "fold_count": 6,
+        "gate_helped_folds": 1,
+        "mean_delta_return_pct": 0.55,
+        "stitched_delta_pct": 2.44,
+        "worst_mdd_delta_pct": 0.0,
+        "selected_gate_counts": {
+          "avoid_risk_off": 3,
+          "risk_on_only": 2,
+          "all": 1
         }
       },
       "method": null,
@@ -1007,13 +1007,13 @@
       "family_name": "Donchian 단독",
       "status": "DROP",
       "decision": "장세 gate의 OOS 개선이 반복되지 않아 현재 가설은 폐기합니다.",
-      "result_summary": "gate 도움 1/6 · stitched Δ +1.74%p",
+      "result_summary": "gate 도움 1/6 · stitched Δ +1.20%p",
       "evidence": {
         "grade": "C",
         "fold_count": 6,
         "gate_helped_folds": 1,
-        "mean_delta_return_pct": 0.3,
-        "stitched_delta_pct": 1.74,
+        "mean_delta_return_pct": 0.22,
+        "stitched_delta_pct": 1.2,
         "worst_mdd_delta_pct": 0.0,
         "selected_gate_counts": {
           "avoid_risk_off": 2,
@@ -1031,67 +1031,17 @@
       "family_name": "확인형 + SMA200·20 + Donchian",
       "status": "DROP",
       "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
-      "result_summary": "현재 priority 우위 fold 2 · 평균 Δ -0.31%p",
-      "evidence": {
-        "ranker": "hybrid_50",
-        "folds_beating_current": 2,
-        "mean_delta_vs_current_pct": -0.31,
-        "worst_mdd_delta_pct": -2.98,
-        "total_test_trades": 376,
-        "alternative_positive_test_folds": 3,
-        "alternative_median_test_return_pct": 3.18,
-        "current_stitched_return_pct": 32.97,
-        "alternative_stitched_return_pct": 31.72
-      },
-      "method": null,
-      "folds": null
-    },
-    {
-      "id": "exp-ed84ff6004b2",
-      "key": "priority_ranker_review:donchian_momentum",
-      "kind": "priority_ranker_review",
-      "family_id": "donchian_momentum",
-      "family_name": "Donchian + 모멘텀",
-      "status": "DROP",
-      "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
-      "result_summary": "현재 priority 우위 fold 2 · 평균 Δ -3.70%p",
+      "result_summary": "현재 priority 우위 fold 2 · 평균 Δ -1.00%p",
       "evidence": {
         "ranker": "quality_pct",
         "folds_beating_current": 2,
-        "mean_delta_vs_current_pct": -3.7,
-        "worst_mdd_delta_pct": -5.23,
-        "total_test_trades": 339,
-        "alternative_positive_test_folds": 3,
-        "alternative_median_test_return_pct": 2.82,
-        "current_stitched_return_pct": 8.7,
-        "alternative_stitched_return_pct": -13.41
-      },
-      "method": null,
-      "folds": null
-    },
-    {
-      "id": "exp-cb604919621d",
-      "key": "smart_money_selection_review:donchian_momentum",
-      "kind": "smart_money_selection_review",
-      "family_id": "donchian_momentum",
-      "family_name": "Donchian + 모멘텀",
-      "status": "WATCH",
-      "decision": "Smart Money 방향성은 보이지만 절대 성과·MDD·반복성 또는 leave-one-fold-out 안정성 중 하나 이상이 아직 Challenger 기준에 못 미칩니다.",
-      "result_summary": "Smart Money strong · fold 2/6 · stitched Δ +1.25%p",
-      "evidence": {
-        "pattern": "mixed_positive",
-        "fixed_filter": "strong",
-        "fold_count": 6,
-        "folds_beating_baseline": 2,
-        "mean_delta_return_vs_baseline_pct": -0.38,
-        "stitched_delta_vs_baseline_pct": 1.25,
-        "worst_mdd_delta_vs_baseline_pct": -6.03,
-        "total_test_trades": 240,
-        "absolute_stitched_test_return_pct": 9.95,
-        "absolute_positive_folds": 4,
-        "absolute_median_test_return_pct": 2.9,
-        "leave_one_fold_out_min_absolute_stitched_pct": -3.86,
-        "leave_one_fold_out_min_delta_vs_baseline_pct": -33.34
+        "mean_delta_vs_current_pct": -1.0,
+        "worst_mdd_delta_pct": 1.55,
+        "total_test_trades": 338,
+        "alternative_positive_test_folds": 1,
+        "alternative_median_test_return_pct": -1.29,
+        "current_stitched_return_pct": -5.33,
+        "alternative_stitched_return_pct": -10.45
       },
       "method": null,
       "folds": null
@@ -1104,17 +1054,94 @@
       "family_name": "Donchian 단독",
       "status": "DROP",
       "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
-      "result_summary": "현재 priority 우위 fold 0 · 평균 Δ -5.80%p",
+      "result_summary": "현재 priority 우위 fold 2 · 평균 Δ -2.50%p",
       "evidence": {
         "ranker": "quality_pct",
-        "folds_beating_current": 0,
-        "mean_delta_vs_current_pct": -5.8,
-        "worst_mdd_delta_pct": -6.46,
-        "total_test_trades": 297,
-        "alternative_positive_test_folds": 2,
-        "alternative_median_test_return_pct": -1.24,
-        "current_stitched_return_pct": 26.65,
-        "alternative_stitched_return_pct": -9.04
+        "folds_beating_current": 2,
+        "mean_delta_vs_current_pct": -2.5,
+        "worst_mdd_delta_pct": -0.5,
+        "total_test_trades": 284,
+        "alternative_positive_test_folds": 3,
+        "alternative_median_test_return_pct": -0.71,
+        "current_stitched_return_pct": 1.08,
+        "alternative_stitched_return_pct": -10.32
+      },
+      "method": null,
+      "folds": null
+    },
+    {
+      "id": "exp-ed84ff6004b2",
+      "key": "priority_ranker_review:donchian_momentum",
+      "kind": "priority_ranker_review",
+      "family_id": "donchian_momentum",
+      "family_name": "Donchian + 모멘텀",
+      "status": "DROP",
+      "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
+      "result_summary": "현재 priority 우위 fold 1 · 평균 Δ -6.07%p",
+      "evidence": {
+        "ranker": "quality_pct",
+        "folds_beating_current": 1,
+        "mean_delta_vs_current_pct": -6.07,
+        "worst_mdd_delta_pct": -8.17,
+        "total_test_trades": 317,
+        "alternative_positive_test_folds": 3,
+        "alternative_median_test_return_pct": -0.92,
+        "current_stitched_return_pct": 29.73,
+        "alternative_stitched_return_pct": -9.11
+      },
+      "method": null,
+      "folds": null
+    },
+    {
+      "id": "exp-91af32cac2f4",
+      "key": "smart_money_selection_review:confirmed_sma_donchian",
+      "kind": "smart_money_selection_review",
+      "family_id": "confirmed_sma_donchian",
+      "family_name": "확인형 + SMA200·20 + Donchian",
+      "status": "WATCH",
+      "decision": "Smart Money 방향성은 보이지만 절대 성과·MDD·반복성 또는 leave-one-fold-out 안정성 중 하나 이상이 아직 Challenger 기준에 못 미칩니다.",
+      "result_summary": "Smart Money strong · fold 3/6 · stitched Δ +19.95%p",
+      "evidence": {
+        "pattern": "mixed_positive",
+        "fixed_filter": "strong",
+        "fold_count": 6,
+        "folds_beating_baseline": 3,
+        "mean_delta_return_vs_baseline_pct": 2.21,
+        "stitched_delta_vs_baseline_pct": 19.95,
+        "worst_mdd_delta_vs_baseline_pct": -5.85,
+        "total_test_trades": 251,
+        "absolute_stitched_test_return_pct": 14.62,
+        "absolute_positive_folds": 5,
+        "absolute_median_test_return_pct": 4.55,
+        "leave_one_fold_out_min_absolute_stitched_pct": 8.38,
+        "leave_one_fold_out_min_delta_vs_baseline_pct": -20.38
+      },
+      "method": null,
+      "folds": null
+    },
+    {
+      "id": "exp-d2900d349f22",
+      "key": "smart_money_selection_review:donchian_core",
+      "kind": "smart_money_selection_review",
+      "family_id": "donchian_core",
+      "family_name": "Donchian 단독",
+      "status": "WATCH",
+      "decision": "Smart Money 방향성은 보이지만 절대 성과·MDD·반복성 또는 leave-one-fold-out 안정성 중 하나 이상이 아직 Challenger 기준에 못 미칩니다.",
+      "result_summary": "Smart Money strong · fold 3/6 · stitched Δ +28.72%p",
+      "evidence": {
+        "pattern": "mixed_positive",
+        "fixed_filter": "strong",
+        "fold_count": 6,
+        "folds_beating_baseline": 3,
+        "mean_delta_return_vs_baseline_pct": 3.28,
+        "stitched_delta_vs_baseline_pct": 28.72,
+        "worst_mdd_delta_vs_baseline_pct": -3.55,
+        "total_test_trades": 219,
+        "absolute_stitched_test_return_pct": 29.8,
+        "absolute_positive_folds": 5,
+        "absolute_median_test_return_pct": 5.63,
+        "leave_one_fold_out_min_absolute_stitched_pct": 16.68,
+        "leave_one_fold_out_min_delta_vs_baseline_pct": -12.11
       },
       "method": null,
       "folds": null
@@ -1127,41 +1154,14 @@
       "family_name": "확인형 + SMA200·20 + Donchian",
       "status": "WATCH",
       "decision": "Flow 방향성은 보이지만 현재 데이터는 개발증거라 Challenger 승격을 금지하고 WATCH로 유지합니다.",
-      "result_summary": "Flow mixed_positive · strong-weak +0.10%p",
+      "result_summary": "Flow mixed_positive · strong-weak +0.15%p",
       "evidence": {
         "pattern": "mixed_positive",
-        "strong_minus_weak_mean_return_pp": 0.105,
-        "strong_minus_weak_win_rate_pp": -2.89,
+        "strong_minus_weak_mean_return_pp": 0.15,
+        "strong_minus_weak_win_rate_pp": -2.45,
         "comparable_folds": 6,
         "strong_beats_weak_folds": 4,
-        "spearman_flow_vs_trade_return": -0.091
-      },
-      "method": null,
-      "folds": null
-    },
-    {
-      "id": "exp-91af32cac2f4",
-      "key": "smart_money_selection_review:confirmed_sma_donchian",
-      "kind": "smart_money_selection_review",
-      "family_id": "confirmed_sma_donchian",
-      "family_name": "확인형 + SMA200·20 + Donchian",
-      "status": "DROP",
-      "decision": "Smart Money 고정필터가 OOS 계좌 성과를 안정적으로 개선하지 못해 현재 가설을 폐기합니다.",
-      "result_summary": "Smart Money strong · fold 3/6 · stitched Δ -23.39%p",
-      "evidence": {
-        "pattern": "not_supported",
-        "fixed_filter": "strong",
-        "fold_count": 6,
-        "folds_beating_baseline": 3,
-        "mean_delta_return_vs_baseline_pct": -3.41,
-        "stitched_delta_vs_baseline_pct": -23.39,
-        "worst_mdd_delta_vs_baseline_pct": -6.77,
-        "total_test_trades": 272,
-        "absolute_stitched_test_return_pct": 9.58,
-        "absolute_positive_folds": 4,
-        "absolute_median_test_return_pct": 3.7,
-        "leave_one_fold_out_min_absolute_stitched_pct": 0.42,
-        "leave_one_fold_out_min_delta_vs_baseline_pct": -33.88
+        "spearman_flow_vs_trade_return": -0.0837
       },
       "method": null,
       "folds": null
