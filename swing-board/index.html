@@ -67,6 +67,8 @@ svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
 main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 36px) max(16px,env(safe-area-inset-left))}
 .view{animation:rise .42s var(--ease) both}
+.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 66px);z-index:19;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--t3);opacity:0;transform:translateY(calc(var(--p,0)*36px - 36px)) rotate(calc(var(--p,0)*300deg));transition:opacity .15s,color .15s;pointer-events:none}
+.ptr.on{opacity:1}.ptr.ready{color:var(--brand)}.ptr.spin{transform:none;color:var(--brand)}.ptr.spin svg{animation:spin .8s linear infinite}.ptr svg{width:20px;height:20px}
 @keyframes flu{0%,30%{background:var(--up-soft)}100%{background:transparent}}@keyframes fld{0%,30%{background:var(--down-soft)}100%{background:transparent}}
 .fl-up,.fl-down{border-radius:6px;animation:flu 1.2s var(--ease)}.fl-down{animation-name:fld}.amt.fl-up,.amt.fl-down{width:fit-content;padding:0 6px;margin-left:-6px;border-radius:10px}
 .cols>div{min-width:0}
@@ -572,6 +574,13 @@ async function load(manual){
 try{const c=JSON.parse(localStorage.getItem("board")||"null");if(c&&c.d&&c.d.kr&&c.d.kr.rows){DATA=c.d;FETCHED_AT=c.at;FROM_CACHE=false;}}catch(e){}
 render(!!DATA);load(false);
 $("#ref").onclick=()=>load(true);
+/* 맨 위에서 아래로 당기면 새로고침 (폰). 80px 넘게 당기면 놓을 때 새 정보를 받아요 */
+(()=>{const P=80,el=document.createElement("div");el.className="ptr";el.setAttribute("aria-hidden","true");el.innerHTML=$("#ref").innerHTML;document.body.appendChild(el);
+  let y0=null,d=0;const set=()=>{el.style.setProperty("--p",Math.min(1,d/P));el.classList.toggle("on",d>8);el.classList.toggle("ready",d>=P)};
+  addEventListener("touchstart",e=>{y0=(scrollY<=0&&e.touches.length===1&&!$("#sheet").classList.contains("on")&&!el.classList.contains("spin"))?e.touches[0].clientY:null;d=0},{passive:true});
+  addEventListener("touchmove",e=>{if(y0==null)return;if(scrollY>0){y0=null;d=0;set();return}d=Math.max(0,e.touches[0].clientY-y0);set()},{passive:true});
+  addEventListener("touchend",()=>{if(y0==null)return;const go=d>=P;y0=null;d=0;set();if(!go)return;el.classList.add("spin","on");load(true).finally(()=>el.classList.remove("spin","on"))},{passive:true});
+})();
 addEventListener("scroll",()=>$("#bar").classList.toggle("scrolled",scrollY>4),{passive:true});
 addEventListener("online",()=>load(false));addEventListener("offline",()=>{FROM_CACHE=true;render(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
