@@ -1,8 +1,62 @@
 {
   "version": 1,
   "ready": true,
-  "generated_at": "2026-12-04T11:20:11+00:00",
+  "generated_at": "2026-12-05T03:53:15+00:00",
   "items": [
+    {
+      "key": "volatility_state_sizing_v2:donchian_core",
+      "id": "exp-b3b68f8e23dc",
+      "kind": "volatility_state_sizing_v2",
+      "runner": "adaptive_volatility_state_sizing",
+      "family_id": "donchian_core",
+      "family_name": "Donchian 단독",
+      "strategies": [
+        "donchian_55"
+      ],
+      "priority": 80,
+      "hypothesis": "Donchian 단독에서 고변동을 줄이는 대신 저·중변동 노출만 줄이면 다음 구간 성과가 개선되는가?",
+      "why_now": "고변동 sleeve +33.70% · 저변동 -23.84% · 중변동 +7.65% · 고변동 평균거래 플러스 fold 5/6.",
+      "test_plan": "각 rolling fold TRAIN에서 baseline / 저변동 0.5배 / 저·중변동 0.5·0.75배 / 고변동 중심 0.25·0.5·1.0 중 하나를 선택하고 다음 해 TEST에 고정 적용합니다. 1배를 넘겨 위험을 키우지는 않습니다.",
+      "params": {
+        "profile_family": "green_vol_state_reallocation_v2"
+      },
+      "source_fingerprint": "2de783a555f3",
+      "status": "DROP",
+      "decision": "고변동 우위 진단을 이용한 상태별 재배분이 다음 구간에서 안정적으로 재현되지 않았습니다.",
+      "result_summary": "4/6 fold 개선 · stitched Δ +20.84%p",
+      "created_at": "2026-12-02T18:07:03+00:00",
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 4,
+      "evidence": {
+        "fold_count": 6,
+        "folds_beating_baseline": 4,
+        "non_baseline_selected_folds": 5,
+        "mean_delta_return_pct": 3.21,
+        "median_delta_return_pct": 1.49,
+        "stitched_experiment_return_pct": 34.58,
+        "stitched_baseline_return_pct": 13.74,
+        "stitched_delta_pct": 20.84,
+        "worst_experiment_mdd_pct": -25.21,
+        "worst_baseline_mdd_pct": -22.0,
+        "selected_profile_counts": {
+          "trim_low_mid": 2,
+          "high_focus": 3,
+          "baseline": 1
+        },
+        "latest_market_state": {
+          "date": "2026-12-04",
+          "state": "risk_off",
+          "label": "하락 · SPY/QQQ 모두 200일선 아래",
+          "spy_close": 728.08,
+          "spy_sma200": 734.6497,
+          "qqq_close": 654.41,
+          "qqq_sma200": 685.2277,
+          "spy_rv20_pct": 27.78,
+          "spy_vol_percentile": 96.8
+        }
+      },
+      "last_run_at": "2026-12-05T03:53:18+00:00"
+    },
     {
       "key": "volatility_state_sizing_v2:donchian_momentum",
       "id": "exp-616b43c7943c",
@@ -14,194 +68,48 @@
         "momentum_pullback",
         "donchian_55"
       ],
-      "priority": 84,
+      "priority": 79,
       "hypothesis": "Donchian + 모멘텀에서 고변동을 줄이는 대신 저·중변동 노출만 줄이면 다음 구간 성과가 개선되는가?",
-      "why_now": "고변동 sleeve +72.09% · 저변동 -13.61% · 중변동 +11.53% · 고변동 평균거래 플러스 fold 6/6.",
+      "why_now": "고변동 sleeve +49.38% · 저변동 -10.74% · 중변동 +33.36% · 고변동 평균거래 플러스 fold 6/6.",
       "test_plan": "각 rolling fold TRAIN에서 baseline / 저변동 0.5배 / 저·중변동 0.5·0.75배 / 고변동 중심 0.25·0.5·1.0 중 하나를 선택하고 다음 해 TEST에 고정 적용합니다. 1배를 넘겨 위험을 키우지는 않습니다.",
       "params": {
         "profile_family": "green_vol_state_reallocation_v2"
       },
-      "source_fingerprint": "51bad35515ec",
+      "source_fingerprint": "19e670c68b53",
       "status": "WATCH",
       "decision": "변동성 상태별 재배분이 일부 OOS에서 개선됐지만 승격 기준에는 아직 부족합니다.",
-      "result_summary": "4/6 fold 개선 · stitched Δ -1.88%p",
+      "result_summary": "3/6 fold 개선 · stitched Δ +19.62%p",
       "created_at": "2026-12-02T18:07:03+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 3,
-      "evidence": {
-        "fold_count": 6,
-        "folds_beating_baseline": 4,
-        "non_baseline_selected_folds": 6,
-        "mean_delta_return_pct": 0.33,
-        "median_delta_return_pct": 1.64,
-        "stitched_experiment_return_pct": 27.85,
-        "stitched_baseline_return_pct": 29.73,
-        "stitched_delta_pct": -1.88,
-        "worst_experiment_mdd_pct": -22.88,
-        "worst_baseline_mdd_pct": -20.08,
-        "selected_profile_counts": {
-          "high_focus": 5,
-          "trim_low_mid": 1
-        },
-        "latest_market_state": {
-          "date": "2026-12-03",
-          "state": "mixed",
-          "label": "혼조 · SPY/QQQ 장기추세 불일치",
-          "spy_close": 739.18,
-          "spy_sma200": 734.4317,
-          "qqq_close": 672.16,
-          "qqq_sma200": 684.973,
-          "spy_rv20_pct": 31.5,
-          "spy_vol_percentile": 97.2
-        }
-      },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
-    },
-    {
-      "key": "volatility_state_sizing_v2:donchian_core",
-      "id": "exp-b3b68f8e23dc",
-      "kind": "volatility_state_sizing_v2",
-      "runner": "adaptive_volatility_state_sizing",
-      "family_id": "donchian_core",
-      "family_name": "Donchian 단독",
-      "strategies": [
-        "donchian_55"
-      ],
-      "priority": 81,
-      "hypothesis": "Donchian 단독에서 고변동을 줄이는 대신 저·중변동 노출만 줄이면 다음 구간 성과가 개선되는가?",
-      "why_now": "고변동 sleeve +42.27% · 저변동 -28.57% · 중변동 +3.51% · 고변동 평균거래 플러스 fold 5/6.",
-      "test_plan": "각 rolling fold TRAIN에서 baseline / 저변동 0.5배 / 저·중변동 0.5·0.75배 / 고변동 중심 0.25·0.5·1.0 중 하나를 선택하고 다음 해 TEST에 고정 적용합니다. 1배를 넘겨 위험을 키우지는 않습니다.",
-      "params": {
-        "profile_family": "green_vol_state_reallocation_v2"
-      },
-      "source_fingerprint": "079f0e94b030",
-      "status": "DROP",
-      "decision": "고변동 우위 진단을 이용한 상태별 재배분이 다음 구간에서 안정적으로 재현되지 않았습니다.",
-      "result_summary": "3/6 fold 개선 · stitched Δ +12.23%p",
-      "created_at": "2026-12-02T18:07:03+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 3,
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 4,
       "evidence": {
         "fold_count": 6,
         "folds_beating_baseline": 3,
-        "non_baseline_selected_folds": 5,
-        "mean_delta_return_pct": 2.58,
-        "median_delta_return_pct": 1.08,
-        "stitched_experiment_return_pct": 13.31,
-        "stitched_baseline_return_pct": 1.08,
-        "stitched_delta_pct": 12.23,
-        "worst_experiment_mdd_pct": -34.41,
-        "worst_baseline_mdd_pct": -26.95,
+        "non_baseline_selected_folds": 4,
+        "mean_delta_return_pct": 2.73,
+        "median_delta_return_pct": 0.54,
+        "stitched_experiment_return_pct": 60.04,
+        "stitched_baseline_return_pct": 40.42,
+        "stitched_delta_pct": 19.62,
+        "worst_experiment_mdd_pct": -19.59,
+        "worst_baseline_mdd_pct": -20.08,
         "selected_profile_counts": {
-          "high_focus": 4,
-          "trim_low_mid": 1,
-          "baseline": 1
+          "trim_low_mid": 4,
+          "baseline": 2
         },
         "latest_market_state": {
-          "date": "2026-12-03",
-          "state": "mixed",
-          "label": "혼조 · SPY/QQQ 장기추세 불일치",
-          "spy_close": 739.18,
-          "spy_sma200": 734.4317,
-          "qqq_close": 672.16,
-          "qqq_sma200": 684.973,
-          "spy_rv20_pct": 31.5,
-          "spy_vol_percentile": 97.2
+          "date": "2026-12-04",
+          "state": "risk_off",
+          "label": "하락 · SPY/QQQ 모두 200일선 아래",
+          "spy_close": 728.08,
+          "spy_sma200": 734.6497,
+          "qqq_close": 654.41,
+          "qqq_sma200": 685.2277,
+          "spy_rv20_pct": 27.78,
+          "spy_vol_percentile": 96.8
         }
       },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
-    },
-    {
-      "key": "volatility_state_sizing_v2:confirmed_sma_donchian",
-      "id": "exp-3cf0ccd0e73f",
-      "kind": "volatility_state_sizing_v2",
-      "runner": "adaptive_volatility_state_sizing",
-      "family_id": "confirmed_sma_donchian",
-      "family_name": "확인형 + SMA200·20 + Donchian",
-      "strategies": [
-        "confirmed_pullback",
-        "sma200_20_squeeze",
-        "donchian_55"
-      ],
-      "priority": 79,
-      "hypothesis": "확인형 + SMA200·20 + Donchian에서 고변동을 줄이는 대신 저·중변동 노출만 줄이면 다음 구간 성과가 개선되는가?",
-      "why_now": "고변동 sleeve +20.41% · 저변동 -20.62% · 중변동 +2.57% · 고변동 평균거래 플러스 fold 4/6.",
-      "test_plan": "각 rolling fold TRAIN에서 baseline / 저변동 0.5배 / 저·중변동 0.5·0.75배 / 고변동 중심 0.25·0.5·1.0 중 하나를 선택하고 다음 해 TEST에 고정 적용합니다. 1배를 넘겨 위험을 키우지는 않습니다.",
-      "params": {
-        "profile_family": "green_vol_state_reallocation_v2"
-      },
-      "source_fingerprint": "2c02e8eaf6fd",
-      "status": "DROP",
-      "decision": "고변동 우위 진단을 이용한 상태별 재배분이 다음 구간에서 안정적으로 재현되지 않았습니다.",
-      "result_summary": "0/6 fold 개선 · stitched Δ +0.00%p",
-      "created_at": "2026-11-07T02:27:52+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 20,
-      "evidence": {
-        "fold_count": 6,
-        "folds_beating_baseline": 0,
-        "non_baseline_selected_folds": 1,
-        "mean_delta_return_pct": 0.0,
-        "median_delta_return_pct": 0.0,
-        "stitched_experiment_return_pct": -5.33,
-        "stitched_baseline_return_pct": -5.33,
-        "stitched_delta_pct": 0.0,
-        "worst_experiment_mdd_pct": -28.35,
-        "worst_baseline_mdd_pct": -28.35,
-        "selected_profile_counts": {
-          "baseline": 5,
-          "trim_low_mid": 1
-        },
-        "latest_market_state": {
-          "date": "2026-12-03",
-          "state": "mixed",
-          "label": "혼조 · SPY/QQQ 장기추세 불일치",
-          "spy_close": 739.18,
-          "spy_sma200": 734.4317,
-          "qqq_close": 672.16,
-          "qqq_sma200": 684.973,
-          "spy_rv20_pct": 31.5,
-          "spy_vol_percentile": 97.2
-        }
-      },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
-    },
-    {
-      "key": "regime_gate_review:donchian_momentum",
-      "id": "exp-f2b9c03164f4",
-      "kind": "regime_gate_review",
-      "runner": "evidence_regime_gate",
-      "family_id": "donchian_momentum",
-      "family_name": "Donchian + 모멘텀",
-      "strategies": [
-        "momentum_pullback",
-        "donchian_55"
-      ],
-      "priority": 76,
-      "hypothesis": "Donchian + 모멘텀에서 시장 장세 gate를 켜는 것이 항상 켜기보다 OOS 성과를 반복 개선하는가?",
-      "why_now": "TRAIN-only gate가 TEST 2/6구간에서 기준보다 나았고 평균 수익 차이는 +0.47%p입니다.",
-      "test_plan": "이미 계산된 rolling OOS regime 연구를 자동 판독합니다. TEST를 보고 같은 fold의 gate를 다시 조정하지 않습니다.",
-      "params": {},
-      "source_fingerprint": "11a176d61d16",
-      "status": "WATCH",
-      "decision": "장세 gate가 일부 OOS 구간에서 도움됐지만 반복성 또는 등급이 충분하지 않습니다.",
-      "result_summary": "gate 도움 2/6 · stitched Δ +2.31%p",
-      "created_at": "2026-10-10T01:59:35+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 40,
-      "evidence": {
-        "grade": "C",
-        "fold_count": 6,
-        "gate_helped_folds": 2,
-        "mean_delta_return_pct": 0.47,
-        "stitched_delta_pct": 2.31,
-        "worst_mdd_delta_pct": 0.0,
-        "selected_gate_counts": {
-          "avoid_risk_off": 3,
-          "risk_on_only": 3
-        }
-      },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
+      "last_run_at": "2026-12-05T03:53:18+00:00"
     },
     {
       "key": "regime_gate_review:confirmed_sma_donchian",
@@ -215,32 +123,32 @@
         "sma200_20_squeeze",
         "donchian_55"
       ],
-      "priority": 73,
+      "priority": 76,
       "hypothesis": "확인형 + SMA200·20 + Donchian에서 시장 장세 gate를 켜는 것이 항상 켜기보다 OOS 성과를 반복 개선하는가?",
-      "why_now": "TRAIN-only gate가 TEST 1/6구간에서 기준보다 나았고 평균 수익 차이는 +0.55%p입니다.",
+      "why_now": "TRAIN-only gate가 TEST 2/6구간에서 기준보다 나았고 평균 수익 차이는 +0.71%p입니다.",
       "test_plan": "이미 계산된 rolling OOS regime 연구를 자동 판독합니다. TEST를 보고 같은 fold의 gate를 다시 조정하지 않습니다.",
       "params": {},
-      "source_fingerprint": "84d8be77df5c",
-      "status": "DROP",
-      "decision": "장세 gate의 OOS 개선이 반복되지 않아 현재 가설은 폐기합니다.",
-      "result_summary": "gate 도움 1/6 · stitched Δ +2.44%p",
+      "source_fingerprint": "501c7c91969e",
+      "status": "WATCH",
+      "decision": "장세 gate가 일부 OOS 구간에서 도움됐지만 반복성 또는 등급이 충분하지 않습니다.",
+      "result_summary": "gate 도움 2/6 · stitched Δ +5.35%p",
       "created_at": "2026-08-15T06:47:32+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 71,
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 72,
       "evidence": {
         "grade": "C",
         "fold_count": 6,
-        "gate_helped_folds": 1,
-        "mean_delta_return_pct": 0.55,
-        "stitched_delta_pct": 2.44,
-        "worst_mdd_delta_pct": 0.0,
+        "gate_helped_folds": 2,
+        "mean_delta_return_pct": 0.71,
+        "stitched_delta_pct": 5.35,
+        "worst_mdd_delta_pct": 1.41,
         "selected_gate_counts": {
-          "avoid_risk_off": 3,
-          "risk_on_only": 2,
+          "avoid_risk_off": 2,
+          "risk_on_only": 3,
           "all": 1
         }
       },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
+      "last_run_at": "2026-12-05T03:53:18+00:00"
     },
     {
       "key": "regime_gate_review:donchian_core",
@@ -254,29 +162,68 @@
       ],
       "priority": 73,
       "hypothesis": "Donchian 단독에서 시장 장세 gate를 켜는 것이 항상 켜기보다 OOS 성과를 반복 개선하는가?",
-      "why_now": "TRAIN-only gate가 TEST 1/6구간에서 기준보다 나았고 평균 수익 차이는 +0.22%p입니다.",
+      "why_now": "TRAIN-only gate가 TEST 1/6구간에서 기준보다 나았고 평균 수익 차이는 +0.12%p입니다.",
       "test_plan": "이미 계산된 rolling OOS regime 연구를 자동 판독합니다. TEST를 보고 같은 fold의 gate를 다시 조정하지 않습니다.",
       "params": {},
-      "source_fingerprint": "b6cb8e4def06",
+      "source_fingerprint": "dc404c5b2def",
       "status": "DROP",
       "decision": "장세 gate의 OOS 개선이 반복되지 않아 현재 가설은 폐기합니다.",
-      "result_summary": "gate 도움 1/6 · stitched Δ +1.20%p",
+      "result_summary": "gate 도움 1/6 · stitched Δ +0.19%p",
       "created_at": "2026-08-15T06:47:32+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 77,
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 78,
       "evidence": {
         "grade": "C",
         "fold_count": 6,
         "gate_helped_folds": 1,
-        "mean_delta_return_pct": 0.22,
-        "stitched_delta_pct": 1.2,
+        "mean_delta_return_pct": 0.12,
+        "stitched_delta_pct": 0.19,
         "worst_mdd_delta_pct": 0.0,
         "selected_gate_counts": {
-          "avoid_risk_off": 2,
-          "risk_on_only": 4
+          "avoid_risk_off": 3,
+          "risk_on_only": 2,
+          "all": 1
         }
       },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
+      "last_run_at": "2026-12-05T03:53:18+00:00"
+    },
+    {
+      "key": "regime_gate_review:donchian_momentum",
+      "id": "exp-f2b9c03164f4",
+      "kind": "regime_gate_review",
+      "runner": "evidence_regime_gate",
+      "family_id": "donchian_momentum",
+      "family_name": "Donchian + 모멘텀",
+      "strategies": [
+        "momentum_pullback",
+        "donchian_55"
+      ],
+      "priority": 73,
+      "hypothesis": "Donchian + 모멘텀에서 시장 장세 gate를 켜는 것이 항상 켜기보다 OOS 성과를 반복 개선하는가?",
+      "why_now": "TRAIN-only gate가 TEST 1/6구간에서 기준보다 나았고 평균 수익 차이는 +0.24%p입니다.",
+      "test_plan": "이미 계산된 rolling OOS regime 연구를 자동 판독합니다. TEST를 보고 같은 fold의 gate를 다시 조정하지 않습니다.",
+      "params": {},
+      "source_fingerprint": "31f4ab17520e",
+      "status": "DROP",
+      "decision": "장세 gate의 OOS 개선이 반복되지 않아 현재 가설은 폐기합니다.",
+      "result_summary": "gate 도움 1/6 · stitched Δ +0.82%p",
+      "created_at": "2026-10-10T01:59:35+00:00",
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 41,
+      "evidence": {
+        "grade": "C",
+        "fold_count": 6,
+        "gate_helped_folds": 1,
+        "mean_delta_return_pct": 0.24,
+        "stitched_delta_pct": 0.82,
+        "worst_mdd_delta_pct": 0.0,
+        "selected_gate_counts": {
+          "avoid_risk_off": 3,
+          "risk_on_only": 2,
+          "all": 1
+        }
+      },
+      "last_run_at": "2026-12-05T03:53:18+00:00"
     },
     {
       "key": "priority_ranker_review:confirmed_sma_donchian",
@@ -292,67 +239,30 @@
       ],
       "priority": 61,
       "hypothesis": "확인형 + SMA200·20 + Donchian의 동시신호 경쟁에서 quality_pct 우선순위가 현재 priority보다 다음 구간 성과를 개선하는가?",
-      "why_now": "대안 ranker의 평균 TEST 차이 -1.00%p · 현재보다 우수한 fold 2회 · 슬롯 탈락 후 +5% 후보 0건.",
+      "why_now": "대안 ranker의 평균 TEST 차이 -2.26%p · 현재보다 우수한 fold 2회 · 슬롯 탈락 후 +5% 후보 0건.",
       "test_plan": "TRAIN 분포로 만든 품질 백분위/혼합 ranker의 rolling OOS 결과를 현재 priority와 비교하고, 반복성·MDD·표본을 함께 판정합니다.",
       "params": {
         "ranker": "quality_pct"
       },
-      "source_fingerprint": "3d15f6f85dba",
+      "source_fingerprint": "12874da67ef1",
       "status": "DROP",
       "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
-      "result_summary": "현재 priority 우위 fold 2 · 평균 Δ -1.00%p",
+      "result_summary": "현재 priority 우위 fold 2 · 평균 Δ -2.26%p",
       "created_at": "2026-12-01T11:15:52+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 4,
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 5,
       "evidence": {
         "ranker": "quality_pct",
         "folds_beating_current": 2,
-        "mean_delta_vs_current_pct": -1.0,
-        "worst_mdd_delta_pct": 1.55,
-        "total_test_trades": 338,
-        "alternative_positive_test_folds": 1,
-        "alternative_median_test_return_pct": -1.29,
-        "current_stitched_return_pct": -5.33,
-        "alternative_stitched_return_pct": -10.45
+        "mean_delta_vs_current_pct": -2.26,
+        "worst_mdd_delta_pct": -7.42,
+        "total_test_trades": 370,
+        "alternative_positive_test_folds": 4,
+        "alternative_median_test_return_pct": 5.29,
+        "current_stitched_return_pct": 46.78,
+        "alternative_stitched_return_pct": 27.98
       },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
-    },
-    {
-      "key": "priority_ranker_review:donchian_core",
-      "id": "exp-828321563850",
-      "kind": "priority_ranker_review",
-      "runner": "evidence_priority_ranker",
-      "family_id": "donchian_core",
-      "family_name": "Donchian 단독",
-      "strategies": [
-        "donchian_55"
-      ],
-      "priority": 61,
-      "hypothesis": "Donchian 단독의 동시신호 경쟁에서 quality_pct 우선순위가 현재 priority보다 다음 구간 성과를 개선하는가?",
-      "why_now": "대안 ranker의 평균 TEST 차이 -2.50%p · 현재보다 우수한 fold 2회 · 슬롯 탈락 후 +5% 후보 0건.",
-      "test_plan": "TRAIN 분포로 만든 품질 백분위/혼합 ranker의 rolling OOS 결과를 현재 priority와 비교하고, 반복성·MDD·표본을 함께 판정합니다.",
-      "params": {
-        "ranker": "quality_pct"
-      },
-      "source_fingerprint": "345856fa1a84",
-      "status": "DROP",
-      "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
-      "result_summary": "현재 priority 우위 fold 2 · 평균 Δ -2.50%p",
-      "created_at": "2026-10-23T01:02:30+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 31,
-      "evidence": {
-        "ranker": "quality_pct",
-        "folds_beating_current": 2,
-        "mean_delta_vs_current_pct": -2.5,
-        "worst_mdd_delta_pct": -0.5,
-        "total_test_trades": 284,
-        "alternative_positive_test_folds": 3,
-        "alternative_median_test_return_pct": -0.71,
-        "current_stitched_return_pct": 1.08,
-        "alternative_stitched_return_pct": -10.32
-      },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
+      "last_run_at": "2026-12-05T03:53:18+00:00"
     },
     {
       "key": "priority_ranker_review:donchian_momentum",
@@ -367,73 +277,30 @@
       ],
       "priority": 58,
       "hypothesis": "Donchian + 모멘텀의 동시신호 경쟁에서 quality_pct 우선순위가 현재 priority보다 다음 구간 성과를 개선하는가?",
-      "why_now": "대안 ranker의 평균 TEST 차이 -6.07%p · 현재보다 우수한 fold 1회 · 슬롯 탈락 후 +5% 후보 0건.",
+      "why_now": "대안 ranker의 평균 TEST 차이 -5.85%p · 현재보다 우수한 fold 1회 · 슬롯 탈락 후 +5% 후보 0건.",
       "test_plan": "TRAIN 분포로 만든 품질 백분위/혼합 ranker의 rolling OOS 결과를 현재 priority와 비교하고, 반복성·MDD·표본을 함께 판정합니다.",
       "params": {
         "ranker": "quality_pct"
       },
-      "source_fingerprint": "4165c3209d9f",
+      "source_fingerprint": "5e7004ec3f1b",
       "status": "DROP",
       "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
-      "result_summary": "현재 priority 우위 fold 1 · 평균 Δ -6.07%p",
+      "result_summary": "현재 priority 우위 fold 1 · 평균 Δ -5.85%p",
       "created_at": "2026-11-12T03:27:03+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 17,
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 18,
       "evidence": {
         "ranker": "quality_pct",
         "folds_beating_current": 1,
-        "mean_delta_vs_current_pct": -6.07,
+        "mean_delta_vs_current_pct": -5.85,
         "worst_mdd_delta_pct": -8.17,
-        "total_test_trades": 317,
+        "total_test_trades": 299,
         "alternative_positive_test_folds": 3,
-        "alternative_median_test_return_pct": -0.92,
-        "current_stitched_return_pct": 29.73,
-        "alternative_stitched_return_pct": -9.11
+        "alternative_median_test_return_pct": 0.03,
+        "current_stitched_return_pct": 40.42,
+        "alternative_stitched_return_pct": 0.36
       },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
-    },
-    {
-      "key": "smart_money_selection_review:confirmed_sma_donchian",
-      "id": "exp-91af32cac2f4",
-      "kind": "smart_money_selection_review",
-      "runner": "evidence_smart_money_selection",
-      "family_id": "confirmed_sma_donchian",
-      "family_name": "확인형 + SMA200·20 + Donchian",
-      "strategies": [
-        "confirmed_pullback",
-        "sma200_20_squeeze",
-        "donchian_55"
-      ],
-      "priority": 56,
-      "hypothesis": "확인형 + SMA200·20 + Donchian에서 신호일 Smart Money Flow가 강한 후보만 남기면 다음 구간 계좌 성과가 개선되는가?",
-      "why_now": "패턴 mixed_positive · 고정필터 strong · 기준보다 우수한 fold 3/6 · stitched Δ +19.95%p.",
-      "test_plan": "62/75점 임계값은 사전에 고정하고, 기존 품질 강도만 각 fold TRAIN에서 결정한 뒤 다음 해 TEST에서 baseline과 비교합니다. 개발증거이므로 자동 승격은 금지합니다.",
-      "params": {
-        "fixed_filter": "strong"
-      },
-      "source_fingerprint": "fdca4afe6999",
-      "status": "WATCH",
-      "decision": "Smart Money 방향성은 보이지만 절대 성과·MDD·반복성 또는 leave-one-fold-out 안정성 중 하나 이상이 아직 Challenger 기준에 못 미칩니다.",
-      "result_summary": "Smart Money strong · fold 3/6 · stitched Δ +19.95%p",
-      "created_at": "2026-11-25T05:06:36+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 8,
-      "evidence": {
-        "pattern": "mixed_positive",
-        "fixed_filter": "strong",
-        "fold_count": 6,
-        "folds_beating_baseline": 3,
-        "mean_delta_return_vs_baseline_pct": 2.21,
-        "stitched_delta_vs_baseline_pct": 19.95,
-        "worst_mdd_delta_vs_baseline_pct": -5.85,
-        "total_test_trades": 251,
-        "absolute_stitched_test_return_pct": 14.62,
-        "absolute_positive_folds": 5,
-        "absolute_median_test_return_pct": 4.55,
-        "leave_one_fold_out_min_absolute_stitched_pct": 8.38,
-        "leave_one_fold_out_min_delta_vs_baseline_pct": -20.38
-      },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
+      "last_run_at": "2026-12-05T03:53:18+00:00"
     },
     {
       "key": "smart_money_selection_review:donchian_core",
@@ -447,34 +314,71 @@
       ],
       "priority": 56,
       "hypothesis": "Donchian 단독에서 신호일 Smart Money Flow가 강한 후보만 남기면 다음 구간 계좌 성과가 개선되는가?",
-      "why_now": "패턴 mixed_positive · 고정필터 strong · 기준보다 우수한 fold 3/6 · stitched Δ +28.72%p.",
+      "why_now": "패턴 mixed_positive · 고정필터 strong · 기준보다 우수한 fold 3/6 · stitched Δ +9.76%p.",
       "test_plan": "62/75점 임계값은 사전에 고정하고, 기존 품질 강도만 각 fold TRAIN에서 결정한 뒤 다음 해 TEST에서 baseline과 비교합니다. 개발증거이므로 자동 승격은 금지합니다.",
       "params": {
         "fixed_filter": "strong"
       },
-      "source_fingerprint": "153381c4b166",
+      "source_fingerprint": "35054f27f1ff",
       "status": "WATCH",
       "decision": "Smart Money 방향성은 보이지만 절대 성과·MDD·반복성 또는 leave-one-fold-out 안정성 중 하나 이상이 아직 Challenger 기준에 못 미칩니다.",
-      "result_summary": "Smart Money strong · fold 3/6 · stitched Δ +28.72%p",
+      "result_summary": "Smart Money strong · fold 3/6 · stitched Δ +9.76%p",
       "created_at": "2026-12-03T21:51:47+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 2,
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 3,
       "evidence": {
         "pattern": "mixed_positive",
         "fixed_filter": "strong",
         "fold_count": 6,
         "folds_beating_baseline": 3,
-        "mean_delta_return_vs_baseline_pct": 3.28,
-        "stitched_delta_vs_baseline_pct": 28.72,
-        "worst_mdd_delta_vs_baseline_pct": -3.55,
-        "total_test_trades": 219,
-        "absolute_stitched_test_return_pct": 29.8,
+        "mean_delta_return_vs_baseline_pct": 0.53,
+        "stitched_delta_vs_baseline_pct": 9.76,
+        "worst_mdd_delta_vs_baseline_pct": -4.0,
+        "total_test_trades": 226,
+        "absolute_stitched_test_return_pct": 23.5,
         "absolute_positive_folds": 5,
-        "absolute_median_test_return_pct": 5.63,
-        "leave_one_fold_out_min_absolute_stitched_pct": 16.68,
-        "leave_one_fold_out_min_delta_vs_baseline_pct": -12.11
+        "absolute_median_test_return_pct": 4.04,
+        "leave_one_fold_out_min_absolute_stitched_pct": 10.94,
+        "leave_one_fold_out_min_delta_vs_baseline_pct": -23.8
       },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
+      "last_run_at": "2026-12-05T03:53:18+00:00"
+    },
+    {
+      "key": "priority_ranker_review:donchian_core",
+      "id": "exp-828321563850",
+      "kind": "priority_ranker_review",
+      "runner": "evidence_priority_ranker",
+      "family_id": "donchian_core",
+      "family_name": "Donchian 단독",
+      "strategies": [
+        "donchian_55"
+      ],
+      "priority": 55,
+      "hypothesis": "Donchian 단독의 동시신호 경쟁에서 quality_pct 우선순위가 현재 priority보다 다음 구간 성과를 개선하는가?",
+      "why_now": "대안 ranker의 평균 TEST 차이 -6.80%p · 현재보다 우수한 fold 0회 · 슬롯 탈락 후 +5% 후보 0건.",
+      "test_plan": "TRAIN 분포로 만든 품질 백분위/혼합 ranker의 rolling OOS 결과를 현재 priority와 비교하고, 반복성·MDD·표본을 함께 판정합니다.",
+      "params": {
+        "ranker": "quality_pct"
+      },
+      "source_fingerprint": "fa4f3a1f5e18",
+      "status": "DROP",
+      "decision": "대안 priority가 현재 방식보다 안정적으로 우월하지 않아 폐기합니다.",
+      "result_summary": "현재 priority 우위 fold 0 · 평균 Δ -6.80%p",
+      "created_at": "2026-10-23T01:02:30+00:00",
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 32,
+      "evidence": {
+        "ranker": "quality_pct",
+        "folds_beating_current": 0,
+        "mean_delta_vs_current_pct": -6.8,
+        "worst_mdd_delta_pct": -7.24,
+        "total_test_trades": 288,
+        "alternative_positive_test_folds": 2,
+        "alternative_median_test_return_pct": -1.0,
+        "current_stitched_return_pct": 13.74,
+        "alternative_stitched_return_pct": -24.7
+      },
+      "last_run_at": "2026-12-05T03:53:18+00:00"
     },
     {
       "key": "flow_selection_review:confirmed_sma_donchian",
@@ -490,30 +394,115 @@
       ],
       "priority": 50,
       "hypothesis": "신호일의 섹터 Flow가 강한 후보를 우선하는 것이 이후 거래 품질과 반복적으로 연결되는가?",
-      "why_now": "Flow 패턴 mixed_positive · strong-weak 평균수익 차이 +0.15%p · 비교가능 fold 6개 중 strong 우위 4개.",
+      "why_now": "Flow 패턴 mixed_positive · strong-weak 평균수익 차이 +0.14%p · 비교가능 fold 6개 중 strong 우위 4개.",
       "test_plan": "Flow는 현재 개발증거이므로 결과가 좋아도 자동 Challenger 승격은 금지하고 WATCH까지만 허용합니다.",
       "params": {},
-      "source_fingerprint": "042a4c3db7bb",
+      "source_fingerprint": "0f409e64cc4d",
       "status": "WATCH",
       "decision": "Flow 방향성은 보이지만 현재 데이터는 개발증거라 Challenger 승격을 금지하고 WATCH로 유지합니다.",
-      "result_summary": "Flow mixed_positive · strong-weak +0.15%p",
+      "result_summary": "Flow mixed_positive · strong-weak +0.14%p",
       "created_at": "2026-11-25T05:06:36+00:00",
-      "updated_at": "2026-12-04T11:20:11+00:00",
-      "attempts": 8,
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 9,
       "evidence": {
         "pattern": "mixed_positive",
-        "strong_minus_weak_mean_return_pp": 0.15,
+        "strong_minus_weak_mean_return_pp": 0.142,
         "strong_minus_weak_win_rate_pp": -2.45,
         "comparable_folds": 6,
         "strong_beats_weak_folds": 4,
-        "spearman_flow_vs_trade_return": -0.0837
+        "spearman_flow_vs_trade_return": -0.0841
       },
-      "last_run_at": "2026-12-04T11:20:14+00:00"
+      "last_run_at": "2026-12-05T03:53:18+00:00"
+    },
+    {
+      "key": "smart_money_selection_review:confirmed_sma_donchian",
+      "id": "exp-91af32cac2f4",
+      "kind": "smart_money_selection_review",
+      "runner": "evidence_smart_money_selection",
+      "family_id": "confirmed_sma_donchian",
+      "family_name": "확인형 + SMA200·20 + Donchian",
+      "strategies": [
+        "confirmed_pullback",
+        "sma200_20_squeeze",
+        "donchian_55"
+      ],
+      "priority": 42,
+      "hypothesis": "확인형 + SMA200·20 + Donchian에서 신호일 Smart Money Flow가 강한 후보만 남기면 다음 구간 계좌 성과가 개선되는가?",
+      "why_now": "패턴 not_supported · 고정필터 strong · 기준보다 우수한 fold 2/6 · stitched Δ -35.58%p.",
+      "test_plan": "62/75점 임계값은 사전에 고정하고, 기존 품질 강도만 각 fold TRAIN에서 결정한 뒤 다음 해 TEST에서 baseline과 비교합니다. 개발증거이므로 자동 승격은 금지합니다.",
+      "params": {
+        "fixed_filter": "strong"
+      },
+      "source_fingerprint": "56d33b2246ca",
+      "status": "DROP",
+      "decision": "Smart Money 고정필터가 OOS 계좌 성과를 안정적으로 개선하지 못해 현재 가설을 폐기합니다.",
+      "result_summary": "Smart Money strong · fold 2/6 · stitched Δ -35.58%p",
+      "created_at": "2026-11-25T05:06:36+00:00",
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 9,
+      "evidence": {
+        "pattern": "not_supported",
+        "fixed_filter": "strong",
+        "fold_count": 6,
+        "folds_beating_baseline": 2,
+        "mean_delta_return_vs_baseline_pct": -4.73,
+        "stitched_delta_vs_baseline_pct": -35.58,
+        "worst_mdd_delta_vs_baseline_pct": -13.32,
+        "total_test_trades": 273,
+        "absolute_stitched_test_return_pct": 11.2,
+        "absolute_positive_folds": 3,
+        "absolute_median_test_return_pct": 2.44,
+        "leave_one_fold_out_min_absolute_stitched_pct": -1.1,
+        "leave_one_fold_out_min_delta_vs_baseline_pct": -49.26
+      },
+      "last_run_at": "2026-12-05T03:53:18+00:00"
+    },
+    {
+      "key": "smart_money_selection_review:donchian_momentum",
+      "id": "exp-cb604919621d",
+      "kind": "smart_money_selection_review",
+      "runner": "evidence_smart_money_selection",
+      "family_id": "donchian_momentum",
+      "family_name": "Donchian + 모멘텀",
+      "strategies": [
+        "momentum_pullback",
+        "donchian_55"
+      ],
+      "priority": 42,
+      "hypothesis": "Donchian + 모멘텀에서 신호일 Smart Money Flow가 강한 후보만 남기면 다음 구간 계좌 성과가 개선되는가?",
+      "why_now": "패턴 not_supported · 고정필터 strong · 기준보다 우수한 fold 2/6 · stitched Δ -26.61%p.",
+      "test_plan": "62/75점 임계값은 사전에 고정하고, 기존 품질 강도만 각 fold TRAIN에서 결정한 뒤 다음 해 TEST에서 baseline과 비교합니다. 개발증거이므로 자동 승격은 금지합니다.",
+      "params": {
+        "fixed_filter": "strong"
+      },
+      "source_fingerprint": "fef518cb85cd",
+      "status": "DROP",
+      "decision": "Smart Money 고정필터가 OOS 계좌 성과를 안정적으로 개선하지 못해 현재 가설을 폐기합니다.",
+      "result_summary": "Smart Money strong · fold 2/6 · stitched Δ -26.61%p",
+      "created_at": "2026-12-05T03:53:15+00:00",
+      "updated_at": "2026-12-05T03:53:15+00:00",
+      "attempts": 1,
+      "evidence": {
+        "pattern": "not_supported",
+        "fixed_filter": "strong",
+        "fold_count": 6,
+        "folds_beating_baseline": 2,
+        "mean_delta_return_vs_baseline_pct": -3.98,
+        "stitched_delta_vs_baseline_pct": -26.61,
+        "worst_mdd_delta_vs_baseline_pct": -9.66,
+        "total_test_trades": 237,
+        "absolute_stitched_test_return_pct": 13.81,
+        "absolute_positive_folds": 4,
+        "absolute_median_test_return_pct": 2.09,
+        "leave_one_fold_out_min_absolute_stitched_pct": 2.23,
+        "leave_one_fold_out_min_delta_vs_baseline_pct": -33.94
+      },
+      "last_run_at": "2026-12-05T03:53:18+00:00"
     }
   ],
   "counts": {
-    "WATCH": 5,
-    "DROP": 7
+    "DROP": 8,
+    "WATCH": 4
   },
   "history": [
     {
@@ -3013,16 +3002,73 @@
       "last_run_at": "2026-12-02T18:07:06+00:00",
       "retired_at": "2026-12-03T21:51:47+00:00",
       "retired_reason": "현재 진단에서 더 이상 실험 트리거가 유지되지 않음"
+    },
+    {
+      "key": "volatility_state_sizing_v2:confirmed_sma_donchian",
+      "id": "exp-3cf0ccd0e73f",
+      "kind": "volatility_state_sizing_v2",
+      "runner": "adaptive_volatility_state_sizing",
+      "family_id": "confirmed_sma_donchian",
+      "family_name": "확인형 + SMA200·20 + Donchian",
+      "strategies": [
+        "confirmed_pullback",
+        "sma200_20_squeeze",
+        "donchian_55"
+      ],
+      "priority": 79,
+      "hypothesis": "확인형 + SMA200·20 + Donchian에서 고변동을 줄이는 대신 저·중변동 노출만 줄이면 다음 구간 성과가 개선되는가?",
+      "why_now": "고변동 sleeve +20.41% · 저변동 -20.62% · 중변동 +2.57% · 고변동 평균거래 플러스 fold 4/6.",
+      "test_plan": "각 rolling fold TRAIN에서 baseline / 저변동 0.5배 / 저·중변동 0.5·0.75배 / 고변동 중심 0.25·0.5·1.0 중 하나를 선택하고 다음 해 TEST에 고정 적용합니다. 1배를 넘겨 위험을 키우지는 않습니다.",
+      "params": {
+        "profile_family": "green_vol_state_reallocation_v2"
+      },
+      "source_fingerprint": "2c02e8eaf6fd",
+      "status": "DROP",
+      "decision": "고변동 우위 진단을 이용한 상태별 재배분이 다음 구간에서 안정적으로 재현되지 않았습니다.",
+      "result_summary": "0/6 fold 개선 · stitched Δ +0.00%p",
+      "created_at": "2026-11-07T02:27:52+00:00",
+      "updated_at": "2026-12-04T11:20:11+00:00",
+      "attempts": 20,
+      "evidence": {
+        "fold_count": 6,
+        "folds_beating_baseline": 0,
+        "non_baseline_selected_folds": 1,
+        "mean_delta_return_pct": 0.0,
+        "median_delta_return_pct": 0.0,
+        "stitched_experiment_return_pct": -5.33,
+        "stitched_baseline_return_pct": -5.33,
+        "stitched_delta_pct": 0.0,
+        "worst_experiment_mdd_pct": -28.35,
+        "worst_baseline_mdd_pct": -28.35,
+        "selected_profile_counts": {
+          "baseline": 5,
+          "trim_low_mid": 1
+        },
+        "latest_market_state": {
+          "date": "2026-12-03",
+          "state": "mixed",
+          "label": "혼조 · SPY/QQQ 장기추세 불일치",
+          "spy_close": 739.18,
+          "spy_sma200": 734.4317,
+          "qqq_close": 672.16,
+          "qqq_sma200": 684.973,
+          "spy_rv20_pct": 31.5,
+          "spy_vol_percentile": 97.2
+        }
+      },
+      "last_run_at": "2026-12-04T11:20:14+00:00",
+      "retired_at": "2026-12-05T03:53:15+00:00",
+      "retired_reason": "현재 진단에서 더 이상 실험 트리거가 유지되지 않음"
     }
   ],
   "source_generated_at": {
-    "walkforward": "2026-12-04T11:18:16+00:00",
-    "regime": "2026-12-04T11:18:26+00:00",
-    "volatility": "2026-12-04T11:18:33+00:00",
-    "priority": "2026-12-04T11:18:41+00:00",
-    "flow": "2026-12-04T11:19:09+00:00",
-    "smart_money": "2026-12-04T11:19:14+00:00",
-    "smart_component": "2026-12-04T11:19:20+00:00"
+    "walkforward": "2026-12-05T03:51:28+00:00",
+    "regime": "2026-12-05T03:51:37+00:00",
+    "volatility": "2026-12-05T03:51:44+00:00",
+    "priority": "2026-12-05T03:51:51+00:00",
+    "flow": "2026-12-05T03:52:18+00:00",
+    "smart_money": "2026-12-05T03:52:23+00:00",
+    "smart_component": "2026-12-05T03:52:29+00:00"
   },
   "policy": {
     "automatic_hypothesis_generation": true,
@@ -3040,9 +3086,9 @@
       "WATCH"
     ]
   },
-  "updated_at": "2026-12-04T11:20:14+00:00",
+  "updated_at": "2026-12-05T03:53:18+00:00",
   "last_runner": {
-    "ran_at": "2026-12-04T11:20:14+00:00",
+    "ran_at": "2026-12-05T03:53:18+00:00",
     "executed": 12,
     "max_runs": 12,
     "production_mutation": false,
