@@ -155,6 +155,7 @@ main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-righ
 .chip{font-size:var(--fs-micro);font-weight:700;border-radius:6px;padding:2px 6px;flex:none}
 .c-buy{background:var(--ok-soft);color:var(--ok)}.c-time{background:var(--brand-soft);color:var(--brand)}.c-stop{background:var(--down-soft);color:var(--down)}.c-soon{background:var(--amber-soft);color:var(--amber)}.c-hold{background:var(--fill);color:var(--t2)}
 .row svg.sp{width:36px;height:22px;flex:none}
+.row .r.pend{color:var(--t3);font-weight:600}
 .row .rt{text-align:right;flex:none;min-width:70px}
 .row .p{font-size:15px;font-weight:700;letter-spacing:-.025em}
 .row .r{font-size:13px;font-weight:650;margin-top:2px}
@@ -422,9 +423,9 @@ function holdings(m,emptyText){
   if(SORT==="ret")ROWS.sort((a,b)=>(b.ret??-9)-(a.ret??-9));else if(SORT==="name")ROWS.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
   return `<section class="block" aria-label="보유 종목"><div class="h"><h2>보유 종목</h2>${ROWS.length>1?`<div class="seg" role="group" aria-label="보유 종목 정렬">${SORTS.map(([k,t])=>`<button class="sc${SORT===k?" on":""}" data-sort="${k}" aria-pressed="${SORT===k}">${t}</button>`).join("")}</div>`:`<span class="aside">눌러서 자세히</span>`}</div>
    ${ROWS.length?`<div class="list">${ROWS.map((o,i)=>`<button class="row" data-i="${i}" aria-label="${esc(o.name)} 상세 보기">${avatar(o.name,o.code,o.day,o.hold)}
-     <div class="mid"><div class="nm">${esc(o.name)}</div><div class="sb"><span class="chip c-${o.near?"soon":o.k}">${o.near?"손절 근접":CHIP[o.k]}</span><span>${o.sub}</span></div></div>
-     ${spark(o.spark,o.base)}
-     <div class="rt tnum"><div class="p">${m==="kr"?won(o.price):usd(o.price)}</div><div class="r ${cls(o.ret)}" data-fk="r-${m}-${esc(o.code)}" data-fv="${o.ret??""}">${pct(o.ret,1)}</div></div></button>`).join("")}</div>`
+     <div class="mid"><div class="nm">${esc(o.name)}</div><div class="sb"><span class="chip c-${o.near?"soon":o.k}">${o.near?"손절 근접":CHIP[o.k]}</span><span>${o.price==null?"시세 대기":o.sub}</span></div></div>
+     ${o.price==null?"":spark(o.spark,o.base)}
+     ${o.price==null&&o.entry!=null?`<div class="rt tnum"><div class="p">${m==="kr"?won(o.entry):usd(o.entry)}</div><div class="r pend">매수가</div></div>`:`<div class="rt tnum"><div class="p">${m==="kr"?won(o.price):usd(o.price)}</div><div class="r ${cls(o.ret)}" data-fk="r-${m}-${esc(o.code)}" data-fv="${o.ret??""}">${pct(o.ret,1)}</div></div>`}</button>`).join("")}</div>`
    :`<div class="empty">${EMPTY_ART}<b>보유 종목이 없어요</b><span>${emptyText}</span></div>`}</section>`;
 }
 function perf(s,costNote,cum){
