@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated_at": "2026-12-05T04:45:37+00:00",
+  "generated_at": "2026-12-08T08:39:07+00:00",
   "status": "ENTRY_TIMING_RESEARCH",
   "research_only": true,
   "production_rules_mutated": false,
-  "pool_generated_at": "2026-12-05T03:50:31+00:00",
+  "pool_generated_at": "2026-12-08T07:55:00+00:00",
   "train_end_exclusive": "2024-04-04",
   "forward_start_date": "2026-08-14",
   "wait_bars": 3,
@@ -12,7 +12,7 @@
   "strategies": {
     "confirmed_pullback": {
       "name": "확인형 눌림반등",
-      "signals": 245,
+      "signals": 244,
       "entries": {
         "next_open": {
           "label": "현재 규칙",
@@ -56,7 +56,7 @@
             "worst_trade_pct": -6.43,
             "top_symbol_share_pct": null
           },
-          "fill_rate": 0.825,
+          "fill_rate": 0.828,
           "passes_gate": null,
           "fail_reasons": []
         },
@@ -102,7 +102,7 @@
             "worst_trade_pct": -4.45,
             "top_symbol_share_pct": null
           },
-          "fill_rate": 0.658,
+          "fill_rate": 0.661,
           "passes_gate": false,
           "fail_reasons": [
             "학습구간에서 현재 규칙보다 뚜렷하게 낫지 않음",
@@ -151,7 +151,7 @@
             "worst_trade_pct": -6.16,
             "top_symbol_share_pct": null
           },
-          "fill_rate": 0.726,
+          "fill_rate": 0.73,
           "passes_gate": false,
           "fail_reasons": [
             "검증구간에서 현재 규칙보다 낫지 않음"
@@ -199,7 +199,7 @@
             "worst_trade_pct": -4.99,
             "top_symbol_share_pct": null
           },
-          "fill_rate": 0.786,
+          "fill_rate": 0.79,
           "passes_gate": false,
           "fail_reasons": [
             "학습구간에서 현재 규칙보다 뚜렷하게 낫지 않음"
@@ -247,7 +247,7 @@
             "worst_trade_pct": -2.38,
             "top_symbol_share_pct": null
           },
-          "fill_rate": 0.338,
+          "fill_rate": 0.339,
           "passes_gate": false,
           "fail_reasons": [
             "표본 부족"
@@ -257,17 +257,17 @@
           "label": "반등 확인 후",
           "note": "신호 다음 날 고가를 넘어설 때 매수, 3일 안에 못 넘으면 포기",
           "train": {
-            "trades": 105,
-            "avg_return_pct": 0.261,
-            "median_return_pct": 0.21,
-            "win_rate_pct": 50.5,
-            "profit_factor": 1.173,
-            "target_hit_pct": 13.3,
-            "stop_pct": 25.7,
-            "avg_held_bars": 6.38,
-            "return_per_bar_pct": 0.0409,
+            "trades": 104,
+            "avg_return_pct": 0.275,
+            "median_return_pct": 0.233,
+            "win_rate_pct": 51.0,
+            "profit_factor": 1.181,
+            "target_hit_pct": 13.5,
+            "stop_pct": 26.0,
+            "avg_held_bars": 6.37,
+            "return_per_bar_pct": 0.0432,
             "worst_trade_pct": -15.9,
-            "top_symbol_share_pct": 65.0
+            "top_symbol_share_pct": 62.4
           },
           "oos": {
             "trades": 44,
@@ -295,7 +295,7 @@
             "worst_trade_pct": -8.43,
             "top_symbol_share_pct": null
           },
-          "fill_rate": 0.637,
+          "fill_rate": 0.635,
           "passes_gate": false,
           "fail_reasons": [
             "학습구간에서 현재 규칙보다 뚜렷하게 낫지 않음",
@@ -306,17 +306,17 @@
           "label": "양봉 확인 후",
           "note": "신호 뒤 처음으로 오르며 마감한 날의 다음 시가에 매수 (3일 한도)",
           "train": {
-            "trades": 103,
-            "avg_return_pct": 0.42,
-            "median_return_pct": 0.64,
-            "win_rate_pct": 57.3,
-            "profit_factor": 1.279,
-            "target_hit_pct": 17.5,
-            "stop_pct": 17.5,
-            "avg_held_bars": 6.89,
-            "return_per_bar_pct": 0.0609,
+            "trades": 102,
+            "avg_return_pct": 0.442,
+            "median_return_pct": 0.748,
+            "win_rate_pct": 57.8,
+            "profit_factor": 1.294,
+            "target_hit_pct": 17.6,
+            "stop_pct": 17.6,
+            "avg_held_bars": 6.88,
+            "return_per_bar_pct": 0.0642,
             "worst_trade_pct": -14.23,
-            "top_symbol_share_pct": 60.9
+            "top_symbol_share_pct": 58.4
           },
           "oos": {
             "trades": 50,
@@ -344,7 +344,7 @@
             "worst_trade_pct": -6.87,
             "top_symbol_share_pct": null
           },
-          "fill_rate": 0.654,
+          "fill_rate": 0.652,
           "passes_gate": false,
           "fail_reasons": [
             "학습구간에서 현재 규칙보다 뚜렷하게 낫지 않음",
@@ -1056,105 +1056,6 @@
     }
   },
   "signal_families": {
-    "breakout_20d": {
-      "name": "20일 신고가 돌파",
-      "train": {
-        "trades": 2225,
-        "avg_return_pct": -0.266,
-        "median_return_pct": -1.365,
-        "win_rate_pct": 41.8,
-        "profit_factor": 0.852,
-        "worst_trade_pct": -24.5,
-        "top_symbol_share_pct": null,
-        "avg_held_days": 6.87
-      },
-      "oos": {
-        "trades": 954,
-        "avg_return_pct": 0.008,
-        "median_return_pct": -1.317,
-        "win_rate_pct": 44.8,
-        "profit_factor": 1.004,
-        "worst_trade_pct": -18.45,
-        "top_symbol_share_pct": 802.6,
-        "avg_held_days": 6.77
-      },
-      "forward": {
-        "trades": 84,
-        "avg_return_pct": -0.536,
-        "median_return_pct": -2.119,
-        "win_rate_pct": 35.7,
-        "profit_factor": 0.762,
-        "worst_trade_pct": -6.51,
-        "top_symbol_share_pct": null,
-        "avg_held_days": 5.76
-      }
-    },
-    "donchian_55": {
-      "name": "Donchian 55일 돌파",
-      "train": {
-        "trades": 5391,
-        "avg_return_pct": 0.74,
-        "median_return_pct": -2.929,
-        "win_rate_pct": 31.8,
-        "profit_factor": 1.257,
-        "worst_trade_pct": -26.49,
-        "top_symbol_share_pct": 35.0,
-        "avg_held_days": 30.26
-      },
-      "oos": {
-        "trades": 2516,
-        "avg_return_pct": 1.296,
-        "median_return_pct": -3.304,
-        "win_rate_pct": 33.4,
-        "profit_factor": 1.396,
-        "worst_trade_pct": -20.81,
-        "top_symbol_share_pct": 27.8,
-        "avg_held_days": 30.2
-      },
-      "forward": {
-        "trades": 158,
-        "avg_return_pct": -2.592,
-        "median_return_pct": -4.03,
-        "win_rate_pct": 26.6,
-        "profit_factor": 0.337,
-        "worst_trade_pct": -13.51,
-        "top_symbol_share_pct": null,
-        "avg_held_days": 19.93
-      }
-    },
-    "volume_breakout": {
-      "name": "거래량 동반 돌파",
-      "train": {
-        "trades": 401,
-        "avg_return_pct": 0.1,
-        "median_return_pct": -0.058,
-        "win_rate_pct": 49.9,
-        "profit_factor": 1.059,
-        "worst_trade_pct": -11.23,
-        "top_symbol_share_pct": 123.6,
-        "avg_held_days": 6.35
-      },
-      "oos": {
-        "trades": 150,
-        "avg_return_pct": -0.352,
-        "median_return_pct": -0.381,
-        "win_rate_pct": 48.0,
-        "profit_factor": 0.842,
-        "worst_trade_pct": -19.86,
-        "top_symbol_share_pct": null,
-        "avg_held_days": 6.69
-      },
-      "forward": {
-        "trades": 11,
-        "avg_return_pct": -0.43,
-        "median_return_pct": -1.095,
-        "win_rate_pct": 45.5,
-        "profit_factor": 0.807,
-        "worst_trade_pct": -11.01,
-        "top_symbol_share_pct": null,
-        "avg_held_days": 7.09
-      }
-    },
     "confirmed_pullback": {
       "name": "확인형 눌림반등",
       "train": {
@@ -1188,12 +1089,78 @@
         "avg_held_days": 4.89
       }
     },
+    "breakout_20d": {
+      "name": "20일 신고가 돌파",
+      "train": {
+        "trades": 2213,
+        "avg_return_pct": -0.264,
+        "median_return_pct": -1.37,
+        "win_rate_pct": 41.8,
+        "profit_factor": 0.853,
+        "worst_trade_pct": -24.5,
+        "top_symbol_share_pct": null,
+        "avg_held_days": 6.87
+      },
+      "oos": {
+        "trades": 954,
+        "avg_return_pct": 0.008,
+        "median_return_pct": -1.317,
+        "win_rate_pct": 44.8,
+        "profit_factor": 1.004,
+        "worst_trade_pct": -18.45,
+        "top_symbol_share_pct": 802.6,
+        "avg_held_days": 6.77
+      },
+      "forward": {
+        "trades": 84,
+        "avg_return_pct": -0.543,
+        "median_return_pct": -2.176,
+        "win_rate_pct": 35.7,
+        "profit_factor": 0.767,
+        "worst_trade_pct": -7.75,
+        "top_symbol_share_pct": null,
+        "avg_held_days": 5.94
+      }
+    },
+    "donchian_55": {
+      "name": "Donchian 55일 돌파",
+      "train": {
+        "trades": 5358,
+        "avg_return_pct": 0.744,
+        "median_return_pct": -2.931,
+        "win_rate_pct": 31.8,
+        "profit_factor": 1.258,
+        "worst_trade_pct": -26.49,
+        "top_symbol_share_pct": 35.0,
+        "avg_held_days": 30.28
+      },
+      "oos": {
+        "trades": 2516,
+        "avg_return_pct": 1.296,
+        "median_return_pct": -3.304,
+        "win_rate_pct": 33.4,
+        "profit_factor": 1.396,
+        "worst_trade_pct": -20.81,
+        "top_symbol_share_pct": 27.8,
+        "avg_held_days": 30.2
+      },
+      "forward": {
+        "trades": 160,
+        "avg_return_pct": -2.541,
+        "median_return_pct": -3.963,
+        "win_rate_pct": 25.0,
+        "profit_factor": 0.346,
+        "worst_trade_pct": -13.51,
+        "top_symbol_share_pct": null,
+        "avg_held_days": 20.39
+      }
+    },
     "larry_williams_vb": {
       "name": "Larry Williams식 변동성 돌파",
       "train": {
-        "trades": 11142,
+        "trades": 11122,
         "avg_return_pct": -0.366,
-        "median_return_pct": -0.363,
+        "median_return_pct": -0.362,
         "win_rate_pct": 32.6,
         "profit_factor": 0.437,
         "worst_trade_pct": -10.52,
@@ -1211,11 +1178,11 @@
         "avg_held_days": 1
       },
       "forward": {
-        "trades": 643,
-        "avg_return_pct": -0.333,
-        "median_return_pct": -0.366,
-        "win_rate_pct": 33.6,
-        "profit_factor": 0.495,
+        "trades": 652,
+        "avg_return_pct": -0.344,
+        "median_return_pct": -0.367,
+        "win_rate_pct": 33.4,
+        "profit_factor": 0.483,
         "worst_trade_pct": -6.37,
         "top_symbol_share_pct": null,
         "avg_held_days": 1
@@ -1252,6 +1219,39 @@
         "worst_trade_pct": -6.07,
         "top_symbol_share_pct": null,
         "avg_held_days": 5.58
+      }
+    },
+    "volume_breakout": {
+      "name": "거래량 동반 돌파",
+      "train": {
+        "trades": 398,
+        "avg_return_pct": 0.099,
+        "median_return_pct": -0.066,
+        "win_rate_pct": 49.7,
+        "profit_factor": 1.058,
+        "worst_trade_pct": -11.23,
+        "top_symbol_share_pct": 125.0,
+        "avg_held_days": 6.33
+      },
+      "oos": {
+        "trades": 150,
+        "avg_return_pct": -0.352,
+        "median_return_pct": -0.381,
+        "win_rate_pct": 48.0,
+        "profit_factor": 0.842,
+        "worst_trade_pct": -19.86,
+        "top_symbol_share_pct": null,
+        "avg_held_days": 6.69
+      },
+      "forward": {
+        "trades": 11,
+        "avg_return_pct": -0.43,
+        "median_return_pct": -1.095,
+        "win_rate_pct": 45.5,
+        "profit_factor": 0.807,
+        "worst_trade_pct": -11.01,
+        "top_symbol_share_pct": null,
+        "avg_held_days": 7.09
       }
     },
     "sma200_20_squeeze": {
