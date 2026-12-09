@@ -156,6 +156,7 @@ main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-righ
 .c-buy{background:var(--ok-soft);color:var(--ok)}.c-time{background:var(--brand-soft);color:var(--brand)}.c-stop{background:var(--down-soft);color:var(--down)}.c-soon{background:var(--amber-soft);color:var(--amber)}.c-hold{background:var(--fill);color:var(--t2)}
 .row svg.sp{width:36px;height:22px;flex:none}
 .row .r.pend{color:var(--t3);font-weight:600}
+.hero .rate.pend{color:var(--t3);font-weight:600;font-size:14px}
 .row .rt{text-align:right;flex:none;min-width:70px}
 .row .p{font-size:15px;font-weight:700;letter-spacing:-.025em}
 .row .r{font-size:13px;font-weight:650;margin-top:2px}
@@ -393,7 +394,8 @@ function hero(o){
   return `<section class="block hero" aria-label="요약">
     <div class="k">${o.m==="kr"?"한국":"미국"} 가상 포트폴리오${mstat(o.m)}</div>
     ${has?`<div class="amt tnum ${cls(s.pnl)}" data-fk="amt-${o.m}" data-fv="${s.pnl}" data-count="${s.pnl}" data-fmt="${o.m}">${o.m==="kr"?wonS(s.pnl):usdS(s.pnl)}</div>
-      <div class="rate tnum ${cls(s.rate)}">${I.tri(s.rate)}${pct(s.rate)}</div>
+      ${(()=>{const D=DATA[o.m],pr=o.m==="kr"?D.rows.filter(r=>!r.done).map(r=>r.price):D.tickers.filter(t=>t.openLots>0).map(t=>t.price);
+        return pr.length&&pr.every(v=>v==null)?`<div class="rate pend">새로 산 종목이라 아직 시세가 없어요</div>`:`<div class="rate tnum ${cls(s.rate)}">${I.tri(s.rate)}${pct(s.rate)}</div>`})()}
       <div class="basis">종목당 ${o.m==="kr"?"100만 원":"1,000달러"}씩 샀다고 할 때의 평가 손익</div>
       ${s.curve.length>1?`<div class="chart">${area(s.curve.map(v=>v*100),{label:"보유 종목 평균 수익률 흐름"})}<div class="ax"><span>${mdS(dates[0].date)}</span>${(()=>{const z=v=>Math.abs(v)<5e-4?0:v,hi=z(Math.max(...s.curve)),lo=z(Math.min(...s.curve));return `<span class="hl">최고 <b class="${hi?cls(hi):"flat"}">${hi?pct(hi,1):"0.0%"}</b> · 최저 <b class="${lo?cls(lo):"flat"}">${lo?pct(lo,1):"0.0%"}</b></span>`})()}<span>${mdS(dates[dates.length-1].date)}</span></div></div>`:""}`
      :`<div class="amt" style="font-size:21px;margin-top:10px;letter-spacing:-.035em">아직 들고 있는 종목이 없어요</div><div class="basis">첫 추천이 나오면 바로 여기서 보여 드릴게요</div>${(()=>{const n=nextRun(o.m);return `<div class="next">다음 추천 ${n.label}<small>${n.left}</small></div>`})()}`}
@@ -411,7 +413,7 @@ function todo(items,ctx){
     soon:{t:"다음 거래일에 팔기",d:ctx.soonWhy,w:ctx.soonWhen},
     hold:{t:"그대로 두기",d:"아직 정해 둔 기간이 남았어요",w:""}};
   const groups=["buy","stop","time","soon","hold"].filter(k=>G[k].length).map(k=>`<div class="group"><div class="gh"><span class="badge b-${k}" aria-hidden="true">${I[k]}</span><div style="min-width:0"><div class="tt">${D[k].t}</div><div class="ds">${D[k].d}</div></div>${D[k].w?`<span class="when">${D[k].w}</span>`:""}</div>
-     <div class="items">${G[k].map(x=>`<button class="it" data-c="${esc(x.code)}" aria-label="${esc(x.name)} 상세 보기"><span class="n">${esc(x.name)}${x.full?`<small>${esc(x.full)}</small>`:""}</span><span class="v tnum">${k==="time"?resTag(x.ret):""}<span class="${cls(x.ret)}">${pct(x.ret,1)}</span></span></button>`).join("")}</div></div>`).join("");
+     <div class="items">${G[k].map(x=>`<button class="it" data-c="${esc(x.code)}" aria-label="${esc(x.name)} 상세 보기"><span class="n">${esc(x.name)}${x.full?`<small>${esc(x.full)}</small>`:""}</span><span class="v tnum">${k==="time"?resTag(x.ret):""}${k==="buy"&&x.ret==null?"":`<span class="${cls(x.ret)}">${pct(x.ret,1)}</span>`}</span></button>`).join("")}</div></div>`).join("");
   return `<section class="block" aria-label="오늘 할 일"><div class="h"><h2>오늘 할 일</h2><span class="aside">${ctx.dateLabel}</span></div>
     ${ctx.notice?`<div class="notice ${ctx.noticeTone||""}">${ctx.noticeIcon||I.info}<span>${ctx.notice}</span></div>`:""}
     ${groups||`<div class="empty${ctx.emptyWhy?"":" compact"}">${EMPTY_ART}<b>오늘은 할 일이 없어요</b>${ctx.emptyWhy?`<span>${ctx.emptyWhy}</span>`:""}</div>`}</section>`;
