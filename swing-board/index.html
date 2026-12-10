@@ -395,7 +395,7 @@ function hero(o){
     <div class="k">${o.m==="kr"?"한국":"미국"} 가상 포트폴리오${mstat(o.m)}</div>
     ${has?`<div class="amt tnum ${cls(s.pnl)}" data-fk="amt-${o.m}" data-fv="${s.pnl}" data-count="${s.pnl}" data-fmt="${o.m}">${o.m==="kr"?wonS(s.pnl):usdS(s.pnl)}</div>
       ${(()=>{const D=DATA[o.m],pr=o.m==="kr"?D.rows.filter(r=>!r.done).map(r=>r.price):D.tickers.filter(t=>t.openLots>0).map(t=>t.price);
-        return pr.length&&pr.every(v=>v==null)?`<div class="rate pend">새로 산 종목이라 아직 시세가 없어요</div>`:`<div class="rate tnum ${cls(s.rate)}">${I.tri(s.rate)}${pct(s.rate)}</div>`})()}
+        return pr.length&&pr.every(v=>v==null)?`<div class="rate pend">새로 산 종목이라 아직 시세가 없어요</div>`:`<div class="rate tnum ${cls(s.rate)}" role="text" aria-label="${pct(s.rate)}">${s.rate==null?"-":Math.abs(s.rate)<5e-5?"0.00%":`${I.tri(s.rate)}${(Math.abs(s.rate)*100).toFixed(2)}%`}</div>`})()}
       <div class="basis">종목당 ${o.m==="kr"?"100만 원":"1,000달러"}씩 샀다고 할 때의 평가 손익</div>
       ${s.curve.length>1?`<div class="chart">${area(s.curve.map(v=>v*100),{label:"보유 종목 평균 수익률 흐름"})}<div class="ax"><span>${mdS(dates[0].date)}</span>${(()=>{const z=v=>Math.abs(v)<5e-4?0:v,hi=z(Math.max(...s.curve)),lo=z(Math.min(...s.curve));return `<span class="hl">최고 <b class="${hi?cls(hi):"flat"}">${hi?pct(hi,1):"0.0%"}</b> · 최저 <b class="${lo?cls(lo):"flat"}">${lo?pct(lo,1):"0.0%"}</b></span>`})()}<span>${mdS(dates[dates.length-1].date)}</span></div></div>`:""}`
      :`<div class="amt" style="font-size:21px;margin-top:10px;letter-spacing:-.035em">아직 들고 있는 종목이 없어요</div><div class="basis">첫 추천이 나오면 바로 여기서 보여 드릴게요</div>${(()=>{const n=nextRun(o.m);return `<div class="next">다음 추천 ${n.label}<small>${n.left}</small></div>`})()}`}
