@@ -466,7 +466,7 @@ function viewKR(k){
   let h=markets()+intro()+hero({m:"kr",n:open.length,slots:k.slots,todo:items.filter(x=>x.k!=="hold").length,realized:k.stats});
   h+=todo(items,{hold:k.hold,dateLabel:k.sessionOpen?"장 열림":"다음 장 기준",buyWhy:"장 마감 가격(종가)으로 사요",buyWhen:"15:20 전",sellWhen:"오늘 종가",
     soonWhy:"보유 기간이 하루 남았어요",soonWhen:"다음 거래일",
-    notice:k.regime?(down?"코스피가 약한 날이라 새로 사지 않고 쉬어요.":"코스피 흐름이 좋아서 새로 살 수 있는 날이에요."):"평일 오후 3시쯤 추천이 나와요. 산 지 5거래일째 팔고, 7% 떨어지면 먼저 팔아요.",noticeTone:k.regime?(down?"bad":"good"):"",noticeIcon:k.regime?(down?I.rain:I.sun):"",
+    ...(staleDays(k.asof,k.today)?{notice:`마지막 추천이 ${md(k.asof)}이에요. 그 뒤로 ${staleDays(k.asof,k.today)}일째 새 추천이 안 들어왔어요. 보유·할 일이 실제와 다를 수 있어요.`,noticeTone:"bad",noticeIcon:I.info}:{notice:k.regime?(down?"코스피가 약한 날이라 새로 사지 않고 쉬어요.":"코스피 흐름이 좋아서 새로 살 수 있는 날이에요."):"평일 오후 3시쯤 추천이 나와요. 산 지 5거래일째 팔고, 7% 떨어지면 먼저 팔아요.",noticeTone:k.regime?(down?"bad":"good"):"",noticeIcon:k.regime?(down?I.rain:I.sun):""}),
     emptyWhy:down?"":"새 추천이 나오면 여기에 할 일이 생겨요"});
   h+="<!--c2-->"+holdings("kr","11월 16일(월) 오후 3시부터 새 방식으로 추천해요");
   h+=perf(k.stats,"수수료·세금 0.25% 반영",(()=>{const c=(k.closed||[]).slice().sort((a,b)=>String(a.exit_date).localeCompare(String(b.exit_date)));return {m:"kr",rets:c.map(x=>x.ret_net),d0:c.length?c[0].exit_date:"",d1:c.length?c[c.length-1].exit_date:""}})());
