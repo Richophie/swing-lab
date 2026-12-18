@@ -127,6 +127,11 @@ main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-righ
 .gh .ds{font-size:var(--fs-sub);color:var(--t3);margin-top:1px;line-height:1.45}
 .when{margin-left:auto;font-size:12px;font-weight:700;color:var(--t2);background:var(--fill);border-radius:8px;padding:4px 8px;white-space:nowrap;flex:none}
 .items{margin:8px 0 6px 52px}
+.items.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 14px;border-radius:22px;background:var(--fill);font-size:14px;max-width:100%;-webkit-tap-highlight-color:transparent}
+.pill .n{font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill .tnum{font-weight:700;font-size:13px;flex:none}
+.pill:active{background:var(--fill2)}
 .it{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:4px 0}
 .it+.it{border-top:1px solid var(--hair)}
 .it .n{font-weight:650;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -418,7 +423,7 @@ function todo(items,ctx){
     soon:{t:"다음 거래일에 팔기",d:ctx.soonWhy,w:ctx.soonWhen},
     hold:{t:"그대로 두기",d:"아직 정해 둔 기간이 남았어요",w:""}};
   const groups=["buy","stop","time","soon","hold"].filter(k=>G[k].length).map(k=>`<div class="group"><div class="gh"><span class="badge b-${k}" aria-hidden="true">${I[k]}</span><div style="min-width:0"><div class="tt">${D[k].t}</div><div class="ds">${D[k].d}</div></div>${D[k].w?`<span class="when">${D[k].w}</span>`:""}</div>
-     <div class="items">${G[k].map(x=>`<button class="it" data-c="${esc(x.code)}" aria-label="${esc(x.name)} 상세 보기"><span class="n">${esc(x.name)}${x.full?`<small>${esc(x.full)}</small>`:""}</span><span class="v tnum">${k==="time"?resTag(x.ret):""}${k==="buy"&&x.ret==null?"":`<span class="${cls(x.ret)}">${pct(x.ret,1)}</span>`}</span></button>`).join("")}</div></div>`).join("");
+     ${k==="hold"?`<div class="items pills">${G[k].map(x=>`<button class="pill" data-c="${esc(x.code)}" aria-label="${esc(x.name)} 상세 보기"><span class="n">${esc(x.name)}</span>${x.ret==null?"":`<span class="tnum ${cls(x.ret)}">${pct(x.ret,1)}</span>`}</button>`).join("")}</div>`:`<div class="items">${G[k].map(x=>`<button class="it" data-c="${esc(x.code)}" aria-label="${esc(x.name)} 상세 보기"><span class="n">${esc(x.name)}${x.full?`<small>${esc(x.full)}</small>`:""}</span><span class="v tnum">${k==="time"?resTag(x.ret):""}${k==="buy"&&x.ret==null?"":`<span class="${cls(x.ret)}">${pct(x.ret,1)}</span>`}</span></button>`).join("")}</div>`}</div>`).join("");
   return `<section class="block" aria-label="오늘 할 일"><div class="h"><h2>오늘 할 일</h2><span class="aside">${ctx.dateLabel}</span></div>
     ${ctx.notice?`<div class="notice ${ctx.noticeTone||""}">${ctx.noticeIcon||I.info}<span>${ctx.notice}</span></div>`:""}
     ${groups||`<div class="empty${ctx.emptyWhy?"":" compact"}">${EMPTY_ART}<b>오늘은 할 일이 없어요</b>${ctx.emptyWhy?`<span>${ctx.emptyWhy}</span>`:""}</div>`}</section>`;
@@ -557,7 +562,7 @@ function render(anim){
   $("#app").setAttribute("aria-busy","false");
   document.querySelectorAll(".row[data-i]").forEach(b=>b.onclick=()=>openSheet(ROWS[+b.dataset.i]));
   document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{if(SORT===b.dataset.sort)return;SORT=b.dataset.sort;try{localStorage.setItem("sort",SORT)}catch(e){};render(false);});
-  document.querySelectorAll("button.it[data-c]").forEach(b=>b.onclick=()=>{const o=ROWS.find(r=>r.code===b.dataset.c);if(o)openSheet(o);});
+  document.querySelectorAll("button.it[data-c],button.pill[data-c]").forEach(b=>b.onclick=()=>{const o=ROWS.find(r=>r.code===b.dataset.c);if(o)openSheet(o);});
   const io=$("#introOk");if(io)io.onclick=()=>{INTRO=false;try{localStorage.setItem("intro","1")}catch(e){};const el=$(".intro");el.style.transition="opacity .25s,transform .25s";el.style.opacity=0;el.style.transform="scale(.97)";setTimeout(()=>render(false),250);};
   document.querySelectorAll(".acc>button").forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});
   document.querySelectorAll(".mkt[data-t]").forEach(b=>b.onclick=()=>{if(TAB===b.dataset.t)return;TAB=b.dataset.t;TAB_SAVED=true;try{localStorage.setItem("tab",TAB)}catch(e){};render(true);window.scrollTo({top:0,behavior:"smooth"});});
