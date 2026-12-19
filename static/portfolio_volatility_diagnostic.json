@@ -1,8 +1,8 @@
 {
   "version": 1,
   "ready": true,
-  "generated_at": "2026-12-18T01:49:22+00:00",
-  "pool_generated_at": "2026-12-18T01:47:38+00:00",
+  "generated_at": "2026-12-19T01:42:03+00:00",
+  "pool_generated_at": "2026-12-19T01:41:24+00:00",
   "promotion_status": "research_only_diagnostic",
   "method": {
     "type": "rolling OOS volatility regime diagnosis",
@@ -20,25 +20,25 @@
     "equity": "daily_close_mark_to_market",
     "state_only_sleeve": "counterfactual diagnostic portfolio that trades only signals from one state; not additive attribution of the full account"
   },
-  "available_start": "2017-10-19",
-  "available_end": "2026-12-16",
+  "available_start": "2017-10-30",
+  "available_end": "2026-12-17",
   "latest_market_state": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "state": "risk_off",
     "label": "하락 · SPY/QQQ 모두 200일선 아래",
-    "spy_close": 696.15,
-    "spy_sma200": 735.4841,
-    "qqq_close": 638.94,
-    "qqq_sma200": 686.513,
-    "spy_rv20_pct": 27.82,
-    "spy_vol_percentile": 96.0
+    "spy_close": 719.14,
+    "spy_sma200": 735.6541,
+    "qqq_close": 667.39,
+    "qqq_sma200": 686.7962,
+    "spy_rv20_pct": 30.53,
+    "spy_vol_percentile": 96.8
   },
   "candidate_state_counts": {
-    "green_low_vol": 13619,
-    "green_mid_vol": 8310,
-    "green_high_vol": 6390,
-    "mixed": 953,
-    "risk_off": 1903,
+    "green_low_vol": 8171,
+    "green_mid_vol": 5035,
+    "green_high_vol": 3934,
+    "mixed": 598,
+    "risk_off": 1319,
     "unknown": 0
   },
   "families": [
@@ -51,63 +51,63 @@
       "capacity": 10,
       "summary": {
         "fold_count": 6,
-        "stitched_full_no_market_filter_return_pct": 1.04,
-        "median_full_test_return_pct": -0.17,
+        "stitched_full_no_market_filter_return_pct": 3.2,
+        "median_full_test_return_pct": -0.18,
         "states": {
           "green_low_vol": {
             "label": "초록 · 저변동",
             "folds_with_signals": 5,
-            "total_signals": 1186,
-            "positive_avg_trade_folds": 3,
-            "median_avg_trade_pct": 0.329,
-            "mean_avg_trade_pct": 0.573,
-            "median_state_sleeve_return_pct": -4.05,
-            "stitched_state_sleeve_return_pct": -22.08,
-            "worst_state_sleeve_mdd_pct": -23.26
+            "total_signals": 661,
+            "positive_avg_trade_folds": 4,
+            "median_avg_trade_pct": 2.65,
+            "mean_avg_trade_pct": 1.945,
+            "median_state_sleeve_return_pct": -1.54,
+            "stitched_state_sleeve_return_pct": 7.95,
+            "worst_state_sleeve_mdd_pct": -18.74
           },
           "green_mid_vol": {
             "label": "초록 · 보통변동",
             "folds_with_signals": 5,
-            "total_signals": 504,
-            "positive_avg_trade_folds": 4,
-            "median_avg_trade_pct": 1.091,
-            "mean_avg_trade_pct": 0.862,
-            "median_state_sleeve_return_pct": -0.33,
-            "stitched_state_sleeve_return_pct": 7.6,
-            "worst_state_sleeve_mdd_pct": -17.41
+            "total_signals": 302,
+            "positive_avg_trade_folds": 3,
+            "median_avg_trade_pct": 0.484,
+            "mean_avg_trade_pct": 1.039,
+            "median_state_sleeve_return_pct": 3.62,
+            "stitched_state_sleeve_return_pct": 36.62,
+            "worst_state_sleeve_mdd_pct": -9.66
           },
           "green_high_vol": {
             "label": "초록 · 고변동",
             "folds_with_signals": 6,
-            "total_signals": 445,
+            "total_signals": 222,
             "positive_avg_trade_folds": 6,
-            "median_avg_trade_pct": 2.881,
-            "mean_avg_trade_pct": 3.643,
-            "median_state_sleeve_return_pct": 6.54,
-            "stitched_state_sleeve_return_pct": 47.09,
-            "worst_state_sleeve_mdd_pct": -13.76
+            "median_avg_trade_pct": 2.82,
+            "mean_avg_trade_pct": 5.292,
+            "median_state_sleeve_return_pct": 4.4,
+            "stitched_state_sleeve_return_pct": 27.55,
+            "worst_state_sleeve_mdd_pct": -8.15
           },
           "mixed": {
             "label": "혼조 · SPY/QQQ 장기추세 불일치",
-            "folds_with_signals": 4,
-            "total_signals": 20,
-            "positive_avg_trade_folds": 1,
-            "median_avg_trade_pct": -4.135,
-            "mean_avg_trade_pct": -2.022,
-            "median_state_sleeve_return_pct": -1.78,
-            "stitched_state_sleeve_return_pct": -10.82,
-            "worst_state_sleeve_mdd_pct": -6.57
+            "folds_with_signals": 2,
+            "total_signals": 12,
+            "positive_avg_trade_folds": 0,
+            "median_avg_trade_pct": -4.931,
+            "mean_avg_trade_pct": -4.931,
+            "median_state_sleeve_return_pct": 0.0,
+            "stitched_state_sleeve_return_pct": -8.05,
+            "worst_state_sleeve_mdd_pct": -7.55
           },
           "risk_off": {
             "label": "하락 · SPY/QQQ 모두 200일선 아래",
             "folds_with_signals": 4,
-            "total_signals": 38,
-            "positive_avg_trade_folds": 0,
-            "median_avg_trade_pct": -3.716,
-            "mean_avg_trade_pct": -3.251,
-            "median_state_sleeve_return_pct": -2.5,
-            "stitched_state_sleeve_return_pct": -15.03,
-            "worst_state_sleeve_mdd_pct": -8.1
+            "total_signals": 58,
+            "positive_avg_trade_folds": 1,
+            "median_avg_trade_pct": -2.475,
+            "mean_avg_trade_pct": -0.279,
+            "median_state_sleeve_return_pct": -0.42,
+            "stitched_state_sleeve_return_pct": -4.81,
+            "worst_state_sleeve_mdd_pct": -15.22
           },
           "unknown": {
             "label": "확인불가",
@@ -121,109 +121,109 @@
             "worst_state_sleeve_mdd_pct": 0.0
           }
         },
-        "green_high_vs_low_comparable_folds": 5,
-        "green_high_worse_than_low_folds": 1,
-        "green_high_worse_than_mid_folds": 0,
+        "green_high_vs_low_comparable_folds": 4,
+        "green_high_worse_than_low_folds": 2,
+        "green_high_worse_than_mid_folds": 1,
         "green_high_vol_drag_pattern": "weak"
       },
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-10-19",
+          "train_start": "2017-10-30",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
-          "selected_intensity": "strong",
-          "selected_intensity_label": "강한 엄선 · 상위 15%",
+          "selected_intensity": "loose",
+          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "thresholds": {
-            "donchian_55": 54.345757
+            "donchian_55": 35.068684
           },
           "train": {
-            "ending": 3998040.87,
-            "return_pct": 33.27,
-            "cagr_pct": 9.39,
-            "mdd_pct": -21.96,
-            "trades": 116,
-            "win_rate_pct": 33.62,
-            "avg_trade_pct": 1.243,
-            "trades_per_year": 36.2,
-            "max_open": 8,
-            "underwater_days": 448
+            "ending": 3665850.03,
+            "return_pct": 22.2,
+            "cagr_pct": 6.53,
+            "mdd_pct": -15.55,
+            "trades": 148,
+            "win_rate_pct": 32.43,
+            "avg_trade_pct": 2.081,
+            "trades_per_year": 46.7,
+            "max_open": 9,
+            "underwater_days": 464
           },
           "test_full_no_market_filter": {
-            "ending": 3122517.98,
-            "return_pct": 4.08,
-            "cagr_pct": 4.1,
-            "mdd_pct": -9.75,
-            "trades": 47,
-            "win_rate_pct": 40.43,
-            "avg_trade_pct": 0.535,
-            "trades_per_year": 47.2,
+            "ending": 3075206.74,
+            "return_pct": 2.51,
+            "cagr_pct": 2.52,
+            "mdd_pct": -9.68,
+            "trades": 59,
+            "win_rate_pct": 32.2,
+            "avg_trade_pct": 0.014,
+            "trades_per_year": 59.2,
             "max_open": 8,
-            "underwater_days": 201
+            "underwater_days": 175
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 124,
-                "win_rate_pct": 26.61,
-                "avg_trade_pct": -1.737,
-                "median_trade_pct": -3.658
+                "signals": 222,
+                "win_rate_pct": 29.73,
+                "avg_trade_pct": -0.396,
+                "median_trade_pct": -3.309
               },
               "state_only_sleeve": {
-                "ending": 2623470.72,
-                "return_pct": -12.55,
-                "cagr_pct": -12.59,
-                "mdd_pct": -16.64,
-                "trades": 39,
-                "win_rate_pct": 28.21,
-                "avg_trade_pct": -0.951,
-                "trades_per_year": 39.1,
+                "ending": 2698879.84,
+                "return_pct": -10.04,
+                "cagr_pct": -10.07,
+                "mdd_pct": -15.3,
+                "trades": 46,
+                "win_rate_pct": 26.09,
+                "avg_trade_pct": -1.93,
+                "trades_per_year": 46.2,
                 "max_open": 7,
-                "underwater_days": 235
+                "underwater_days": 221
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 41,
-                "win_rate_pct": 31.71,
-                "avg_trade_pct": 0.049,
-                "median_trade_pct": -2.803
+                "signals": 93,
+                "win_rate_pct": 36.56,
+                "avg_trade_pct": 0.484,
+                "median_trade_pct": -2.635
               },
               "state_only_sleeve": {
-                "ending": 3286380.48,
-                "return_pct": 9.55,
-                "cagr_pct": 9.58,
-                "mdd_pct": -8.48,
-                "trades": 25,
-                "win_rate_pct": 40.0,
-                "avg_trade_pct": 0.904,
-                "trades_per_year": 25.1,
-                "max_open": 6,
-                "underwater_days": 122
+                "ending": 3319176.35,
+                "return_pct": 10.64,
+                "cagr_pct": 10.68,
+                "mdd_pct": -9.66,
+                "trades": 33,
+                "win_rate_pct": 39.39,
+                "avg_trade_pct": 0.875,
+                "trades_per_year": 33.1,
+                "max_open": 7,
+                "underwater_days": 113
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 9,
-                "win_rate_pct": 55.56,
-                "avg_trade_pct": 3.648,
-                "median_trade_pct": 0.705
+                "signals": 38,
+                "win_rate_pct": 50.0,
+                "avg_trade_pct": 2.498,
+                "median_trade_pct": 0.21
               },
               "state_only_sleeve": {
-                "ending": 3260935.46,
-                "return_pct": 8.7,
-                "cagr_pct": 8.73,
-                "mdd_pct": -6.47,
-                "trades": 4,
-                "win_rate_pct": 75.0,
-                "avg_trade_pct": 9.976,
-                "trades_per_year": 4.0,
-                "max_open": 3,
-                "underwater_days": 28
+                "ending": 3201487.8,
+                "return_pct": 6.72,
+                "cagr_pct": 6.74,
+                "mdd_pct": -4.73,
+                "trades": 8,
+                "win_rate_pct": 62.5,
+                "avg_trade_pct": 5.38,
+                "trades_per_year": 8.0,
+                "max_open": 6,
+                "underwater_days": 22
               }
             },
             "mixed": {
@@ -297,34 +297,34 @@
           "train_end": "2021-12-31",
           "test_start": "2022-01-01",
           "test_end": "2022-12-31",
-          "selected_intensity": "strong",
-          "selected_intensity_label": "강한 엄선 · 상위 15%",
+          "selected_intensity": "loose",
+          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "thresholds": {
-            "donchian_55": 54.391268
+            "donchian_55": 35.448718
           },
           "train": {
-            "ending": 5000724.81,
-            "return_pct": 66.69,
-            "cagr_pct": 13.64,
-            "mdd_pct": -19.89,
-            "trades": 151,
-            "win_rate_pct": 39.74,
-            "avg_trade_pct": 2.147,
-            "trades_per_year": 37.8,
-            "max_open": 8,
-            "underwater_days": 442
+            "ending": 4128388.83,
+            "return_pct": 37.61,
+            "cagr_pct": 8.31,
+            "mdd_pct": -15.56,
+            "trades": 199,
+            "win_rate_pct": 34.67,
+            "avg_trade_pct": 2.144,
+            "trades_per_year": 49.8,
+            "max_open": 9,
+            "underwater_days": 469
           },
           "test_full_no_market_filter": {
-            "ending": 3026383.17,
-            "return_pct": 0.88,
-            "cagr_pct": 0.88,
-            "mdd_pct": -12.11,
-            "trades": 15,
-            "win_rate_pct": 20.0,
-            "avg_trade_pct": -0.371,
-            "trades_per_year": 15.1,
-            "max_open": 4,
-            "underwater_days": 68
+            "ending": 2705862.45,
+            "return_pct": -9.8,
+            "cagr_pct": -9.84,
+            "mdd_pct": -15.1,
+            "trades": 30,
+            "win_rate_pct": 23.33,
+            "avg_trade_pct": -1.066,
+            "trades_per_year": 30.1,
+            "max_open": 6,
+            "underwater_days": 138
           },
           "states": {
             "green_low_vol": {
@@ -372,64 +372,64 @@
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 5,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": 1.129,
-                "median_trade_pct": -3.084
+                "signals": 14,
+                "win_rate_pct": 28.57,
+                "avg_trade_pct": 2.346,
+                "median_trade_pct": -3.209
               },
               "state_only_sleeve": {
-                "ending": 3078153.41,
-                "return_pct": 2.61,
-                "cagr_pct": 2.61,
-                "mdd_pct": -3.96,
-                "trades": 4,
-                "win_rate_pct": 25.0,
-                "avg_trade_pct": 2.183,
-                "trades_per_year": 4.0,
-                "max_open": 4,
-                "underwater_days": 19
+                "ending": 2986919.11,
+                "return_pct": -0.44,
+                "cagr_pct": -0.44,
+                "mdd_pct": -4.09,
+                "trades": 10,
+                "win_rate_pct": 20.0,
+                "avg_trade_pct": 0.956,
+                "trades_per_year": 10.0,
+                "max_open": 5,
+                "underwater_days": 29
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 7,
-                "win_rate_pct": 0.0,
-                "avg_trade_pct": -3.668,
-                "median_trade_pct": -3.444
+                "signals": 11,
+                "win_rate_pct": 9.09,
+                "avg_trade_pct": -4.203,
+                "median_trade_pct": -3.852
               },
               "state_only_sleeve": {
-                "ending": 2865413.09,
-                "return_pct": -4.49,
-                "cagr_pct": -4.5,
-                "mdd_pct": -6.57,
-                "trades": 5,
-                "win_rate_pct": 0.0,
-                "avg_trade_pct": -3.767,
-                "trades_per_year": 5.0,
-                "max_open": 4,
-                "underwater_days": 20
+                "ending": 2787858.5,
+                "return_pct": -7.07,
+                "cagr_pct": -7.09,
+                "mdd_pct": -7.55,
+                "trades": 8,
+                "win_rate_pct": 12.5,
+                "avg_trade_pct": -4.102,
+                "trades_per_year": 8.0,
+                "max_open": 3,
+                "underwater_days": 47
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 14,
-                "win_rate_pct": 28.57,
-                "avg_trade_pct": -0.828,
-                "median_trade_pct": -4.257
+                "signals": 45,
+                "win_rate_pct": 28.89,
+                "avg_trade_pct": -1.28,
+                "median_trade_pct": -3.18
               },
               "state_only_sleeve": {
-                "ending": 2958450.78,
-                "return_pct": -1.38,
-                "cagr_pct": -1.39,
-                "mdd_pct": -8.1,
-                "trades": 10,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": -1.58,
-                "trades_per_year": 10.0,
-                "max_open": 3,
-                "underwater_days": 59
+                "ending": 2866028.04,
+                "return_pct": -4.47,
+                "cagr_pct": -4.48,
+                "mdd_pct": -15.22,
+                "trades": 21,
+                "win_rate_pct": 28.57,
+                "avg_trade_pct": -0.634,
+                "trades_per_year": 21.1,
+                "max_open": 6,
+                "underwater_days": 138
               }
             },
             "unknown": {
@@ -461,139 +461,139 @@
           "train_end": "2022-12-31",
           "test_start": "2023-01-01",
           "test_end": "2023-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "normal",
+          "selected_intensity_label": "일반 엄선 · 상위 30%",
           "thresholds": {
-            "donchian_55": 33.87688
+            "donchian_55": 44.065313
           },
           "train": {
-            "ending": 5623161.77,
-            "return_pct": 87.44,
-            "cagr_pct": 17.02,
-            "mdd_pct": -16.34,
-            "trades": 208,
-            "win_rate_pct": 37.02,
-            "avg_trade_pct": 2.255,
-            "trades_per_year": 52.0,
-            "max_open": 8,
-            "underwater_days": 161
+            "ending": 4773003.1,
+            "return_pct": 59.1,
+            "cagr_pct": 12.32,
+            "mdd_pct": -14.32,
+            "trades": 167,
+            "win_rate_pct": 37.13,
+            "avg_trade_pct": 2.065,
+            "trades_per_year": 41.8,
+            "max_open": 9,
+            "underwater_days": 196
           },
           "test_full_no_market_filter": {
-            "ending": 2909863.41,
-            "return_pct": -3.0,
-            "cagr_pct": -3.01,
-            "mdd_pct": -13.08,
-            "trades": 59,
-            "win_rate_pct": 27.12,
-            "avg_trade_pct": 0.718,
-            "trades_per_year": 59.2,
-            "max_open": 9,
-            "underwater_days": 106
+            "ending": 2708281.96,
+            "return_pct": -9.72,
+            "cagr_pct": -9.76,
+            "mdd_pct": -16.35,
+            "trades": 38,
+            "win_rate_pct": 28.95,
+            "avg_trade_pct": -1.198,
+            "trades_per_year": 38.1,
+            "max_open": 8,
+            "underwater_days": 90
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 323,
-                "win_rate_pct": 38.39,
-                "avg_trade_pct": 2.686,
-                "median_trade_pct": -2.801
+                "signals": 116,
+                "win_rate_pct": 43.97,
+                "avg_trade_pct": 2.65,
+                "median_trade_pct": -2.55
               },
               "state_only_sleeve": {
-                "ending": 2864747.15,
-                "return_pct": -4.51,
-                "cagr_pct": -4.52,
-                "mdd_pct": -14.99,
-                "trades": 53,
-                "win_rate_pct": 24.53,
-                "avg_trade_pct": 0.105,
-                "trades_per_year": 53.2,
+                "ending": 2884719.53,
+                "return_pct": -3.84,
+                "cagr_pct": -3.86,
+                "mdd_pct": -12.61,
+                "trades": 32,
+                "win_rate_pct": 34.38,
+                "avg_trade_pct": -0.38,
+                "trades_per_year": 32.1,
                 "max_open": 8,
-                "underwater_days": 83
+                "underwater_days": 64
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 38,
-                "win_rate_pct": 44.74,
-                "avg_trade_pct": 2.901,
-                "median_trade_pct": -2.775
+                "signals": 15,
+                "win_rate_pct": 40.0,
+                "avg_trade_pct": 1.418,
+                "median_trade_pct": -3.476
               },
               "state_only_sleeve": {
-                "ending": 2932071.77,
-                "return_pct": -2.26,
-                "cagr_pct": -2.27,
-                "mdd_pct": -5.81,
-                "trades": 11,
-                "win_rate_pct": 27.27,
-                "avg_trade_pct": -0.158,
-                "trades_per_year": 11.0,
-                "max_open": 5,
-                "underwater_days": 71
+                "ending": 2848380.83,
+                "return_pct": -5.05,
+                "cagr_pct": -5.07,
+                "mdd_pct": -6.24,
+                "trades": 5,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.195,
+                "trades_per_year": 5.0,
+                "max_open": 4,
+                "underwater_days": 15
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 7,
-                "win_rate_pct": 71.43,
-                "avg_trade_pct": 7.342,
+                "signals": 3,
+                "win_rate_pct": 66.67,
+                "avg_trade_pct": 5.483,
                 "median_trade_pct": 3.576
               },
               "state_only_sleeve": {
-                "ending": 2936384.87,
-                "return_pct": -2.12,
-                "cagr_pct": -2.13,
-                "mdd_pct": -2.12,
-                "trades": 2,
+                "ending": 2967834.47,
+                "return_pct": -1.07,
+                "cagr_pct": -1.08,
+                "mdd_pct": -1.1,
+                "trades": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.784,
-                "trades_per_year": 2.0,
-                "max_open": 2,
-                "underwater_days": 11
+                "avg_trade_pct": -3.93,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 1
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 5,
-                "win_rate_pct": 80.0,
-                "avg_trade_pct": 4.86,
-                "median_trade_pct": 2.473
+                "signals": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.658,
+                "median_trade_pct": -5.658
               },
               "state_only_sleeve": {
-                "ending": 3034929.9,
-                "return_pct": 1.16,
-                "cagr_pct": 1.17,
-                "mdd_pct": -2.02,
-                "trades": 3,
-                "win_rate_pct": 66.67,
-                "avg_trade_pct": 4.394,
-                "trades_per_year": 3.0,
-                "max_open": 2,
-                "underwater_days": 60
+                "ending": 2968556.04,
+                "return_pct": -1.05,
+                "cagr_pct": -1.05,
+                "mdd_pct": -1.05,
+                "trades": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.658,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 4
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 5,
+                "signals": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.743,
-                "median_trade_pct": -4.087
+                "avg_trade_pct": -3.671,
+                "median_trade_pct": -3.671
               },
               "state_only_sleeve": {
-                "ending": 2843443.68,
-                "return_pct": -5.22,
-                "cagr_pct": -5.24,
-                "mdd_pct": -5.25,
-                "trades": 5,
+                "ending": 2974476.95,
+                "return_pct": -0.85,
+                "cagr_pct": -0.85,
+                "mdd_pct": -2.18,
+                "trades": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.743,
-                "trades_per_year": 5.0,
-                "max_open": 4,
-                "underwater_days": 30
+                "avg_trade_pct": -3.671,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 16
               }
             },
             "unknown": {
@@ -625,97 +625,97 @@
           "train_end": "2023-12-31",
           "test_start": "2024-01-01",
           "test_end": "2024-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "strong",
+          "selected_intensity_label": "강한 엄선 · 상위 15%",
           "thresholds": {
-            "donchian_55": 34.77228
+            "donchian_55": 57.317663
           },
           "train": {
-            "ending": 4900128.92,
-            "return_pct": 63.34,
-            "cagr_pct": 13.06,
-            "mdd_pct": -16.65,
-            "trades": 210,
-            "win_rate_pct": 35.24,
-            "avg_trade_pct": 2.375,
-            "trades_per_year": 52.5,
-            "max_open": 8,
-            "underwater_days": 257
+            "ending": 3662653.96,
+            "return_pct": 22.09,
+            "cagr_pct": 5.12,
+            "mdd_pct": -13.13,
+            "trades": 120,
+            "win_rate_pct": 31.67,
+            "avg_trade_pct": 1.376,
+            "trades_per_year": 30.0,
+            "max_open": 9,
+            "underwater_days": 278
           },
           "test_full_no_market_filter": {
-            "ending": 2963227.48,
-            "return_pct": -1.23,
-            "cagr_pct": -1.23,
-            "mdd_pct": -16.94,
-            "trades": 71,
-            "win_rate_pct": 32.39,
-            "avg_trade_pct": 0.038,
-            "trades_per_year": 71.0,
-            "max_open": 9,
-            "underwater_days": 147
+            "ending": 3607871.04,
+            "return_pct": 20.26,
+            "cagr_pct": 20.28,
+            "mdd_pct": -10.1,
+            "trades": 47,
+            "win_rate_pct": 36.17,
+            "avg_trade_pct": 2.35,
+            "trades_per_year": 47.0,
+            "max_open": 7,
+            "underwater_days": 148
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 295,
-                "win_rate_pct": 24.07,
-                "avg_trade_pct": 0.329,
-                "median_trade_pct": -3.712
+                "signals": 51,
+                "win_rate_pct": 35.29,
+                "avg_trade_pct": 3.333,
+                "median_trade_pct": -4.203
               },
               "state_only_sleeve": {
-                "ending": 2655840.47,
-                "return_pct": -11.47,
-                "cagr_pct": -11.48,
-                "mdd_pct": -23.26,
-                "trades": 50,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": 0.247,
-                "trades_per_year": 50.0,
-                "max_open": 7,
-                "underwater_days": 184
+                "ending": 3639338.26,
+                "return_pct": 21.31,
+                "cagr_pct": 21.33,
+                "mdd_pct": -18.74,
+                "trades": 31,
+                "win_rate_pct": 35.48,
+                "avg_trade_pct": 4.381,
+                "trades_per_year": 31.0,
+                "max_open": 6,
+                "underwater_days": 182
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 134,
-                "win_rate_pct": 32.84,
-                "avg_trade_pct": 1.091,
-                "median_trade_pct": -3.205
+                "signals": 27,
+                "win_rate_pct": 40.74,
+                "avg_trade_pct": 5.37,
+                "median_trade_pct": -4.396
               },
               "state_only_sleeve": {
-                "ending": 3481186.33,
-                "return_pct": 16.04,
-                "cagr_pct": 16.05,
-                "mdd_pct": -7.3,
-                "trades": 25,
-                "win_rate_pct": 52.0,
-                "avg_trade_pct": 5.862,
-                "trades_per_year": 25.0,
+                "ending": 3918627.42,
+                "return_pct": 30.62,
+                "cagr_pct": 30.64,
+                "mdd_pct": -3.51,
+                "trades": 14,
+                "win_rate_pct": 64.29,
+                "avg_trade_pct": 11.261,
+                "trades_per_year": 14.0,
                 "max_open": 6,
-                "underwater_days": 87
+                "underwater_days": 30
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 180,
-                "win_rate_pct": 38.33,
-                "avg_trade_pct": 1.407,
-                "median_trade_pct": -2.371
+                "signals": 30,
+                "win_rate_pct": 40.0,
+                "avg_trade_pct": 1.843,
+                "median_trade_pct": -2.142
               },
               "state_only_sleeve": {
-                "ending": 3131115.45,
-                "return_pct": 4.37,
-                "cagr_pct": 4.37,
-                "mdd_pct": -11.21,
-                "trades": 35,
-                "win_rate_pct": 34.29,
-                "avg_trade_pct": -0.253,
-                "trades_per_year": 35.0,
+                "ending": 3062530.6,
+                "return_pct": 2.08,
+                "cagr_pct": 2.09,
+                "mdd_pct": -4.94,
+                "trades": 16,
+                "win_rate_pct": 31.25,
+                "avg_trade_pct": -0.104,
+                "trades_per_year": 16.0,
                 "max_open": 6,
-                "underwater_days": 118
+                "underwater_days": 59
               }
             },
             "mixed": {
@@ -789,139 +789,139 @@
           "train_end": "2024-12-31",
           "test_start": "2025-01-01",
           "test_end": "2025-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "raw",
+          "selected_intensity_label": "원신호",
           "thresholds": {
-            "donchian_55": 34.671551
+            "donchian_55": null
           },
           "train": {
-            "ending": 4225807.64,
-            "return_pct": 40.86,
-            "cagr_pct": 8.95,
-            "mdd_pct": -18.47,
-            "trades": 218,
-            "win_rate_pct": 37.61,
-            "avg_trade_pct": 1.185,
-            "trades_per_year": 54.5,
+            "ending": 4431696.68,
+            "return_pct": 47.72,
+            "cagr_pct": 10.25,
+            "mdd_pct": -17.33,
+            "trades": 223,
+            "win_rate_pct": 33.63,
+            "avg_trade_pct": 1.066,
+            "trades_per_year": 55.8,
             "max_open": 9,
-            "underwater_days": 257
+            "underwater_days": 290
           },
           "test_full_no_market_filter": {
-            "ending": 2958987.81,
-            "return_pct": -1.37,
-            "cagr_pct": -1.37,
-            "mdd_pct": -14.06,
-            "trades": 66,
-            "win_rate_pct": 30.3,
-            "avg_trade_pct": 0.134,
-            "trades_per_year": 66.2,
-            "max_open": 10,
-            "underwater_days": 97
+            "ending": 3174913.02,
+            "return_pct": 5.83,
+            "cagr_pct": 5.85,
+            "mdd_pct": -10.85,
+            "trades": 58,
+            "win_rate_pct": 37.93,
+            "avg_trade_pct": 1.33,
+            "trades_per_year": 58.2,
+            "max_open": 8,
+            "underwater_days": 89
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 263,
-                "win_rate_pct": 39.92,
-                "avg_trade_pct": 2.837,
-                "median_trade_pct": -2.646
+                "signals": 253,
+                "win_rate_pct": 38.34,
+                "avg_trade_pct": 3.142,
+                "median_trade_pct": -3.295
               },
               "state_only_sleeve": {
-                "ending": 2891927.12,
-                "return_pct": -3.6,
-                "cagr_pct": -3.61,
-                "mdd_pct": -12.5,
-                "trades": 24,
-                "win_rate_pct": 41.67,
-                "avg_trade_pct": -0.039,
-                "trades_per_year": 24.1,
-                "max_open": 5,
-                "underwater_days": 150
+                "ending": 3184336.29,
+                "return_pct": 6.14,
+                "cagr_pct": 6.17,
+                "mdd_pct": -7.83,
+                "trades": 31,
+                "win_rate_pct": 29.03,
+                "avg_trade_pct": 1.587,
+                "trades_per_year": 31.1,
+                "max_open": 7,
+                "underwater_days": 121
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 136,
-                "win_rate_pct": 25.74,
-                "avg_trade_pct": -1.749,
-                "median_trade_pct": -3.806
+                "signals": 146,
+                "win_rate_pct": 28.08,
+                "avg_trade_pct": -0.847,
+                "median_trade_pct": -4.035
               },
               "state_only_sleeve": {
-                "ending": 2615177.36,
-                "return_pct": -12.83,
-                "cagr_pct": -12.87,
-                "mdd_pct": -15.77,
-                "trades": 38,
-                "win_rate_pct": 21.05,
-                "avg_trade_pct": -2.083,
-                "trades_per_year": 38.1,
-                "max_open": 8,
-                "underwater_days": 167
+                "ending": 3217010.94,
+                "return_pct": 7.23,
+                "cagr_pct": 7.26,
+                "mdd_pct": -9.03,
+                "trades": 36,
+                "win_rate_pct": 36.11,
+                "avg_trade_pct": 1.092,
+                "trades_per_year": 36.1,
+                "max_open": 7,
+                "underwater_days": 66
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 111,
-                "win_rate_pct": 39.64,
-                "avg_trade_pct": 2.113,
-                "median_trade_pct": -2.525
+                "signals": 129,
+                "win_rate_pct": 40.31,
+                "avg_trade_pct": 3.141,
+                "median_trade_pct": -3.233
               },
               "state_only_sleeve": {
-                "ending": 3469848.82,
-                "return_pct": 15.66,
-                "cagr_pct": 15.72,
-                "mdd_pct": -7.65,
-                "trades": 20,
-                "win_rate_pct": 50.0,
-                "avg_trade_pct": 3.922,
-                "trades_per_year": 20.1,
+                "ending": 3329530.39,
+                "return_pct": 10.98,
+                "cagr_pct": 11.02,
+                "mdd_pct": -8.15,
+                "trades": 24,
+                "win_rate_pct": 54.17,
+                "avg_trade_pct": 3.863,
+                "trades_per_year": 24.1,
                 "max_open": 7,
-                "underwater_days": 49
+                "underwater_days": 60
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 3,
+                "signals": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.68,
-                "median_trade_pct": -4.211
+                "avg_trade_pct": 0.0,
+                "median_trade_pct": 0.0
               },
               "state_only_sleeve": {
-                "ending": 2893131.27,
-                "return_pct": -3.56,
-                "cagr_pct": -3.57,
-                "mdd_pct": -3.56,
-                "trades": 3,
+                "ending": 3000000.0,
+                "return_pct": 0.0,
+                "cagr_pct": 0.0,
+                "mdd_pct": 0.0,
+                "trades": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.68,
-                "trades_per_year": 3.0,
-                "max_open": 3,
-                "underwater_days": 2
+                "avg_trade_pct": 0.0,
+                "trades_per_year": 0.0,
+                "max_open": 0,
+                "underwater_days": 0
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 9,
-                "win_rate_pct": 11.11,
-                "avg_trade_pct": -2.722,
-                "median_trade_pct": -4.611
+                "signals": 11,
+                "win_rate_pct": 81.82,
+                "avg_trade_pct": 9.83,
+                "median_trade_pct": 14.394
               },
               "state_only_sleeve": {
-                "ending": 2891132.47,
-                "return_pct": -3.63,
-                "cagr_pct": -3.64,
-                "mdd_pct": -5.47,
-                "trades": 6,
-                "win_rate_pct": 16.67,
-                "avg_trade_pct": -1.445,
-                "trades_per_year": 6.0,
+                "ending": 3046959.44,
+                "return_pct": 1.57,
+                "cagr_pct": 1.57,
+                "mdd_pct": -4.45,
+                "trades": 5,
+                "win_rate_pct": 60.0,
+                "avg_trade_pct": 3.079,
+                "trades_per_year": 5.0,
                 "max_open": 3,
-                "underwater_days": 49
+                "underwater_days": 32
               }
             },
             "unknown": {
@@ -952,140 +952,140 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-16",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "test_end": "2026-12-17",
+          "selected_intensity": "strong",
+          "selected_intensity_label": "강한 엄선 · 상위 15%",
           "thresholds": {
-            "donchian_55": 34.283205
+            "donchian_55": 56.178728
           },
           "train": {
-            "ending": 3565935.01,
-            "return_pct": 18.86,
-            "cagr_pct": 4.42,
-            "mdd_pct": -21.29,
-            "trades": 213,
-            "win_rate_pct": 35.68,
-            "avg_trade_pct": 0.809,
-            "trades_per_year": 53.3,
-            "max_open": 10,
-            "underwater_days": 404
+            "ending": 4880828.6,
+            "return_pct": 62.69,
+            "cagr_pct": 12.95,
+            "mdd_pct": -15.7,
+            "trades": 125,
+            "win_rate_pct": 40.0,
+            "avg_trade_pct": 3.128,
+            "trades_per_year": 31.3,
+            "max_open": 8,
+            "underwater_days": 239
           },
           "test_full_no_market_filter": {
-            "ending": 3055295.93,
-            "return_pct": 1.84,
-            "cagr_pct": 1.93,
-            "mdd_pct": -20.95,
-            "trades": 79,
-            "win_rate_pct": 34.18,
-            "avg_trade_pct": 1.171,
-            "trades_per_year": 82.7,
-            "max_open": 10,
-            "underwater_days": 136
+            "ending": 2914193.02,
+            "return_pct": -2.86,
+            "cagr_pct": -2.98,
+            "mdd_pct": -14.16,
+            "trades": 34,
+            "win_rate_pct": 23.53,
+            "avg_trade_pct": 1.781,
+            "trades_per_year": 35.5,
+            "max_open": 6,
+            "underwater_days": 111
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 181,
-                "win_rate_pct": 25.41,
-                "avg_trade_pct": -1.25,
-                "median_trade_pct": -4.658
+                "signals": 19,
+                "win_rate_pct": 31.58,
+                "avg_trade_pct": 0.997,
+                "median_trade_pct": -3.651
               },
               "state_only_sleeve": {
-                "ending": 3280312.87,
-                "return_pct": 9.34,
-                "cagr_pct": 9.8,
-                "mdd_pct": -16.06,
-                "trades": 45,
-                "win_rate_pct": 31.11,
-                "avg_trade_pct": 1.654,
-                "trades_per_year": 47.1,
-                "max_open": 8,
-                "underwater_days": 80
+                "ending": 2907612.79,
+                "return_pct": -3.08,
+                "cagr_pct": -3.21,
+                "mdd_pct": -9.29,
+                "trades": 14,
+                "win_rate_pct": 28.57,
+                "avg_trade_pct": 0.698,
+                "trades_per_year": 14.6,
+                "max_open": 3,
+                "underwater_days": 64
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 155,
-                "win_rate_pct": 32.9,
-                "avg_trade_pct": 2.017,
-                "median_trade_pct": -3.613
+                "signals": 21,
+                "win_rate_pct": 14.29,
+                "avg_trade_pct": -1.23,
+                "median_trade_pct": -3.926
               },
               "state_only_sleeve": {
-                "ending": 2980415.7,
-                "return_pct": -0.65,
-                "cagr_pct": -0.68,
-                "mdd_pct": -17.41,
-                "trades": 39,
-                "win_rate_pct": 28.21,
-                "avg_trade_pct": 1.041,
-                "trades_per_year": 40.8,
-                "max_open": 6,
-                "underwater_days": 132
+                "ending": 2785438.05,
+                "return_pct": -7.15,
+                "cagr_pct": -7.45,
+                "mdd_pct": -8.56,
+                "trades": 18,
+                "win_rate_pct": 16.67,
+                "avg_trade_pct": -0.254,
+                "trades_per_year": 18.8,
+                "max_open": 4,
+                "underwater_days": 78
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 133,
-                "win_rate_pct": 37.59,
-                "avg_trade_pct": 6.219,
-                "median_trade_pct": -4.084
+                "signals": 8,
+                "win_rate_pct": 37.5,
+                "avg_trade_pct": 16.444,
+                "median_trade_pct": -5.156
               },
               "state_only_sleeve": {
-                "ending": 3348354.22,
-                "return_pct": 11.61,
-                "cagr_pct": 12.18,
-                "mdd_pct": -13.76,
-                "trades": 34,
-                "win_rate_pct": 35.29,
-                "avg_trade_pct": 3.087,
-                "trades_per_year": 35.6,
-                "max_open": 8,
-                "underwater_days": 93
+                "ending": 3213206.35,
+                "return_pct": 7.11,
+                "cagr_pct": 7.43,
+                "mdd_pct": -4.18,
+                "trades": 6,
+                "win_rate_pct": 33.33,
+                "avg_trade_pct": 10.751,
+                "trades_per_year": 6.3,
+                "max_open": 4,
+                "underwater_days": 52
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 5,
+                "signals": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.601,
-                "median_trade_pct": -4.863
+                "avg_trade_pct": 0.0,
+                "median_trade_pct": 0.0
               },
               "state_only_sleeve": {
-                "ending": 2871157.5,
-                "return_pct": -4.29,
-                "cagr_pct": -4.49,
-                "mdd_pct": -5.36,
-                "trades": 5,
+                "ending": 3000000.0,
+                "return_pct": 0.0,
+                "cagr_pct": 0.0,
+                "mdd_pct": 0.0,
+                "trades": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.601,
-                "trades_per_year": 5.2,
-                "max_open": 2,
-                "underwater_days": 24
+                "avg_trade_pct": 0.0,
+                "trades_per_year": 0.0,
+                "max_open": 0,
+                "underwater_days": 0
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 10,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": -4.711,
-                "median_trade_pct": -5.388
+                "signals": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.996,
+                "median_trade_pct": -5.996
               },
               "state_only_sleeve": {
-                "ending": 2829915.21,
-                "return_pct": -5.67,
-                "cagr_pct": -5.93,
-                "mdd_pct": -6.63,
-                "trades": 7,
-                "win_rate_pct": 28.57,
-                "avg_trade_pct": -4.462,
-                "trades_per_year": 7.3,
-                "max_open": 4,
-                "underwater_days": 22
+                "ending": 2968646.3,
+                "return_pct": -1.05,
+                "cagr_pct": -1.09,
+                "mdd_pct": -1.05,
+                "trades": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.996,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 3
               }
             },
             "unknown": {
@@ -1123,63 +1123,63 @@
       "capacity": 10,
       "summary": {
         "fold_count": 6,
-        "stitched_full_no_market_filter_return_pct": 22.53,
-        "median_full_test_return_pct": 0.37,
+        "stitched_full_no_market_filter_return_pct": 22.19,
+        "median_full_test_return_pct": 0.23,
         "states": {
           "green_low_vol": {
             "label": "초록 · 저변동",
             "folds_with_signals": 5,
-            "total_signals": 852,
+            "total_signals": 520,
             "positive_avg_trade_folds": 4,
-            "median_avg_trade_pct": 1.73,
-            "mean_avg_trade_pct": 0.984,
-            "median_state_sleeve_return_pct": -3.59,
-            "stitched_state_sleeve_return_pct": -20.58,
-            "worst_state_sleeve_mdd_pct": -23.26
+            "median_avg_trade_pct": 2.835,
+            "mean_avg_trade_pct": 1.956,
+            "median_state_sleeve_return_pct": 2.65,
+            "stitched_state_sleeve_return_pct": 15.88,
+            "worst_state_sleeve_mdd_pct": -19.4
           },
           "green_mid_vol": {
             "label": "초록 · 보통변동",
             "folds_with_signals": 5,
-            "total_signals": 367,
-            "positive_avg_trade_folds": 4,
-            "median_avg_trade_pct": 0.457,
-            "mean_avg_trade_pct": 0.661,
-            "median_state_sleeve_return_pct": 1.62,
-            "stitched_state_sleeve_return_pct": 16.76,
-            "worst_state_sleeve_mdd_pct": -15.77
+            "total_signals": 189,
+            "positive_avg_trade_folds": 3,
+            "median_avg_trade_pct": 0.602,
+            "mean_avg_trade_pct": 0.937,
+            "median_state_sleeve_return_pct": -0.84,
+            "stitched_state_sleeve_return_pct": 23.62,
+            "worst_state_sleeve_mdd_pct": -9.66
           },
           "green_high_vol": {
             "label": "초록 · 고변동",
             "folds_with_signals": 6,
-            "total_signals": 354,
+            "total_signals": 116,
             "positive_avg_trade_folds": 6,
-            "median_avg_trade_pct": 2.881,
-            "mean_avg_trade_pct": 5.245,
-            "median_state_sleeve_return_pct": 6.39,
-            "stitched_state_sleeve_return_pct": 60.71,
-            "worst_state_sleeve_mdd_pct": -15.07
+            "median_avg_trade_pct": 2.524,
+            "mean_avg_trade_pct": 5.47,
+            "median_state_sleeve_return_pct": 4.11,
+            "stitched_state_sleeve_return_pct": 23.65,
+            "worst_state_sleeve_mdd_pct": -7.05
           },
           "mixed": {
             "label": "혼조 · SPY/QQQ 장기추세 불일치",
-            "folds_with_signals": 4,
-            "total_signals": 14,
-            "positive_avg_trade_folds": 1,
-            "median_avg_trade_pct": -2.659,
-            "mean_avg_trade_pct": -0.727,
-            "median_state_sleeve_return_pct": -0.07,
-            "stitched_state_sleeve_return_pct": -7.47,
-            "worst_state_sleeve_mdd_pct": -6.57
+            "folds_with_signals": 2,
+            "total_signals": 12,
+            "positive_avg_trade_folds": 0,
+            "median_avg_trade_pct": -4.931,
+            "mean_avg_trade_pct": -4.931,
+            "median_state_sleeve_return_pct": 0.0,
+            "stitched_state_sleeve_return_pct": -8.05,
+            "worst_state_sleeve_mdd_pct": -7.55
           },
           "risk_off": {
             "label": "하락 · SPY/QQQ 모두 200일선 아래",
-            "folds_with_signals": 3,
-            "total_signals": 25,
+            "folds_with_signals": 4,
+            "total_signals": 50,
             "positive_avg_trade_folds": 0,
-            "median_avg_trade_pct": -2.722,
-            "mean_avg_trade_pct": -3.766,
-            "median_state_sleeve_return_pct": -0.69,
-            "stitched_state_sleeve_return_pct": -6.93,
-            "worst_state_sleeve_mdd_pct": -8.1
+            "median_avg_trade_pct": -4.515,
+            "mean_avg_trade_pct": -4.08,
+            "median_state_sleeve_return_pct": -1.06,
+            "stitched_state_sleeve_return_pct": -8.51,
+            "worst_state_sleeve_mdd_pct": -15.22
           },
           "unknown": {
             "label": "확인불가",
@@ -1195,108 +1195,108 @@
         },
         "green_high_vs_low_comparable_folds": 4,
         "green_high_worse_than_low_folds": 1,
-        "green_high_worse_than_mid_folds": 0,
+        "green_high_worse_than_mid_folds": 1,
         "green_high_vol_drag_pattern": "weak"
       },
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-10-19",
+          "train_start": "2017-10-30",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
-          "selected_intensity": "strong",
-          "selected_intensity_label": "강한 엄선 · 상위 15%",
+          "selected_intensity": "loose",
+          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "thresholds": {
-            "momentum_pullback": 57.138754,
-            "donchian_55": 54.345757
+            "momentum_pullback": 48.94642,
+            "donchian_55": 35.068684
           },
           "train": {
-            "ending": 3959204.87,
-            "return_pct": 31.97,
-            "cagr_pct": 9.06,
-            "mdd_pct": -21.96,
-            "trades": 121,
-            "win_rate_pct": 33.06,
-            "avg_trade_pct": 1.137,
-            "trades_per_year": 37.8,
-            "max_open": 8,
-            "underwater_days": 448
+            "ending": 3779710.32,
+            "return_pct": 25.99,
+            "cagr_pct": 7.56,
+            "mdd_pct": -14.8,
+            "trades": 154,
+            "win_rate_pct": 34.42,
+            "avg_trade_pct": 2.093,
+            "trades_per_year": 48.6,
+            "max_open": 9,
+            "underwater_days": 459
           },
           "test_full_no_market_filter": {
-            "ending": 3122517.98,
-            "return_pct": 4.08,
-            "cagr_pct": 4.1,
-            "mdd_pct": -9.75,
-            "trades": 47,
-            "win_rate_pct": 40.43,
-            "avg_trade_pct": 0.535,
-            "trades_per_year": 47.2,
-            "max_open": 8,
-            "underwater_days": 201
+            "ending": 3106095.19,
+            "return_pct": 3.54,
+            "cagr_pct": 3.55,
+            "mdd_pct": -10.65,
+            "trades": 60,
+            "win_rate_pct": 30.0,
+            "avg_trade_pct": -0.255,
+            "trades_per_year": 60.2,
+            "max_open": 7,
+            "underwater_days": 175
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 126,
-                "win_rate_pct": 26.98,
-                "avg_trade_pct": -1.717,
-                "median_trade_pct": -3.658
+                "signals": 224,
+                "win_rate_pct": 30.36,
+                "avg_trade_pct": -0.356,
+                "median_trade_pct": -3.304
               },
               "state_only_sleeve": {
-                "ending": 2623470.72,
-                "return_pct": -12.55,
-                "cagr_pct": -12.59,
-                "mdd_pct": -16.64,
-                "trades": 39,
-                "win_rate_pct": 28.21,
-                "avg_trade_pct": -0.951,
-                "trades_per_year": 39.1,
+                "ending": 2698879.84,
+                "return_pct": -10.04,
+                "cagr_pct": -10.07,
+                "mdd_pct": -15.3,
+                "trades": 46,
+                "win_rate_pct": 26.09,
+                "avg_trade_pct": -1.93,
+                "trades_per_year": 46.2,
                 "max_open": 7,
-                "underwater_days": 235
+                "underwater_days": 221
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 41,
-                "win_rate_pct": 31.71,
-                "avg_trade_pct": 0.049,
-                "median_trade_pct": -2.803
+                "signals": 94,
+                "win_rate_pct": 37.23,
+                "avg_trade_pct": 0.602,
+                "median_trade_pct": -2.612
               },
               "state_only_sleeve": {
-                "ending": 3286380.48,
-                "return_pct": 9.55,
-                "cagr_pct": 9.58,
-                "mdd_pct": -8.48,
-                "trades": 25,
-                "win_rate_pct": 40.0,
-                "avg_trade_pct": 0.904,
-                "trades_per_year": 25.1,
-                "max_open": 6,
-                "underwater_days": 122
+                "ending": 3427822.72,
+                "return_pct": 14.26,
+                "cagr_pct": 14.31,
+                "mdd_pct": -9.66,
+                "trades": 34,
+                "win_rate_pct": 41.18,
+                "avg_trade_pct": 1.189,
+                "trades_per_year": 34.1,
+                "max_open": 7,
+                "underwater_days": 113
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 9,
-                "win_rate_pct": 55.56,
-                "avg_trade_pct": 3.648,
-                "median_trade_pct": 0.705
+                "signals": 39,
+                "win_rate_pct": 48.72,
+                "avg_trade_pct": 2.266,
+                "median_trade_pct": -0.285
               },
               "state_only_sleeve": {
-                "ending": 3260935.46,
-                "return_pct": 8.7,
-                "cagr_pct": 8.73,
-                "mdd_pct": -6.47,
-                "trades": 4,
-                "win_rate_pct": 75.0,
-                "avg_trade_pct": 9.976,
-                "trades_per_year": 4.0,
-                "max_open": 3,
-                "underwater_days": 28
+                "ending": 3166728.13,
+                "return_pct": 5.56,
+                "cagr_pct": 5.58,
+                "mdd_pct": -5.77,
+                "trades": 9,
+                "win_rate_pct": 55.56,
+                "avg_trade_pct": 4.057,
+                "trades_per_year": 9.0,
+                "max_open": 6,
+                "underwater_days": 22
               }
             },
             "mixed": {
@@ -1370,35 +1370,35 @@
           "train_end": "2021-12-31",
           "test_start": "2022-01-01",
           "test_end": "2022-12-31",
-          "selected_intensity": "strong",
-          "selected_intensity_label": "강한 엄선 · 상위 15%",
+          "selected_intensity": "loose",
+          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "thresholds": {
-            "momentum_pullback": 54.553622,
-            "donchian_55": 54.391268
+            "momentum_pullback": 47.263735,
+            "donchian_55": 35.448718
           },
           "train": {
-            "ending": 4962389.45,
-            "return_pct": 65.41,
-            "cagr_pct": 13.42,
-            "mdd_pct": -19.89,
-            "trades": 155,
-            "win_rate_pct": 39.35,
-            "avg_trade_pct": 2.056,
-            "trades_per_year": 38.8,
-            "max_open": 8,
-            "underwater_days": 444
+            "ending": 4530632.04,
+            "return_pct": 51.02,
+            "cagr_pct": 10.86,
+            "mdd_pct": -13.84,
+            "trades": 207,
+            "win_rate_pct": 35.27,
+            "avg_trade_pct": 2.3,
+            "trades_per_year": 51.8,
+            "max_open": 9,
+            "underwater_days": 464
           },
           "test_full_no_market_filter": {
-            "ending": 3026383.17,
-            "return_pct": 0.88,
-            "cagr_pct": 0.88,
-            "mdd_pct": -12.11,
-            "trades": 15,
-            "win_rate_pct": 20.0,
-            "avg_trade_pct": -0.371,
-            "trades_per_year": 15.1,
-            "max_open": 4,
-            "underwater_days": 68
+            "ending": 2698235.48,
+            "return_pct": -10.06,
+            "cagr_pct": -10.09,
+            "mdd_pct": -15.1,
+            "trades": 31,
+            "win_rate_pct": 22.58,
+            "avg_trade_pct": -1.096,
+            "trades_per_year": 31.1,
+            "max_open": 6,
+            "underwater_days": 138
           },
           "states": {
             "green_low_vol": {
@@ -1446,64 +1446,64 @@
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 5,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": 1.129,
-                "median_trade_pct": -3.084
+                "signals": 14,
+                "win_rate_pct": 28.57,
+                "avg_trade_pct": 2.346,
+                "median_trade_pct": -3.209
               },
               "state_only_sleeve": {
-                "ending": 3078153.41,
-                "return_pct": 2.61,
-                "cagr_pct": 2.61,
-                "mdd_pct": -3.96,
-                "trades": 4,
-                "win_rate_pct": 25.0,
-                "avg_trade_pct": 2.183,
-                "trades_per_year": 4.0,
-                "max_open": 4,
-                "underwater_days": 19
+                "ending": 2986919.11,
+                "return_pct": -0.44,
+                "cagr_pct": -0.44,
+                "mdd_pct": -4.09,
+                "trades": 10,
+                "win_rate_pct": 20.0,
+                "avg_trade_pct": 0.956,
+                "trades_per_year": 10.0,
+                "max_open": 5,
+                "underwater_days": 29
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 7,
-                "win_rate_pct": 0.0,
-                "avg_trade_pct": -3.668,
-                "median_trade_pct": -3.444
+                "signals": 11,
+                "win_rate_pct": 9.09,
+                "avg_trade_pct": -4.203,
+                "median_trade_pct": -3.852
               },
               "state_only_sleeve": {
-                "ending": 2865413.09,
-                "return_pct": -4.49,
-                "cagr_pct": -4.5,
-                "mdd_pct": -6.57,
-                "trades": 5,
-                "win_rate_pct": 0.0,
-                "avg_trade_pct": -3.767,
-                "trades_per_year": 5.0,
-                "max_open": 4,
-                "underwater_days": 20
+                "ending": 2787858.5,
+                "return_pct": -7.07,
+                "cagr_pct": -7.09,
+                "mdd_pct": -7.55,
+                "trades": 8,
+                "win_rate_pct": 12.5,
+                "avg_trade_pct": -4.102,
+                "trades_per_year": 8.0,
+                "max_open": 3,
+                "underwater_days": 47
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 14,
-                "win_rate_pct": 28.57,
-                "avg_trade_pct": -0.828,
-                "median_trade_pct": -4.257
+                "signals": 46,
+                "win_rate_pct": 28.26,
+                "avg_trade_pct": -1.295,
+                "median_trade_pct": -3.124
               },
               "state_only_sleeve": {
-                "ending": 2958450.78,
-                "return_pct": -1.38,
-                "cagr_pct": -1.39,
-                "mdd_pct": -8.1,
-                "trades": 10,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": -1.58,
-                "trades_per_year": 10.0,
-                "max_open": 3,
-                "underwater_days": 59
+                "ending": 2858065.8,
+                "return_pct": -4.73,
+                "cagr_pct": -4.75,
+                "mdd_pct": -15.22,
+                "trades": 22,
+                "win_rate_pct": 27.27,
+                "avg_trade_pct": -0.696,
+                "trades_per_year": 22.1,
+                "max_open": 6,
+                "underwater_days": 138
               }
             },
             "unknown": {
@@ -1535,140 +1535,140 @@
           "train_end": "2022-12-31",
           "test_start": "2023-01-01",
           "test_end": "2023-12-31",
-          "selected_intensity": "strong",
-          "selected_intensity_label": "강한 엄선 · 상위 15%",
+          "selected_intensity": "loose",
+          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "thresholds": {
-            "momentum_pullback": 55.99318,
-            "donchian_55": 53.223049
+            "momentum_pullback": 47.24686,
+            "donchian_55": 34.764305
           },
           "train": {
-            "ending": 5184105.03,
-            "return_pct": 72.8,
-            "cagr_pct": 14.66,
-            "mdd_pct": -12.16,
-            "trades": 156,
-            "win_rate_pct": 38.46,
-            "avg_trade_pct": 2.623,
-            "trades_per_year": 39.0,
+            "ending": 4877337.94,
+            "return_pct": 62.58,
+            "cagr_pct": 12.93,
+            "mdd_pct": -15.08,
+            "trades": 190,
+            "win_rate_pct": 37.37,
+            "avg_trade_pct": 2.968,
+            "trades_per_year": 47.5,
             "max_open": 9,
-            "underwater_days": 198
+            "underwater_days": 138
           },
           "test_full_no_market_filter": {
-            "ending": 2995936.46,
-            "return_pct": -0.14,
-            "cagr_pct": -0.14,
-            "mdd_pct": -8.02,
-            "trades": 44,
-            "win_rate_pct": 36.36,
-            "avg_trade_pct": 0.826,
-            "trades_per_year": 44.2,
+            "ending": 2907176.29,
+            "return_pct": -3.09,
+            "cagr_pct": -3.1,
+            "mdd_pct": -19.34,
+            "trades": 51,
+            "win_rate_pct": 27.45,
+            "avg_trade_pct": -0.006,
+            "trades_per_year": 51.2,
             "max_open": 7,
-            "underwater_days": 114
+            "underwater_days": 66
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 104,
-                "win_rate_pct": 35.58,
-                "avg_trade_pct": 1.734,
-                "median_trade_pct": -3.028
+                "signals": 193,
+                "win_rate_pct": 43.52,
+                "avg_trade_pct": 3.141,
+                "median_trade_pct": -2.398
               },
               "state_only_sleeve": {
-                "ending": 2892682.86,
-                "return_pct": -3.58,
-                "cagr_pct": -3.59,
-                "mdd_pct": -12.14,
-                "trades": 39,
-                "win_rate_pct": 35.9,
-                "avg_trade_pct": 0.188,
-                "trades_per_year": 39.1,
+                "ending": 3158863.17,
+                "return_pct": 5.3,
+                "cagr_pct": 5.31,
+                "mdd_pct": -12.61,
+                "trades": 40,
+                "win_rate_pct": 35.0,
+                "avg_trade_pct": 1.33,
+                "trades_per_year": 40.1,
                 "max_open": 7,
-                "underwater_days": 76
+                "underwater_days": 42
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 6,
-                "win_rate_pct": 50.0,
-                "avg_trade_pct": 3.404,
-                "median_trade_pct": 0.045
+                "signals": 24,
+                "win_rate_pct": 33.33,
+                "avg_trade_pct": 1.379,
+                "median_trade_pct": -3.704
               },
               "state_only_sleeve": {
-                "ending": 3097381.7,
-                "return_pct": 3.25,
-                "cagr_pct": 3.26,
-                "mdd_pct": -1.89,
-                "trades": 3,
-                "win_rate_pct": 33.33,
-                "avg_trade_pct": 6.484,
-                "trades_per_year": 3.0,
-                "max_open": 3,
-                "underwater_days": 16
+                "ending": 2722049.96,
+                "return_pct": -9.27,
+                "cagr_pct": -9.3,
+                "mdd_pct": -9.27,
+                "trades": 9,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.026,
+                "trades_per_year": 9.0,
+                "max_open": 5,
+                "underwater_days": 34
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 2,
+                "signals": 4,
                 "win_rate_pct": 50.0,
-                "avg_trade_pct": 15.679,
-                "median_trade_pct": 15.679
+                "avg_trade_pct": 2.702,
+                "median_trade_pct": -0.177
               },
               "state_only_sleeve": {
-                "ending": 2967834.47,
-                "return_pct": -1.07,
-                "cagr_pct": -1.08,
-                "mdd_pct": -1.1,
-                "trades": 1,
+                "ending": 2936384.87,
+                "return_pct": -2.12,
+                "cagr_pct": -2.13,
+                "mdd_pct": -2.12,
+                "trades": 2,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -3.93,
-                "trades_per_year": 1.0,
-                "max_open": 1,
-                "underwater_days": 1
+                "avg_trade_pct": -4.784,
+                "trades_per_year": 2.0,
+                "max_open": 2,
+                "underwater_days": 11
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 3,
-                "win_rate_pct": 66.67,
-                "avg_trade_pct": 7.091,
-                "median_trade_pct": 10.566
+                "signals": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.658,
+                "median_trade_pct": -5.658
               },
               "state_only_sleeve": {
-                "ending": 3018141.71,
-                "return_pct": 0.6,
-                "cagr_pct": 0.61,
+                "ending": 2968556.04,
+                "return_pct": -1.05,
+                "cagr_pct": -1.05,
                 "mdd_pct": -1.05,
-                "trades": 2,
-                "win_rate_pct": 50.0,
-                "avg_trade_pct": 5.354,
-                "trades_per_year": 2.0,
+                "trades": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -5.658,
+                "trades_per_year": 1.0,
                 "max_open": 1,
-                "underwater_days": 31
+                "underwater_days": 4
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 0,
+                "signals": 2,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": 0.0,
-                "median_trade_pct": 0.0
+                "avg_trade_pct": -4.071,
+                "median_trade_pct": -4.071
               },
               "state_only_sleeve": {
-                "ending": 3000000.0,
-                "return_pct": 0.0,
-                "cagr_pct": 0.0,
-                "mdd_pct": 0.0,
-                "trades": 0,
+                "ending": 2942575.86,
+                "return_pct": -1.91,
+                "cagr_pct": -1.92,
+                "mdd_pct": -2.92,
+                "trades": 2,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": 0.0,
-                "trades_per_year": 0.0,
-                "max_open": 0,
-                "underwater_days": 0
+                "avg_trade_pct": -4.071,
+                "trades_per_year": 2.0,
+                "max_open": 2,
+                "underwater_days": 16
               }
             },
             "unknown": {
@@ -1700,98 +1700,98 @@
           "train_end": "2023-12-31",
           "test_start": "2024-01-01",
           "test_end": "2024-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "strong",
+          "selected_intensity_label": "강한 엄선 · 상위 15%",
           "thresholds": {
-            "momentum_pullback": 42.964995,
-            "donchian_55": 34.77228
+            "momentum_pullback": 54.085095,
+            "donchian_55": 57.317663
           },
           "train": {
-            "ending": 4423624.15,
-            "return_pct": 47.45,
-            "cagr_pct": 10.2,
-            "mdd_pct": -16.2,
-            "trades": 234,
-            "win_rate_pct": 36.75,
-            "avg_trade_pct": 2.031,
-            "trades_per_year": 58.5,
+            "ending": 3750345.81,
+            "return_pct": 25.01,
+            "cagr_pct": 5.74,
+            "mdd_pct": -12.33,
+            "trades": 123,
+            "win_rate_pct": 32.52,
+            "avg_trade_pct": 1.443,
+            "trades_per_year": 30.8,
             "max_open": 9,
-            "underwater_days": 267
+            "underwater_days": 173
           },
           "test_full_no_market_filter": {
-            "ending": 2960315.56,
-            "return_pct": -1.32,
-            "cagr_pct": -1.32,
-            "mdd_pct": -17.02,
-            "trades": 72,
-            "win_rate_pct": 31.94,
-            "avg_trade_pct": -0.02,
-            "trades_per_year": 72.0,
-            "max_open": 9,
-            "underwater_days": 147
+            "ending": 3591283.02,
+            "return_pct": 19.71,
+            "cagr_pct": 19.72,
+            "mdd_pct": -10.1,
+            "trades": 47,
+            "win_rate_pct": 36.17,
+            "avg_trade_pct": 2.155,
+            "trades_per_year": 47.0,
+            "max_open": 7,
+            "underwater_days": 200
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 297,
-                "win_rate_pct": 24.58,
-                "avg_trade_pct": 0.337,
-                "median_trade_pct": -3.71
+                "signals": 53,
+                "win_rate_pct": 35.85,
+                "avg_trade_pct": 3.162,
+                "median_trade_pct": -4.203
               },
               "state_only_sleeve": {
-                "ending": 2655840.47,
-                "return_pct": -11.47,
-                "cagr_pct": -11.48,
-                "mdd_pct": -23.26,
-                "trades": 50,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": 0.247,
-                "trades_per_year": 50.0,
-                "max_open": 7,
-                "underwater_days": 184
+                "ending": 3539599.12,
+                "return_pct": 17.99,
+                "cagr_pct": 18.0,
+                "mdd_pct": -19.4,
+                "trades": 33,
+                "win_rate_pct": 36.36,
+                "avg_trade_pct": 4.042,
+                "trades_per_year": 33.0,
+                "max_open": 6,
+                "underwater_days": 182
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 136,
-                "win_rate_pct": 33.82,
-                "avg_trade_pct": 1.135,
-                "median_trade_pct": -3.118
+                "signals": 27,
+                "win_rate_pct": 40.74,
+                "avg_trade_pct": 5.37,
+                "median_trade_pct": -4.396
               },
               "state_only_sleeve": {
-                "ending": 3563441.29,
-                "return_pct": 18.78,
-                "cagr_pct": 18.8,
-                "mdd_pct": -7.3,
-                "trades": 26,
-                "win_rate_pct": 53.85,
-                "avg_trade_pct": 5.875,
-                "trades_per_year": 26.0,
+                "ending": 3918627.42,
+                "return_pct": 30.62,
+                "cagr_pct": 30.64,
+                "mdd_pct": -3.51,
+                "trades": 14,
+                "win_rate_pct": 64.29,
+                "avg_trade_pct": 11.261,
+                "trades_per_year": 14.0,
                 "max_open": 6,
-                "underwater_days": 85
+                "underwater_days": 30
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 182,
-                "win_rate_pct": 37.91,
-                "avg_trade_pct": 1.308,
-                "median_trade_pct": -2.403
+                "signals": 31,
+                "win_rate_pct": 38.71,
+                "avg_trade_pct": 1.429,
+                "median_trade_pct": -2.543
               },
               "state_only_sleeve": {
-                "ending": 3122396.57,
-                "return_pct": 4.08,
-                "cagr_pct": 4.08,
-                "mdd_pct": -11.46,
-                "trades": 36,
-                "win_rate_pct": 33.33,
-                "avg_trade_pct": -0.361,
-                "trades_per_year": 36.0,
+                "ending": 3081990.9,
+                "return_pct": 2.73,
+                "cagr_pct": 2.73,
+                "mdd_pct": -4.94,
+                "trades": 17,
+                "win_rate_pct": 35.29,
+                "avg_trade_pct": 0.496,
+                "trades_per_year": 17.0,
                 "max_open": 6,
-                "underwater_days": 118
+                "underwater_days": 59
               }
             },
             "mixed": {
@@ -1865,140 +1865,140 @@
           "train_end": "2024-12-31",
           "test_start": "2025-01-01",
           "test_end": "2025-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "strong",
+          "selected_intensity_label": "강한 엄선 · 상위 15%",
           "thresholds": {
-            "momentum_pullback": 43.15552,
-            "donchian_55": 34.671551
+            "momentum_pullback": 56.635483,
+            "donchian_55": 56.65433
           },
           "train": {
-            "ending": 3949031.69,
-            "return_pct": 31.63,
-            "cagr_pct": 7.12,
-            "mdd_pct": -17.82,
-            "trades": 223,
-            "win_rate_pct": 38.12,
-            "avg_trade_pct": 1.154,
-            "trades_per_year": 55.8,
-            "max_open": 9,
-            "underwater_days": 267
+            "ending": 3963905.01,
+            "return_pct": 32.13,
+            "cagr_pct": 7.22,
+            "mdd_pct": -11.74,
+            "trades": 144,
+            "win_rate_pct": 31.94,
+            "avg_trade_pct": 1.111,
+            "trades_per_year": 36.0,
+            "max_open": 7,
+            "underwater_days": 304
           },
           "test_full_no_market_filter": {
-            "ending": 2804555.03,
-            "return_pct": -6.51,
-            "cagr_pct": -6.54,
-            "mdd_pct": -13.88,
-            "trades": 76,
-            "win_rate_pct": 31.58,
-            "avg_trade_pct": 0.02,
-            "trades_per_year": 76.3,
-            "max_open": 10,
-            "underwater_days": 166
+            "ending": 3547464.78,
+            "return_pct": 18.25,
+            "cagr_pct": 18.32,
+            "mdd_pct": -8.98,
+            "trades": 32,
+            "win_rate_pct": 46.88,
+            "avg_trade_pct": 4.894,
+            "trades_per_year": 32.1,
+            "max_open": 8,
+            "underwater_days": 70
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 263,
-                "win_rate_pct": 39.92,
-                "avg_trade_pct": 2.837,
-                "median_trade_pct": -2.646
+                "signals": 31,
+                "win_rate_pct": 38.71,
+                "avg_trade_pct": 2.835,
+                "median_trade_pct": -4.585
               },
               "state_only_sleeve": {
-                "ending": 2891927.12,
-                "return_pct": -3.6,
-                "cagr_pct": -3.61,
-                "mdd_pct": -12.5,
-                "trades": 24,
-                "win_rate_pct": 41.67,
-                "avg_trade_pct": -0.039,
-                "trades_per_year": 24.1,
-                "max_open": 5,
-                "underwater_days": 150
+                "ending": 3209096.87,
+                "return_pct": 6.97,
+                "cagr_pct": 6.99,
+                "mdd_pct": -11.21,
+                "trades": 18,
+                "win_rate_pct": 44.44,
+                "avg_trade_pct": 3.797,
+                "trades_per_year": 18.1,
+                "max_open": 7,
+                "underwater_days": 69
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 138,
-                "win_rate_pct": 26.09,
-                "avg_trade_pct": -1.741,
-                "median_trade_pct": -3.806
+                "signals": 23,
+                "win_rate_pct": 30.43,
+                "avg_trade_pct": -1.436,
+                "median_trade_pct": -3.656
               },
               "state_only_sleeve": {
-                "ending": 2615177.36,
-                "return_pct": -12.83,
-                "cagr_pct": -12.87,
-                "mdd_pct": -15.77,
-                "trades": 38,
-                "win_rate_pct": 21.05,
-                "avg_trade_pct": -2.083,
-                "trades_per_year": 38.1,
-                "max_open": 8,
-                "underwater_days": 167
+                "ending": 2949656.84,
+                "return_pct": -1.68,
+                "cagr_pct": -1.68,
+                "mdd_pct": -8.57,
+                "trades": 19,
+                "win_rate_pct": 36.84,
+                "avg_trade_pct": -0.248,
+                "trades_per_year": 19.1,
+                "max_open": 7,
+                "underwater_days": 67
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 115,
-                "win_rate_pct": 40.87,
-                "avg_trade_pct": 2.115,
-                "median_trade_pct": -1.989
+                "signals": 18,
+                "win_rate_pct": 61.11,
+                "avg_trade_pct": 11.882,
+                "median_trade_pct": 5.355
               },
               "state_only_sleeve": {
-                "ending": 3453132.38,
-                "return_pct": 15.1,
-                "cagr_pct": 15.16,
-                "mdd_pct": -7.81,
-                "trades": 24,
-                "win_rate_pct": 45.83,
-                "avg_trade_pct": 3.003,
-                "trades_per_year": 24.1,
-                "max_open": 7,
-                "underwater_days": 50
+                "ending": 3328009.41,
+                "return_pct": 10.93,
+                "cagr_pct": 10.97,
+                "mdd_pct": -7.05,
+                "trades": 10,
+                "win_rate_pct": 50.0,
+                "avg_trade_pct": 5.936,
+                "trades_per_year": 10.0,
+                "max_open": 4,
+                "underwater_days": 42
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 3,
+                "signals": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.68,
-                "median_trade_pct": -4.211
+                "avg_trade_pct": 0.0,
+                "median_trade_pct": 0.0
               },
               "state_only_sleeve": {
-                "ending": 2893131.27,
-                "return_pct": -3.56,
-                "cagr_pct": -3.57,
-                "mdd_pct": -3.56,
-                "trades": 3,
+                "ending": 3000000.0,
+                "return_pct": 0.0,
+                "cagr_pct": 0.0,
+                "mdd_pct": 0.0,
+                "trades": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.68,
-                "trades_per_year": 3.0,
-                "max_open": 3,
-                "underwater_days": 2
+                "avg_trade_pct": 0.0,
+                "trades_per_year": 0.0,
+                "max_open": 0,
+                "underwater_days": 0
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 9,
-                "win_rate_pct": 11.11,
-                "avg_trade_pct": -2.722,
-                "median_trade_pct": -4.611
+                "signals": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -4.96,
+                "median_trade_pct": -4.96
               },
               "state_only_sleeve": {
-                "ending": 2891132.47,
-                "return_pct": -3.63,
-                "cagr_pct": -3.64,
-                "mdd_pct": -5.47,
-                "trades": 6,
-                "win_rate_pct": 16.67,
-                "avg_trade_pct": -1.445,
-                "trades_per_year": 6.0,
-                "max_open": 3,
-                "underwater_days": 49
+                "ending": 2968328.55,
+                "return_pct": -1.06,
+                "cagr_pct": -1.06,
+                "mdd_pct": -1.06,
+                "trades": 1,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -4.96,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 2
               }
             },
             "unknown": {
@@ -2029,141 +2029,141 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-16",
+          "test_end": "2026-12-17",
           "selected_intensity": "strong",
           "selected_intensity_label": "강한 엄선 · 상위 15%",
           "thresholds": {
-            "momentum_pullback": 55.024662,
-            "donchian_55": 53.931664
+            "momentum_pullback": 55.904457,
+            "donchian_55": 56.178728
           },
           "train": {
-            "ending": 3623544.9,
-            "return_pct": 20.78,
-            "cagr_pct": 4.84,
-            "mdd_pct": -20.72,
-            "trades": 164,
-            "win_rate_pct": 32.93,
-            "avg_trade_pct": 1.217,
-            "trades_per_year": 41.0,
-            "max_open": 10,
-            "underwater_days": 434
+            "ending": 4788375.51,
+            "return_pct": 59.61,
+            "cagr_pct": 12.41,
+            "mdd_pct": -16.45,
+            "trades": 125,
+            "win_rate_pct": 39.2,
+            "avg_trade_pct": 2.93,
+            "trades_per_year": 31.3,
+            "max_open": 8,
+            "underwater_days": 240
           },
           "test_full_no_market_filter": {
-            "ending": 3800245.42,
-            "return_pct": 26.67,
-            "cagr_pct": 28.08,
-            "mdd_pct": -20.7,
-            "trades": 55,
-            "win_rate_pct": 32.73,
-            "avg_trade_pct": 5.223,
-            "trades_per_year": 57.6,
-            "max_open": 9,
-            "underwater_days": 133
+            "ending": 2869445.36,
+            "return_pct": -4.35,
+            "cagr_pct": -4.54,
+            "mdd_pct": -14.62,
+            "trades": 36,
+            "win_rate_pct": 22.22,
+            "avg_trade_pct": 1.415,
+            "trades_per_year": 37.6,
+            "max_open": 6,
+            "underwater_days": 111
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 62,
-                "win_rate_pct": 37.1,
-                "avg_trade_pct": 1.73,
-                "median_trade_pct": -3.679
+                "signals": 19,
+                "win_rate_pct": 31.58,
+                "avg_trade_pct": 0.997,
+                "median_trade_pct": -3.651
               },
               "state_only_sleeve": {
-                "ending": 3310755.41,
-                "return_pct": 10.36,
-                "cagr_pct": 10.87,
-                "mdd_pct": -14.35,
-                "trades": 28,
-                "win_rate_pct": 32.14,
-                "avg_trade_pct": 1.974,
-                "trades_per_year": 29.3,
-                "max_open": 8,
-                "underwater_days": 80
+                "ending": 2907612.79,
+                "return_pct": -3.08,
+                "cagr_pct": -3.21,
+                "mdd_pct": -9.29,
+                "trades": 14,
+                "win_rate_pct": 28.57,
+                "avg_trade_pct": 0.698,
+                "trades_per_year": 14.6,
+                "max_open": 3,
+                "underwater_days": 64
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 46,
-                "win_rate_pct": 28.26,
-                "avg_trade_pct": 0.457,
-                "median_trade_pct": -3.768
+                "signals": 21,
+                "win_rate_pct": 14.29,
+                "avg_trade_pct": -1.23,
+                "median_trade_pct": -3.926
               },
               "state_only_sleeve": {
-                "ending": 2990850.82,
-                "return_pct": -0.3,
-                "cagr_pct": -0.32,
-                "mdd_pct": -9.78,
-                "trades": 30,
-                "win_rate_pct": 30.0,
-                "avg_trade_pct": 0.351,
-                "trades_per_year": 31.4,
-                "max_open": 7,
-                "underwater_days": 73
+                "ending": 2785438.05,
+                "return_pct": -7.15,
+                "cagr_pct": -7.45,
+                "mdd_pct": -8.56,
+                "trades": 18,
+                "win_rate_pct": 16.67,
+                "avg_trade_pct": -0.254,
+                "trades_per_year": 18.8,
+                "max_open": 4,
+                "underwater_days": 78
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 41,
-                "win_rate_pct": 31.71,
-                "avg_trade_pct": 7.594,
-                "median_trade_pct": -6.307
+                "signals": 10,
+                "win_rate_pct": 30.0,
+                "avg_trade_pct": 12.196,
+                "median_trade_pct": -5.156
               },
               "state_only_sleeve": {
-                "ending": 3647457.14,
-                "return_pct": 21.58,
-                "cagr_pct": 22.69,
-                "mdd_pct": -15.07,
-                "trades": 22,
-                "win_rate_pct": 27.27,
-                "avg_trade_pct": 9.818,
-                "trades_per_year": 23.0,
-                "max_open": 8,
-                "underwater_days": 53
+                "ending": 3164391.32,
+                "return_pct": 5.48,
+                "cagr_pct": 5.73,
+                "mdd_pct": -5.18,
+                "trades": 8,
+                "win_rate_pct": 25.0,
+                "avg_trade_pct": 6.865,
+                "trades_per_year": 8.3,
+                "max_open": 4,
+                "underwater_days": 59
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 1,
+                "signals": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -1.65,
-                "median_trade_pct": -1.65
+                "avg_trade_pct": 0.0,
+                "median_trade_pct": 0.0
               },
               "state_only_sleeve": {
-                "ending": 2995667.84,
-                "return_pct": -0.14,
-                "cagr_pct": -0.15,
-                "mdd_pct": -0.77,
-                "trades": 1,
+                "ending": 3000000.0,
+                "return_pct": 0.0,
+                "cagr_pct": 0.0,
+                "mdd_pct": 0.0,
+                "trades": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -1.65,
-                "trades_per_year": 1.0,
-                "max_open": 1,
-                "underwater_days": 6
+                "avg_trade_pct": 0.0,
+                "trades_per_year": 0.0,
+                "max_open": 0,
+                "underwater_days": 0
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 2,
+                "signals": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -7.747,
-                "median_trade_pct": -7.747
+                "avg_trade_pct": -5.996,
+                "median_trade_pct": -5.996
               },
               "state_only_sleeve": {
-                "ending": 2937962.69,
-                "return_pct": -2.07,
-                "cagr_pct": -2.16,
-                "mdd_pct": -2.4,
-                "trades": 2,
+                "ending": 2968646.3,
+                "return_pct": -1.05,
+                "cagr_pct": -1.09,
+                "mdd_pct": -1.05,
+                "trades": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -7.747,
-                "trades_per_year": 2.1,
-                "max_open": 2,
-                "underwater_days": 5
+                "avg_trade_pct": -5.996,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 3
               }
             },
             "unknown": {
@@ -2202,63 +2202,63 @@
       "capacity": 10,
       "summary": {
         "fold_count": 6,
-        "stitched_full_no_market_filter_return_pct": 11.55,
-        "median_full_test_return_pct": -0.43,
+        "stitched_full_no_market_filter_return_pct": 56.43,
+        "median_full_test_return_pct": 5.11,
         "states": {
           "green_low_vol": {
             "label": "초록 · 저변동",
             "folds_with_signals": 5,
-            "total_signals": 1242,
-            "positive_avg_trade_folds": 3,
-            "median_avg_trade_pct": 0.321,
-            "mean_avg_trade_pct": 0.578,
-            "median_state_sleeve_return_pct": -1.35,
-            "stitched_state_sleeve_return_pct": -7.76,
-            "worst_state_sleeve_mdd_pct": -21.57
+            "total_signals": 532,
+            "positive_avg_trade_folds": 4,
+            "median_avg_trade_pct": 2.554,
+            "mean_avg_trade_pct": 1.998,
+            "median_state_sleeve_return_pct": -1.75,
+            "stitched_state_sleeve_return_pct": -1.36,
+            "worst_state_sleeve_mdd_pct": -22.15
           },
           "green_mid_vol": {
             "label": "초록 · 보통변동",
             "folds_with_signals": 5,
-            "total_signals": 530,
+            "total_signals": 243,
             "positive_avg_trade_folds": 3,
-            "median_avg_trade_pct": 0.958,
-            "mean_avg_trade_pct": 0.789,
-            "median_state_sleeve_return_pct": -0.1,
-            "stitched_state_sleeve_return_pct": 9.88,
-            "worst_state_sleeve_mdd_pct": -17.38
+            "median_avg_trade_pct": 0.403,
+            "mean_avg_trade_pct": 1.276,
+            "median_state_sleeve_return_pct": -0.24,
+            "stitched_state_sleeve_return_pct": 27.91,
+            "worst_state_sleeve_mdd_pct": -12.27
           },
           "green_high_vol": {
             "label": "초록 · 고변동",
             "folds_with_signals": 6,
-            "total_signals": 474,
+            "total_signals": 158,
             "positive_avg_trade_folds": 6,
-            "median_avg_trade_pct": 3.442,
-            "mean_avg_trade_pct": 3.817,
-            "median_state_sleeve_return_pct": 11.27,
-            "stitched_state_sleeve_return_pct": 59.5,
-            "worst_state_sleeve_mdd_pct": -13.76
+            "median_avg_trade_pct": 3.941,
+            "mean_avg_trade_pct": 5.015,
+            "median_state_sleeve_return_pct": 3.55,
+            "stitched_state_sleeve_return_pct": 54.64,
+            "worst_state_sleeve_mdd_pct": -10.05
           },
           "mixed": {
             "label": "혼조 · SPY/QQQ 장기추세 불일치",
-            "folds_with_signals": 4,
-            "total_signals": 26,
+            "folds_with_signals": 2,
+            "total_signals": 19,
             "positive_avg_trade_folds": 1,
-            "median_avg_trade_pct": -4.195,
-            "mean_avg_trade_pct": -2.098,
-            "median_state_sleeve_return_pct": -1.78,
-            "stitched_state_sleeve_return_pct": -8.2,
-            "worst_state_sleeve_mdd_pct": -6.92
+            "median_avg_trade_pct": -0.44,
+            "mean_avg_trade_pct": -0.44,
+            "median_state_sleeve_return_pct": 0.0,
+            "stitched_state_sleeve_return_pct": -2.79,
+            "worst_state_sleeve_mdd_pct": -6.3
           },
           "risk_off": {
             "label": "하락 · SPY/QQQ 모두 200일선 아래",
             "folds_with_signals": 4,
-            "total_signals": 39,
-            "positive_avg_trade_folds": 0,
-            "median_avg_trade_pct": -3.716,
-            "mean_avg_trade_pct": -3.29,
-            "median_state_sleeve_return_pct": -2.9,
-            "stitched_state_sleeve_return_pct": -15.7,
-            "worst_state_sleeve_mdd_pct": -8.82
+            "total_signals": 52,
+            "positive_avg_trade_folds": 1,
+            "median_avg_trade_pct": -1.839,
+            "mean_avg_trade_pct": -0.724,
+            "median_state_sleeve_return_pct": -0.42,
+            "stitched_state_sleeve_return_pct": -5.96,
+            "worst_state_sleeve_mdd_pct": -15.28
           },
           "unknown": {
             "label": "확인불가",
@@ -2272,111 +2272,111 @@
             "worst_state_sleeve_mdd_pct": 0.0
           }
         },
-        "green_high_vs_low_comparable_folds": 5,
+        "green_high_vs_low_comparable_folds": 4,
         "green_high_worse_than_low_folds": 1,
-        "green_high_worse_than_mid_folds": 0,
+        "green_high_worse_than_mid_folds": 1,
         "green_high_vol_drag_pattern": "weak"
       },
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-10-19",
+          "train_start": "2017-10-30",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
-          "selected_intensity": "strong",
-          "selected_intensity_label": "강한 엄선 · 상위 15%",
+          "selected_intensity": "loose",
+          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "thresholds": {
-            "confirmed_pullback": 82.380182,
-            "sma200_20_squeeze": 45.751961,
-            "donchian_55": 54.345757
+            "confirmed_pullback": 73.19292,
+            "sma200_20_squeeze": 35.813829,
+            "donchian_55": 35.068684
           },
           "train": {
-            "ending": 3786934.83,
-            "return_pct": 26.23,
-            "cagr_pct": 7.55,
-            "mdd_pct": -22.76,
-            "trades": 127,
-            "win_rate_pct": 34.65,
-            "avg_trade_pct": 1.211,
-            "trades_per_year": 39.7,
-            "max_open": 8,
-            "underwater_days": 465
+            "ending": 4418350.52,
+            "return_pct": 47.28,
+            "cagr_pct": 12.99,
+            "mdd_pct": -15.55,
+            "trades": 158,
+            "win_rate_pct": 36.08,
+            "avg_trade_pct": 2.632,
+            "trades_per_year": 49.8,
+            "max_open": 9,
+            "underwater_days": 169
           },
           "test_full_no_market_filter": {
-            "ending": 3197293.87,
-            "return_pct": 6.58,
-            "cagr_pct": 6.6,
-            "mdd_pct": -9.18,
-            "trades": 57,
-            "win_rate_pct": 40.35,
-            "avg_trade_pct": 0.275,
-            "trades_per_year": 57.2,
+            "ending": 3127336.59,
+            "return_pct": 4.24,
+            "cagr_pct": 4.26,
+            "mdd_pct": -8.26,
+            "trades": 63,
+            "win_rate_pct": 34.92,
+            "avg_trade_pct": 0.365,
+            "trades_per_year": 63.2,
             "max_open": 8,
-            "underwater_days": 198
+            "underwater_days": 89
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 131,
-                "win_rate_pct": 29.01,
-                "avg_trade_pct": -1.448,
-                "median_trade_pct": -3.586
+                "signals": 230,
+                "win_rate_pct": 29.57,
+                "avg_trade_pct": -0.429,
+                "median_trade_pct": -3.327
               },
               "state_only_sleeve": {
-                "ending": 2742519.99,
-                "return_pct": -8.58,
-                "cagr_pct": -8.61,
-                "mdd_pct": -13.09,
-                "trades": 40,
-                "win_rate_pct": 32.5,
-                "avg_trade_pct": -0.682,
-                "trades_per_year": 40.1,
-                "max_open": 7,
-                "underwater_days": 235
+                "ending": 2654220.84,
+                "return_pct": -11.53,
+                "cagr_pct": -11.56,
+                "mdd_pct": -16.73,
+                "trades": 47,
+                "win_rate_pct": 25.53,
+                "avg_trade_pct": -2.06,
+                "trades_per_year": 47.2,
+                "max_open": 6,
+                "underwater_days": 221
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 47,
-                "win_rate_pct": 34.04,
-                "avg_trade_pct": -0.003,
-                "median_trade_pct": -2.437
+                "signals": 101,
+                "win_rate_pct": 36.63,
+                "avg_trade_pct": 0.403,
+                "median_trade_pct": -2.635
               },
               "state_only_sleeve": {
-                "ending": 3229635.01,
-                "return_pct": 7.65,
-                "cagr_pct": 7.68,
-                "mdd_pct": -8.86,
-                "trades": 27,
-                "win_rate_pct": 37.04,
-                "avg_trade_pct": 0.285,
-                "trades_per_year": 27.1,
-                "max_open": 6,
-                "underwater_days": 120
+                "ending": 3453990.5,
+                "return_pct": 15.13,
+                "cagr_pct": 15.19,
+                "mdd_pct": -8.2,
+                "trades": 33,
+                "win_rate_pct": 45.45,
+                "avg_trade_pct": 1.902,
+                "trades_per_year": 33.1,
+                "max_open": 7,
+                "underwater_days": 113
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 12,
-                "win_rate_pct": 66.67,
-                "avg_trade_pct": 4.757,
-                "median_trade_pct": 2.812
+                "signals": 40,
+                "win_rate_pct": 50.0,
+                "avg_trade_pct": 2.4,
+                "median_trade_pct": 0.21
               },
               "state_only_sleeve": {
-                "ending": 3420872.18,
-                "return_pct": 14.03,
-                "cagr_pct": 14.08,
-                "mdd_pct": -6.09,
-                "trades": 7,
-                "win_rate_pct": 85.71,
-                "avg_trade_pct": 9.165,
-                "trades_per_year": 7.0,
-                "max_open": 5,
-                "underwater_days": 28
+                "ending": 3201487.8,
+                "return_pct": 6.72,
+                "cagr_pct": 6.74,
+                "mdd_pct": -4.73,
+                "trades": 8,
+                "win_rate_pct": 62.5,
+                "avg_trade_pct": 5.38,
+                "trades_per_year": 8.0,
+                "max_open": 6,
+                "underwater_days": 22
               }
             },
             "mixed": {
@@ -2450,36 +2450,36 @@
           "train_end": "2021-12-31",
           "test_start": "2022-01-01",
           "test_end": "2022-12-31",
-          "selected_intensity": "strong",
-          "selected_intensity_label": "강한 엄선 · 상위 15%",
+          "selected_intensity": "loose",
+          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "thresholds": {
-            "confirmed_pullback": 85.0614,
-            "sma200_20_squeeze": 45.422638,
-            "donchian_55": 54.391268
+            "confirmed_pullback": 69.473285,
+            "sma200_20_squeeze": 35.555174,
+            "donchian_55": 35.448718
           },
           "train": {
-            "ending": 4904072.78,
-            "return_pct": 63.47,
-            "cagr_pct": 13.08,
-            "mdd_pct": -20.67,
-            "trades": 169,
-            "win_rate_pct": 40.83,
-            "avg_trade_pct": 1.988,
-            "trades_per_year": 42.3,
-            "max_open": 8,
-            "underwater_days": 462
+            "ending": 4955550.2,
+            "return_pct": 65.19,
+            "cagr_pct": 13.38,
+            "mdd_pct": -12.1,
+            "trades": 212,
+            "win_rate_pct": 39.15,
+            "avg_trade_pct": 2.67,
+            "trades_per_year": 53.0,
+            "max_open": 9,
+            "underwater_days": 192
           },
           "test_full_no_market_filter": {
-            "ending": 2991108.83,
-            "return_pct": -0.3,
-            "cagr_pct": -0.3,
-            "mdd_pct": -12.8,
-            "trades": 17,
-            "win_rate_pct": 17.65,
-            "avg_trade_pct": -0.613,
-            "trades_per_year": 17.1,
-            "max_open": 4,
-            "underwater_days": 73
+            "ending": 2770093.96,
+            "return_pct": -7.66,
+            "cagr_pct": -7.69,
+            "mdd_pct": -13.93,
+            "trades": 33,
+            "win_rate_pct": 27.27,
+            "avg_trade_pct": -0.26,
+            "trades_per_year": 33.1,
+            "max_open": 6,
+            "underwater_days": 131
           },
           "states": {
             "green_low_vol": {
@@ -2527,64 +2527,64 @@
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 5,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": 1.129,
-                "median_trade_pct": -3.084
+                "signals": 15,
+                "win_rate_pct": 26.67,
+                "avg_trade_pct": 1.521,
+                "median_trade_pct": -3.728
               },
               "state_only_sleeve": {
-                "ending": 3078153.41,
-                "return_pct": 2.61,
-                "cagr_pct": 2.61,
-                "mdd_pct": -3.96,
-                "trades": 4,
-                "win_rate_pct": 25.0,
-                "avg_trade_pct": 2.183,
-                "trades_per_year": 4.0,
-                "max_open": 4,
-                "underwater_days": 19
+                "ending": 2931678.75,
+                "return_pct": -2.28,
+                "cagr_pct": -2.29,
+                "mdd_pct": -4.53,
+                "trades": 11,
+                "win_rate_pct": 18.18,
+                "avg_trade_pct": -0.042,
+                "trades_per_year": 11.0,
+                "max_open": 5,
+                "underwater_days": 29
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 9,
-                "win_rate_pct": 0.0,
-                "avg_trade_pct": -3.789,
-                "median_trade_pct": -3.444
+                "signals": 13,
+                "win_rate_pct": 15.38,
+                "avg_trade_pct": -3.259,
+                "median_trade_pct": -3.747
               },
               "state_only_sleeve": {
-                "ending": 2854533.28,
-                "return_pct": -4.85,
-                "cagr_pct": -4.87,
-                "mdd_pct": -6.92,
-                "trades": 6,
-                "win_rate_pct": 0.0,
-                "avg_trade_pct": -3.422,
-                "trades_per_year": 6.0,
-                "max_open": 4,
-                "underwater_days": 32
+                "ending": 2825496.61,
+                "return_pct": -5.82,
+                "cagr_pct": -5.84,
+                "mdd_pct": -6.3,
+                "trades": 9,
+                "win_rate_pct": 11.11,
+                "avg_trade_pct": -3.235,
+                "trades_per_year": 9.0,
+                "max_open": 3,
+                "underwater_days": 52
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 15,
-                "win_rate_pct": 26.67,
-                "avg_trade_pct": -0.984,
-                "median_trade_pct": -4.25
+                "signals": 47,
+                "win_rate_pct": 29.79,
+                "avg_trade_pct": -0.87,
+                "median_trade_pct": -3.068
               },
               "state_only_sleeve": {
-                "ending": 2935188.32,
-                "return_pct": -2.16,
-                "cagr_pct": -2.17,
-                "mdd_pct": -8.82,
-                "trades": 11,
-                "win_rate_pct": 18.18,
-                "avg_trade_pct": -1.723,
-                "trades_per_year": 11.0,
-                "max_open": 3,
-                "underwater_days": 59
+                "ending": 2864196.29,
+                "return_pct": -4.53,
+                "cagr_pct": -4.54,
+                "mdd_pct": -15.28,
+                "trades": 22,
+                "win_rate_pct": 27.27,
+                "avg_trade_pct": -0.619,
+                "trades_per_year": 22.1,
+                "max_open": 6,
+                "underwater_days": 138
               }
             },
             "unknown": {
@@ -2616,141 +2616,141 @@
           "train_end": "2022-12-31",
           "test_start": "2023-01-01",
           "test_end": "2023-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "normal",
+          "selected_intensity_label": "일반 엄선 · 상위 30%",
           "thresholds": {
-            "confirmed_pullback": 72.53534,
-            "sma200_20_squeeze": 34.480198,
-            "donchian_55": 33.87688
+            "confirmed_pullback": 72.4115,
+            "sma200_20_squeeze": 39.04657,
+            "donchian_55": 44.065313
           },
           "train": {
-            "ending": 5211222.26,
-            "return_pct": 73.71,
-            "cagr_pct": 14.81,
-            "mdd_pct": -15.12,
-            "trades": 247,
-            "win_rate_pct": 36.84,
-            "avg_trade_pct": 1.999,
-            "trades_per_year": 61.8,
-            "max_open": 10,
-            "underwater_days": 178
+            "ending": 5372741.93,
+            "return_pct": 79.09,
+            "cagr_pct": 15.69,
+            "mdd_pct": -11.2,
+            "trades": 173,
+            "win_rate_pct": 39.31,
+            "avg_trade_pct": 2.337,
+            "trades_per_year": 43.3,
+            "max_open": 9,
+            "underwater_days": 191
           },
           "test_full_no_market_filter": {
-            "ending": 2983060.54,
-            "return_pct": -0.56,
-            "cagr_pct": -0.57,
-            "mdd_pct": -11.71,
-            "trades": 68,
-            "win_rate_pct": 32.35,
-            "avg_trade_pct": 0.853,
-            "trades_per_year": 68.2,
+            "ending": 2897130.74,
+            "return_pct": -3.43,
+            "cagr_pct": -3.44,
+            "mdd_pct": -17.67,
+            "trades": 47,
+            "win_rate_pct": 34.04,
+            "avg_trade_pct": -0.739,
+            "trades_per_year": 47.2,
             "max_open": 8,
-            "underwater_days": 116
+            "underwater_days": 97
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 342,
-                "win_rate_pct": 38.3,
-                "avg_trade_pct": 2.504,
-                "median_trade_pct": -2.682
+                "signals": 122,
+                "win_rate_pct": 44.26,
+                "avg_trade_pct": 2.554,
+                "median_trade_pct": -2.445
               },
               "state_only_sleeve": {
-                "ending": 3010035.63,
-                "return_pct": 0.33,
-                "cagr_pct": 0.34,
-                "mdd_pct": -14.15,
-                "trades": 57,
-                "win_rate_pct": 24.56,
-                "avg_trade_pct": 0.083,
-                "trades_per_year": 57.2,
-                "max_open": 7,
-                "underwater_days": 76
+                "ending": 2894569.15,
+                "return_pct": -3.51,
+                "cagr_pct": -3.53,
+                "mdd_pct": -13.48,
+                "trades": 38,
+                "win_rate_pct": 34.21,
+                "avg_trade_pct": -0.536,
+                "trades_per_year": 38.1,
+                "max_open": 8,
+                "underwater_days": 71
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 41,
-                "win_rate_pct": 43.9,
-                "avg_trade_pct": 2.721,
-                "median_trade_pct": -2.282
+                "signals": 16,
+                "win_rate_pct": 37.5,
+                "avg_trade_pct": 1.187,
+                "median_trade_pct": -3.171
               },
               "state_only_sleeve": {
-                "ending": 2993677.27,
-                "return_pct": -0.21,
-                "cagr_pct": -0.21,
-                "mdd_pct": -6.4,
-                "trades": 13,
-                "win_rate_pct": 30.77,
-                "avg_trade_pct": 0.282,
-                "trades_per_year": 13.0,
-                "max_open": 6,
-                "underwater_days": 71
+                "ending": 2830939.39,
+                "return_pct": -5.64,
+                "cagr_pct": -5.65,
+                "mdd_pct": -6.24,
+                "trades": 6,
+                "win_rate_pct": 0.0,
+                "avg_trade_pct": -4.71,
+                "trades_per_year": 6.0,
+                "max_open": 4,
+                "underwater_days": 15
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 7,
-                "win_rate_pct": 71.43,
-                "avg_trade_pct": 7.342,
+                "signals": 3,
+                "win_rate_pct": 66.67,
+                "avg_trade_pct": 5.483,
                 "median_trade_pct": 3.576
               },
               "state_only_sleeve": {
-                "ending": 2936384.87,
-                "return_pct": -2.12,
-                "cagr_pct": -2.13,
-                "mdd_pct": -2.12,
-                "trades": 2,
+                "ending": 2967834.47,
+                "return_pct": -1.07,
+                "cagr_pct": -1.08,
+                "mdd_pct": -1.1,
+                "trades": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.784,
-                "trades_per_year": 2.0,
-                "max_open": 2,
-                "underwater_days": 11
+                "avg_trade_pct": -3.93,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 1
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 9,
-                "win_rate_pct": 77.78,
-                "avg_trade_pct": 4.679,
-                "median_trade_pct": 2.473
+                "signals": 6,
+                "win_rate_pct": 66.67,
+                "avg_trade_pct": 2.378,
+                "median_trade_pct": 1.671
               },
               "state_only_sleeve": {
-                "ending": 3135618.99,
-                "return_pct": 4.52,
-                "cagr_pct": 4.54,
-                "mdd_pct": -1.89,
-                "trades": 6,
-                "win_rate_pct": 66.67,
-                "avg_trade_pct": 3.975,
-                "trades_per_year": 6.0,
+                "ending": 3096514.95,
+                "return_pct": 3.22,
+                "cagr_pct": 3.23,
+                "mdd_pct": -1.75,
+                "trades": 5,
+                "win_rate_pct": 60.0,
+                "avg_trade_pct": 1.426,
+                "trades_per_year": 5.0,
                 "max_open": 3,
-                "underwater_days": 59
+                "underwater_days": 6
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 5,
+                "signals": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.743,
-                "median_trade_pct": -4.087
+                "avg_trade_pct": -3.671,
+                "median_trade_pct": -3.671
               },
               "state_only_sleeve": {
-                "ending": 2843443.68,
-                "return_pct": -5.22,
-                "cagr_pct": -5.24,
-                "mdd_pct": -5.25,
-                "trades": 5,
+                "ending": 2974476.95,
+                "return_pct": -0.85,
+                "cagr_pct": -0.85,
+                "mdd_pct": -2.18,
+                "trades": 1,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.743,
-                "trades_per_year": 5.0,
-                "max_open": 4,
-                "underwater_days": 30
+                "avg_trade_pct": -3.671,
+                "trades_per_year": 1.0,
+                "max_open": 1,
+                "underwater_days": 16
               }
             },
             "unknown": {
@@ -2782,99 +2782,99 @@
           "train_end": "2023-12-31",
           "test_start": "2024-01-01",
           "test_end": "2024-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "strong",
+          "selected_intensity_label": "강한 엄선 · 상위 15%",
           "thresholds": {
-            "confirmed_pullback": 72.321525,
-            "sma200_20_squeeze": 34.20088,
-            "donchian_55": 34.77228
+            "confirmed_pullback": 81.220197,
+            "sma200_20_squeeze": 41.189152,
+            "donchian_55": 57.317663
           },
           "train": {
-            "ending": 5210124.58,
-            "return_pct": 73.67,
-            "cagr_pct": 14.81,
-            "mdd_pct": -17.29,
-            "trades": 245,
-            "win_rate_pct": 38.78,
-            "avg_trade_pct": 2.235,
-            "trades_per_year": 61.3,
-            "max_open": 10,
-            "underwater_days": 250
+            "ending": 3887244.26,
+            "return_pct": 29.57,
+            "cagr_pct": 6.7,
+            "mdd_pct": -11.58,
+            "trades": 126,
+            "win_rate_pct": 34.92,
+            "avg_trade_pct": 1.728,
+            "trades_per_year": 31.5,
+            "max_open": 8,
+            "underwater_days": 162
           },
           "test_full_no_market_filter": {
-            "ending": 2936090.37,
-            "return_pct": -2.13,
-            "cagr_pct": -2.13,
-            "mdd_pct": -17.52,
-            "trades": 67,
-            "win_rate_pct": 35.82,
-            "avg_trade_pct": 0.049,
-            "trades_per_year": 67.0,
-            "max_open": 8,
-            "underwater_days": 206
+            "ending": 3569301.94,
+            "return_pct": 18.98,
+            "cagr_pct": 18.99,
+            "mdd_pct": -11.25,
+            "trades": 53,
+            "win_rate_pct": 33.96,
+            "avg_trade_pct": 1.887,
+            "trades_per_year": 53.0,
+            "max_open": 6,
+            "underwater_days": 200
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 307,
-                "win_rate_pct": 25.41,
-                "avg_trade_pct": 0.321,
-                "median_trade_pct": -3.68
+                "signals": 60,
+                "win_rate_pct": 38.33,
+                "avg_trade_pct": 2.929,
+                "median_trade_pct": -3.413
               },
               "state_only_sleeve": {
-                "ending": 2818388.04,
-                "return_pct": -6.05,
-                "cagr_pct": -6.06,
-                "mdd_pct": -21.57,
-                "trades": 52,
-                "win_rate_pct": 25.0,
-                "avg_trade_pct": 0.7,
-                "trades_per_year": 52.0,
-                "max_open": 7,
+                "ending": 3526950.94,
+                "return_pct": 17.57,
+                "cagr_pct": 17.58,
+                "mdd_pct": -22.15,
+                "trades": 39,
+                "win_rate_pct": 33.33,
+                "avg_trade_pct": 3.123,
+                "trades_per_year": 39.0,
+                "max_open": 6,
                 "underwater_days": 184
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 140,
-                "win_rate_pct": 32.14,
-                "avg_trade_pct": 0.958,
-                "median_trade_pct": -3.284
+                "signals": 29,
+                "win_rate_pct": 41.38,
+                "avg_trade_pct": 5.19,
+                "median_trade_pct": -3.222
               },
               "state_only_sleeve": {
-                "ending": 3430188.56,
-                "return_pct": 14.34,
-                "cagr_pct": 14.35,
-                "mdd_pct": -7.3,
-                "trades": 26,
-                "win_rate_pct": 50.0,
-                "avg_trade_pct": 5.453,
-                "trades_per_year": 26.0,
+                "ending": 3952362.17,
+                "return_pct": 31.75,
+                "cagr_pct": 31.77,
+                "mdd_pct": -3.51,
+                "trades": 16,
+                "win_rate_pct": 62.5,
+                "avg_trade_pct": 10.197,
+                "trades_per_year": 16.0,
                 "max_open": 6,
-                "underwater_days": 118
+                "underwater_days": 31
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 194,
-                "win_rate_pct": 40.21,
-                "avg_trade_pct": 1.418,
-                "median_trade_pct": -2.153
+                "signals": 36,
+                "win_rate_pct": 36.11,
+                "avg_trade_pct": 1.828,
+                "median_trade_pct": -2.631
               },
               "state_only_sleeve": {
-                "ending": 3327781.26,
-                "return_pct": 10.93,
-                "cagr_pct": 10.93,
-                "mdd_pct": -10.2,
-                "trades": 36,
-                "win_rate_pct": 47.22,
-                "avg_trade_pct": 0.827,
-                "trades_per_year": 36.0,
-                "max_open": 7,
-                "underwater_days": 84
+                "ending": 3011607.02,
+                "return_pct": 0.39,
+                "cagr_pct": 0.39,
+                "mdd_pct": -5.98,
+                "trades": 21,
+                "win_rate_pct": 28.57,
+                "avg_trade_pct": -0.005,
+                "trades_per_year": 21.0,
+                "max_open": 6,
+                "underwater_days": 79
               }
             },
             "mixed": {
@@ -2948,141 +2948,141 @@
           "train_end": "2024-12-31",
           "test_start": "2025-01-01",
           "test_end": "2025-12-31",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "selected_intensity": "normal",
+          "selected_intensity_label": "일반 엄선 · 상위 30%",
           "thresholds": {
-            "confirmed_pullback": 73.22445,
-            "sma200_20_squeeze": 33.342556,
-            "donchian_55": 34.671551
+            "confirmed_pullback": 76.972767,
+            "sma200_20_squeeze": 38.720146,
+            "donchian_55": 45.613777
           },
           "train": {
-            "ending": 4546350.76,
-            "return_pct": 51.55,
-            "cagr_pct": 10.96,
-            "mdd_pct": -15.82,
-            "trades": 248,
-            "win_rate_pct": 40.73,
-            "avg_trade_pct": 1.375,
-            "trades_per_year": 62.0,
-            "max_open": 9,
-            "underwater_days": 250
+            "ending": 4907336.31,
+            "return_pct": 63.58,
+            "cagr_pct": 13.1,
+            "mdd_pct": -11.27,
+            "trades": 187,
+            "win_rate_pct": 37.97,
+            "avg_trade_pct": 1.785,
+            "trades_per_year": 46.8,
+            "max_open": 8,
+            "underwater_days": 197
           },
           "test_full_no_market_filter": {
-            "ending": 2974698.09,
-            "return_pct": -0.84,
-            "cagr_pct": -0.85,
-            "mdd_pct": -12.54,
-            "trades": 73,
-            "win_rate_pct": 32.88,
-            "avg_trade_pct": 0.002,
-            "trades_per_year": 73.3,
+            "ending": 4004026.68,
+            "return_pct": 33.47,
+            "cagr_pct": 33.6,
+            "mdd_pct": -7.19,
+            "trades": 52,
+            "win_rate_pct": 46.15,
+            "avg_trade_pct": 3.829,
+            "trades_per_year": 52.2,
             "max_open": 9,
-            "underwater_days": 163
+            "underwater_days": 82
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 268,
-                "win_rate_pct": 39.93,
-                "avg_trade_pct": 2.774,
-                "median_trade_pct": -2.585
+                "signals": 73,
+                "win_rate_pct": 39.73,
+                "avg_trade_pct": 4.558,
+                "median_trade_pct": -3.849
               },
               "state_only_sleeve": {
-                "ending": 2918943.32,
-                "return_pct": -2.7,
-                "cagr_pct": -2.71,
-                "mdd_pct": -10.79,
-                "trades": 23,
-                "win_rate_pct": 39.13,
-                "avg_trade_pct": -0.01,
-                "trades_per_year": 23.1,
-                "max_open": 5,
-                "underwater_days": 150
+                "ending": 3160687.23,
+                "return_pct": 5.36,
+                "cagr_pct": 5.38,
+                "mdd_pct": -13.63,
+                "trades": 25,
+                "win_rate_pct": 32.0,
+                "avg_trade_pct": 1.845,
+                "trades_per_year": 25.1,
+                "max_open": 7,
+                "underwater_days": 69
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 145,
-                "win_rate_pct": 27.59,
-                "avg_trade_pct": -1.667,
-                "median_trade_pct": -3.747
+                "signals": 50,
+                "win_rate_pct": 34.0,
+                "avg_trade_pct": -0.101,
+                "median_trade_pct": -3.642
               },
               "state_only_sleeve": {
-                "ending": 2700268.63,
-                "return_pct": -9.99,
-                "cagr_pct": -10.02,
-                "mdd_pct": -13.27,
-                "trades": 38,
-                "win_rate_pct": 26.32,
-                "avg_trade_pct": -1.718,
-                "trades_per_year": 38.1,
-                "max_open": 8,
-                "underwater_days": 167
+                "ending": 2985517.59,
+                "return_pct": -0.48,
+                "cagr_pct": -0.48,
+                "mdd_pct": -10.67,
+                "trades": 32,
+                "win_rate_pct": 34.38,
+                "avg_trade_pct": 0.56,
+                "trades_per_year": 32.1,
+                "max_open": 9,
+                "underwater_days": 95
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 118,
-                "win_rate_pct": 40.68,
-                "avg_trade_pct": 2.127,
-                "median_trade_pct": -2.257
+                "signals": 41,
+                "win_rate_pct": 53.66,
+                "avg_trade_pct": 6.768,
+                "median_trade_pct": 0.249
               },
               "state_only_sleeve": {
-                "ending": 3374614.85,
-                "return_pct": 12.49,
-                "cagr_pct": 12.53,
-                "mdd_pct": -10.53,
-                "trades": 24,
-                "win_rate_pct": 50.0,
-                "avg_trade_pct": 3.186,
-                "trades_per_year": 24.1,
+                "ending": 3443925.95,
+                "return_pct": 14.8,
+                "cagr_pct": 14.85,
+                "mdd_pct": -5.07,
+                "trades": 18,
+                "win_rate_pct": 55.56,
+                "avg_trade_pct": 4.755,
+                "trades_per_year": 18.1,
                 "max_open": 7,
-                "underwater_days": 83
+                "underwater_days": 57
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 3,
+                "signals": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.68,
-                "median_trade_pct": -4.211
+                "avg_trade_pct": 0.0,
+                "median_trade_pct": 0.0
               },
               "state_only_sleeve": {
-                "ending": 2893131.27,
-                "return_pct": -3.56,
-                "cagr_pct": -3.57,
-                "mdd_pct": -3.56,
-                "trades": 3,
+                "ending": 3000000.0,
+                "return_pct": 0.0,
+                "cagr_pct": 0.0,
+                "mdd_pct": 0.0,
+                "trades": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.68,
-                "trades_per_year": 3.0,
-                "max_open": 3,
-                "underwater_days": 2
+                "avg_trade_pct": 0.0,
+                "trades_per_year": 0.0,
+                "max_open": 0,
+                "underwater_days": 0
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 9,
-                "win_rate_pct": 11.11,
-                "avg_trade_pct": -2.722,
-                "median_trade_pct": -4.611
+                "signals": 2,
+                "win_rate_pct": 50.0,
+                "avg_trade_pct": 4.453,
+                "median_trade_pct": 4.453
               },
               "state_only_sleeve": {
-                "ending": 2891132.47,
-                "return_pct": -3.63,
-                "cagr_pct": -3.64,
-                "mdd_pct": -5.47,
-                "trades": 6,
-                "win_rate_pct": 16.67,
-                "avg_trade_pct": -1.445,
-                "trades_per_year": 6.0,
-                "max_open": 3,
-                "underwater_days": 49
+                "ending": 3009847.49,
+                "return_pct": 0.33,
+                "cagr_pct": 0.33,
+                "mdd_pct": -1.48,
+                "trades": 2,
+                "win_rate_pct": 50.0,
+                "avg_trade_pct": 4.453,
+                "trades_per_year": 2.0,
+                "max_open": 2,
+                "underwater_days": 34
               }
             },
             "unknown": {
@@ -3113,142 +3113,142 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-16",
-          "selected_intensity": "loose",
-          "selected_intensity_label": "느슨한 엄선 · 상위 50%",
+          "test_end": "2026-12-17",
+          "selected_intensity": "normal",
+          "selected_intensity_label": "일반 엄선 · 상위 30%",
           "thresholds": {
-            "confirmed_pullback": 76.948,
-            "sma200_20_squeeze": 32.747463,
-            "donchian_55": 34.283205
+            "confirmed_pullback": 83.7622,
+            "sma200_20_squeeze": 37.051399,
+            "donchian_55": 45.341934
           },
           "train": {
-            "ending": 3748308.25,
-            "return_pct": 24.94,
-            "cagr_pct": 5.73,
-            "mdd_pct": -18.43,
-            "trades": 236,
-            "win_rate_pct": 39.41,
-            "avg_trade_pct": 1.04,
-            "trades_per_year": 59.0,
+            "ending": 5199817.16,
+            "return_pct": 73.33,
+            "cagr_pct": 14.75,
+            "mdd_pct": -12.78,
+            "trades": 176,
+            "win_rate_pct": 39.77,
+            "avg_trade_pct": 2.271,
+            "trades_per_year": 44.0,
             "max_open": 9,
-            "underwater_days": 396
+            "underwater_days": 242
           },
           "test_full_no_market_filter": {
-            "ending": 3263418.04,
-            "return_pct": 8.78,
-            "cagr_pct": 9.21,
-            "mdd_pct": -17.26,
-            "trades": 79,
-            "win_rate_pct": 36.71,
-            "avg_trade_pct": 1.455,
-            "trades_per_year": 82.7,
-            "max_open": 10,
-            "underwater_days": 136
+            "ending": 3179000.46,
+            "return_pct": 5.97,
+            "cagr_pct": 6.23,
+            "mdd_pct": -13.87,
+            "trades": 59,
+            "win_rate_pct": 28.81,
+            "avg_trade_pct": 2.393,
+            "trades_per_year": 61.6,
+            "max_open": 8,
+            "underwater_days": 85
           },
           "states": {
             "green_low_vol": {
               "label": "초록 · 저변동",
               "trade_stats": {
-                "signals": 194,
-                "win_rate_pct": 25.26,
-                "avg_trade_pct": -1.259,
-                "median_trade_pct": -4.45
+                "signals": 47,
+                "win_rate_pct": 25.53,
+                "avg_trade_pct": 0.376,
+                "median_trade_pct": -4.15
               },
               "state_only_sleeve": {
-                "ending": 3300398.36,
-                "return_pct": 10.01,
-                "cagr_pct": 10.5,
-                "mdd_pct": -15.52,
-                "trades": 45,
-                "win_rate_pct": 33.33,
-                "avg_trade_pct": 1.695,
-                "trades_per_year": 47.1,
-                "max_open": 8,
-                "underwater_days": 80
+                "ending": 2798492.27,
+                "return_pct": -6.72,
+                "cagr_pct": -7.0,
+                "mdd_pct": -16.41,
+                "trades": 33,
+                "win_rate_pct": 24.24,
+                "avg_trade_pct": 0.291,
+                "trades_per_year": 34.4,
+                "max_open": 7,
+                "underwater_days": 93
               }
             },
             "green_mid_vol": {
               "label": "초록 · 보통변동",
               "trade_stats": {
-                "signals": 157,
-                "win_rate_pct": 32.48,
-                "avg_trade_pct": 1.934,
-                "median_trade_pct": -3.613
+                "signals": 47,
+                "win_rate_pct": 14.89,
+                "avg_trade_pct": -0.298,
+                "median_trade_pct": -4.153
               },
               "state_only_sleeve": {
-                "ending": 2981781.56,
-                "return_pct": -0.61,
-                "cagr_pct": -0.64,
-                "mdd_pct": -17.38,
-                "trades": 40,
-                "win_rate_pct": 27.5,
-                "avg_trade_pct": 0.906,
-                "trades_per_year": 41.9,
-                "max_open": 6,
-                "underwater_days": 132
+                "ending": 2694137.51,
+                "return_pct": -10.2,
+                "cagr_pct": -10.62,
+                "mdd_pct": -12.27,
+                "trades": 31,
+                "win_rate_pct": 12.9,
+                "avg_trade_pct": 0.295,
+                "trades_per_year": 32.4,
+                "max_open": 7,
+                "underwater_days": 102
               }
             },
             "green_high_vol": {
               "label": "초록 · 고변동",
               "trade_stats": {
-                "signals": 138,
-                "win_rate_pct": 39.13,
-                "avg_trade_pct": 6.13,
-                "median_trade_pct": -4.059
+                "signals": 23,
+                "win_rate_pct": 43.48,
+                "avg_trade_pct": 12.091,
+                "median_trade_pct": -3.492
               },
               "state_only_sleeve": {
-                "ending": 3348354.22,
-                "return_pct": 11.61,
-                "cagr_pct": 12.18,
-                "mdd_pct": -13.76,
-                "trades": 34,
-                "win_rate_pct": 35.29,
-                "avg_trade_pct": 3.087,
-                "trades_per_year": 35.6,
-                "max_open": 8,
-                "underwater_days": 93
+                "ending": 3901721.91,
+                "return_pct": 30.06,
+                "cagr_pct": 31.56,
+                "mdd_pct": -10.05,
+                "trades": 17,
+                "win_rate_pct": 52.94,
+                "avg_trade_pct": 13.861,
+                "trades_per_year": 17.7,
+                "max_open": 7,
+                "underwater_days": 58
               }
             },
             "mixed": {
               "label": "혼조 · SPY/QQQ 장기추세 불일치",
               "trade_stats": {
-                "signals": 5,
+                "signals": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.601,
-                "median_trade_pct": -4.863
+                "avg_trade_pct": 0.0,
+                "median_trade_pct": 0.0
               },
               "state_only_sleeve": {
-                "ending": 2871157.5,
-                "return_pct": -4.29,
-                "cagr_pct": -4.49,
-                "mdd_pct": -5.36,
-                "trades": 5,
+                "ending": 3000000.0,
+                "return_pct": 0.0,
+                "cagr_pct": 0.0,
+                "mdd_pct": 0.0,
+                "trades": 0,
                 "win_rate_pct": 0.0,
-                "avg_trade_pct": -4.601,
-                "trades_per_year": 5.2,
-                "max_open": 2,
-                "underwater_days": 24
+                "avg_trade_pct": 0.0,
+                "trades_per_year": 0.0,
+                "max_open": 0,
+                "underwater_days": 0
               }
             },
             "risk_off": {
               "label": "하락 · SPY/QQQ 모두 200일선 아래",
               "trade_stats": {
-                "signals": 10,
-                "win_rate_pct": 20.0,
-                "avg_trade_pct": -4.711,
-                "median_trade_pct": -5.388
+                "signals": 2,
+                "win_rate_pct": 50.0,
+                "avg_trade_pct": -2.807,
+                "median_trade_pct": -2.807
               },
               "state_only_sleeve": {
-                "ending": 2829915.21,
-                "return_pct": -5.67,
-                "cagr_pct": -5.93,
-                "mdd_pct": -6.63,
-                "trades": 7,
-                "win_rate_pct": 28.57,
-                "avg_trade_pct": -4.462,
-                "trades_per_year": 7.3,
-                "max_open": 4,
-                "underwater_days": 22
+                "ending": 2970731.57,
+                "return_pct": -0.98,
+                "cagr_pct": -1.02,
+                "mdd_pct": -1.05,
+                "trades": 2,
+                "win_rate_pct": 50.0,
+                "avg_trade_pct": -2.807,
+                "trades_per_year": 2.1,
+                "max_open": 1,
+                "underwater_days": 11
               }
             },
             "unknown": {
