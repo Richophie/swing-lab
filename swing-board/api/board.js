@@ -67,8 +67,11 @@ async function krQuote(code, since) {
   return out;
 }
 
-async function usQuote(sym) {
-  const js = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1mo&interval=1d&events=split`);
+async function usQuote(sym, since) {
+  // 첫 매수일 이전부터 받아야 오래된 묶음의 매도일·매도가와 분할 보정이 맞음 (예전엔 range=1mo라 한 달 넘은 묶음이 엉뚱한 날 매도로 계산됨)
+  const p1 = Math.floor(Date.parse((since || "2000-01-01") + "T00:00:00Z") / 1000) - 10 * 86400;
+  const p2 = Math.floor(Date.now() / 1000) + 86400;
+  const js = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?period1=${p1}&period2=${p2}&interval=1d&events=split`);
   const out = { price: null, chgPct: null, bars: [], splits: [] };
   const r = js && js.chart && js.chart.result && js.chart.result[0];
   if (!r) return out;
@@ -182,7 +185,8 @@ async function buildUS() {
   const today = now.date;
   const sessionOpen = !["Sat", "Sun"].includes(now.wd) && now.hm >= 9 * 60 + 30 && now.hm < 16 * 60;
   const syms = [...new Set(us.lots.map((l) => l.code))];
-  const qs = Object.fromEntries(await Promise.all(syms.map(async (s) => [s, await usQuote(s)])));
+  const firstBuy = Object.fromEntries(syms.map((s) => [s, us.lots.filter((l) => l.code === s).reduce((m, l) => (l.date < m ? l.date : m), today)]));
+  const qs = Object.fromEntries(await Promise.all(syms.map(async (s) => [s, await usQuote(s, firstBuy[s])])));
   // 분할 전에 산 묶음은 매수가를 분할 비율로 나눠서 시세(분할 반영)와 맞춤
   const lots = us.lots.map((l) => {
     // 날짜 대신 "매수가가 그날 조정 종가의 약 N배인가"로 판단 (야후 분할일 표기가 실제 조정 시작일과 다를 수 있음)

@@ -104,6 +104,14 @@ main{max-width:520px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-righ
 .hero .rate{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:700;margin-top:6px}
 .hero .rate svg{width:14px;height:14px;stroke-width:2.6}
 .hero .basis{font-size:var(--fs-sub);color:var(--t3);margin-top:4px}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:16px;padding:14px;border-radius:14px;background:var(--fill)}
+.ledger .lg{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ledger .lg span{font-size:12.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ledger .lg b{font-size:15.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.ledger .lg small{font-size:12px;color:var(--t3);font-weight:600}
+.ledger .lg small.up{color:var(--up)}.ledger .lg small.down{color:var(--down)}
+.ledger .pend{color:var(--t3);font-weight:600;font-size:13px}
+.hero .basis{margin-top:10px;line-height:1.45}
 .chart{margin:16px -6px 0;position:relative}
 .chart svg{display:block;width:100%;height:96px;overflow:visible}
 .chart .ax{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--t3);padding:6px 6px 0}
@@ -372,9 +380,19 @@ function avatar(name,code,day,hold){const m=mono(name,code);return `<div class="
 function summarize(m){
   const D=DATA[m];
   if(m==="kr"){const open=D.rows.filter(r=>!r.done);const pnl=open.reduce((s,r)=>s+UNIT.kr*(r.ret||0),0);
-    return {n:open.length,pnl,rate:open.length?pnl/(UNIT.kr*open.length):null,curve:(D.curve||[]).map(x=>x.ret)};}
+    return {n:open.length,pnl,rate:open.length?pnl/(UNIT.kr*open.length):null,curve:(D.curve||[]).map(x=>x.ret),a:acct(m)};}
   const lots=D.rows.filter(r=>!r.done);const pnl=lots.reduce((s,r)=>s+UNIT.us*(r.ret||0),0);
-  return {n:D.tickers.filter(t=>t.openLots>0).length,pnl,rate:lots.length?pnl/(UNIT.us*lots.length):null,curve:(D.curve||[]).map(x=>x.ret)};
+  return {n:D.tickers.filter(t=>t.openLots>0).length,pnl,rate:lots.length?pnl/(UNIT.us*lots.length):null,curve:(D.curve||[]).map(x=>x.ret),a:acct(m)};
+}
+/* 계좌 기준: 한 번 살 때 같은 금액(UNIT), 시작 자금 = UNIT × 동시에 들 수 있는 최대 묶음 수(한국 10, 미국 하루 5×3일=15).
+   실현 = 판 것들의 (수익률×UNIT) 합, 평가 = 들고 있는 것의 (지금 팔면 받을 돈 − 산 돈). 수익률은 수수료·세금 반영값. */
+function acct(m){
+  const D=DATA[m],U=UNIT[m],slots=D.slots||(m==="kr"?10:15),start=U*slots;
+  const open=D.rows.filter(r=>!r.done),doneNow=D.rows.filter(r=>r.done);
+  const closedRets=m==="kr"?(D.closed||[]).map(c=>c.ret_net||0).concat(doneNow.map(r=>r.ret||0)):doneNow.map(r=>r.ret||0);
+  const realized=U*closedRets.reduce((a,c)=>a+c,0),invested=U*open.length,unreal=open.reduce((a,r)=>a+U*(r.ret||0),0);
+  const pnl=realized+unreal;
+  return {start,slots,invested,unreal,realized,cash:start-invested+realized,value:invested+unreal,total:start+pnl,pnl,rate:pnl/start,nOpen:open.length,nClosed:closedRets.length};
 }
 
 /* 다음 추천 시각: 한국시간 평일 m=kr 15:02, us 05:34 */
@@ -395,18 +413,27 @@ function intro(){if(!INTRO)return"";return `<section class="intro" aria-label="�
 function markets(){
   return `<div class="markets" role="tablist" aria-label="시장 선택">${["kr","us"].map(m=>{const s=summarize(m);
    return `<button class="mkt" role="tab" data-t="${m}" aria-selected="${TAB===m}"><div class="top">${FLAG[m]}${m==="kr"?"한국 주식":"미국 주식"}</div>
-    <div class="v tnum ${s.n?cls(s.rate):"flat"}">${s.n?pct(s.rate,1):"대기 중"}</div><div class="s">${s.n?`${s.n}종목 보유`:"보유 종목 없음"}</div>${s.curve.length>1?spark(s.curve,0,62,26):""}</button>`}).join("")}</div>`;
+    <div class="v tnum ${cls(s.a.rate)}">${pct(s.a.rate,1)}</div><div class="s">총수익률</div></button>`}).join("")}</div>`;
 }
 function hero(o){
-  const has=o.n>0, s=summarize(o.m), dates=(DATA[o.m].curve||[]);
+  const has=o.n>0, s=summarize(o.m), a=s.a, dates=(DATA[o.m].curve||[]), F=o.m==="kr"?won:usd, FS=o.m==="kr"?wonS:usdS;
+  const pr=o.m==="kr"?DATA.kr.rows.filter(r=>!r.done).map(r=>r.price):DATA.us.tickers.filter(t=>t.openLots>0).map(t=>t.price);
+  const pend=pr.length&&pr.every(v=>v==null);
   return `<section class="block hero" aria-label="요약">
-    <div class="k">${o.m==="kr"?"한국":"미국"} 가상 포트폴리오${mstat(o.m)}</div>
-    ${has?`<div class="amt tnum ${cls(s.pnl)}" data-fk="amt-${o.m}" data-fv="${s.pnl}" data-count="${s.pnl}" data-fmt="${o.m}">${o.m==="kr"?wonS(s.pnl):usdS(s.pnl)}</div>
-      ${(()=>{const D=DATA[o.m],pr=o.m==="kr"?D.rows.filter(r=>!r.done).map(r=>r.price):D.tickers.filter(t=>t.openLots>0).map(t=>t.price);
-        return pr.length&&pr.every(v=>v==null)?`<div class="rate pend">새로 산 종목이라 아직 시세가 없어요</div>`:`<div class="rate tnum ${cls(s.rate)}" role="text" aria-label="${pct(s.rate)}">${s.rate==null?"-":Math.abs(s.rate)<5e-5?"0.00%":`${I.tri(s.rate)}${(Math.abs(s.rate)*100).toFixed(2)}%`}</div>`})()}
-      <div class="basis">종목당 ${o.m==="kr"?"100만 원":"1,000달러"}씩 샀다고 할 때의 평가 손익</div>
-      ${s.curve.length>1?`<div class="chart">${area(s.curve.map(v=>v*100),{label:"보유 종목 평균 수익률 흐름"})}<div class="ax"><span>${mdS(dates[0].date)}</span>${(()=>{const z=v=>Math.abs(v)<5e-4?0:v,hi=z(Math.max(...s.curve)),lo=z(Math.min(...s.curve));return `<span class="hl">최고 <b class="${hi?cls(hi):"flat"}">${hi?pct(hi,1):"0.0%"}</b> · 최저 <b class="${lo?cls(lo):"flat"}">${lo?pct(lo,1):"0.0%"}</b></span>`})()}<span>${mdS(dates[dates.length-1].date)}</span></div></div>`:""}`
-     :`<div class="amt" style="font-size:21px;margin-top:10px;letter-spacing:-.035em">아직 들고 있는 종목이 없어요</div><div class="basis">첫 추천이 나오면 바로 여기서 보여 드릴게요</div>${(()=>{const n=nextRun(o.m);return `<div class="next">다음 추천 ${n.label}<small>${n.left}</small></div>`})()}`}
+    <div class="k">${o.m==="kr"?"한국":"미국"} 가상 포트폴리오 · 총손익${mstat(o.m)}</div>
+    <div class="amt tnum ${cls(a.pnl)}" data-fk="amt-${o.m}" data-fv="${a.pnl}" data-count="${a.pnl}" data-fmt="${o.m}">${FS(a.pnl)}</div>
+    <div class="rate tnum ${cls(a.rate)}" role="text" aria-label="시작 자금 대비 ${pct(a.rate)}">${Math.abs(a.rate)<5e-5?"0.00%":`${I.tri(a.rate)}${(Math.abs(a.rate)*100).toFixed(2)}%`}<span class="caption" style="font-weight:600;margin-left:6px">시작 자금 대비</span></div>
+    <div class="ledger tnum">
+      <div class="lg"><span>시작 자금</span><b>${F(a.start)}</b></div>
+      <div class="lg"><span>지금 총자산</span><b>${F(a.total)}</b></div>
+      <div class="lg"><span>투자 중 (산 금액)</span><b>${F(a.invested)}</b><small>${a.nOpen}묶음</small></div>
+      <div class="lg"><span>현금</span><b class="${a.cash<0?"down":""}">${a.cash<0?"−"+F(-a.cash):F(a.cash)}</b>${a.cash<0?`<small>손실만큼 모자라요</small>`:""}</div>
+      <div class="lg"><span>평가손익 (보유분)</span><b class="${cls(a.unreal)}">${pend?`<span class="pend">시세 대기</span>`:FS(a.unreal)}</b>${a.invested?`<small class="${cls(a.unreal)}">${pct(a.unreal/a.invested,1)}</small>`:""}</div>
+      <div class="lg"><span>실현손익 (판 것)</span><b class="${cls(a.realized)}">${FS(a.realized)}</b><small>${a.nClosed}번 팜</small></div>
+    </div>
+    <div class="basis">한 번 살 때 ${o.m==="kr"?"100만 원":"1,000달러"}씩, 동시에 최대 ${a.slots}묶음${o.m==="us"?"(하루 5 × 3일)":""} 기준 · 수수료${o.m==="kr"?"·세금 0.25%":" 0.2%"} 반영 · 현금 = 시작 자금 − 투자 중 + 실현손익</div>
+    ${has&&s.curve.length>1?`<div class="chart">${area(s.curve.map(v=>v*100),{label:"보유 종목 평균 수익률 흐름"})}<div class="ax"><span>${mdS(dates[0].date)}</span>${(()=>{const z=v=>Math.abs(v)<5e-4?0:v,hi=z(Math.max(...s.curve)),lo=z(Math.min(...s.curve));return `<span class="hl">보유 종목 평균 · 최고 <b class="${hi?cls(hi):"flat"}">${hi?pct(hi,1):"0.0%"}</b> · 최저 <b class="${lo?cls(lo):"flat"}">${lo?pct(lo,1):"0.0%"}</b></span>`})()}<span>${mdS(dates[dates.length-1].date)}</span></div></div>`:""}
+    ${has?"":(()=>{const n=nextRun(o.m);return `<div class="next">지금은 들고 있는 종목이 없어요 · 다음 추천 ${n.label}<small>${n.left}</small></div>`})()}
     <div class="kpis tnum">
       <div class="kpi"><b>${o.n}${o.m==="us"?"개":`<span class="caption" style="font-weight:600"> / ${o.slots}</span>`}</b><span>보유 종목</span></div>
       <div class="kpi"><b>${o.todo}건</b><span>오늘 할 일</span></div>
