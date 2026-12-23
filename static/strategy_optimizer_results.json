@@ -1,13 +1,13 @@
 {
   "version": 4,
   "ready": true,
-  "generated_at": "2026-12-22T03:34:13+00:00",
-  "pool_generated_at": "2026-12-22T03:33:11+00:00",
+  "generated_at": "2026-12-23T02:56:46+00:00",
+  "pool_generated_at": "2026-12-23T02:56:06+00:00",
   "promotion_status": "research_only",
   "tested_configurations": 595,
-  "train_eligible_configurations": 360,
-  "shortlisted_configurations": 267,
-  "validated_configurations": 126,
+  "train_eligible_configurations": 373,
+  "shortlisted_configurations": 283,
+  "validated_configurations": 129,
   "strategy_count": 7,
   "strategy_names": {
     "confirmed_pullback": "확인형 눌림반등",
@@ -592,7 +592,7 @@
           "avg_trade_pct": 1.55,
           "trades_per_year": 12.0,
           "max_open": 1,
-          "reject_capacity": 5905,
+          "reject_capacity": 5898,
           "reject_duplicate": 227
         },
         "oos": {
@@ -631,17 +631,17 @@
           "avg_trade_pct": 1.964,
           "trades_per_year": 11.7,
           "max_open": 1,
-          "reject_capacity": 8441,
+          "reject_capacity": 8434,
           "reject_duplicate": 318
         },
         "ablation": [
           {
             "removed_strategy": "rsi2_trend_reversion",
             "removed_strategy_name": "RSI2 추세내 과매도",
-            "return_pct": 13.95,
+            "return_pct": 11.04,
             "mdd_pct": -15.95,
             "trades": 99,
-            "delta_return_pct_points": -31.47
+            "delta_return_pct_points": -34.39
           },
           {
             "removed_strategy": "momentum_pullback",
@@ -686,7 +686,7 @@
           "avg_trade_pct": 1.628,
           "trades_per_year": 12.1,
           "max_open": 1,
-          "reject_capacity": 5829,
+          "reject_capacity": 5822,
           "reject_duplicate": 228
         },
         "oos": {
@@ -725,17 +725,17 @@
           "avg_trade_pct": 2.02,
           "trades_per_year": 11.8,
           "max_open": 1,
-          "reject_capacity": 8332,
+          "reject_capacity": 8325,
           "reject_duplicate": 318
         },
         "ablation": [
           {
             "removed_strategy": "rsi2_trend_reversion",
             "removed_strategy_name": "RSI2 추세내 과매도",
-            "return_pct": 11.56,
-            "mdd_pct": -15.39,
+            "return_pct": 8.7,
+            "mdd_pct": -17.03,
             "trades": 96,
-            "delta_return_pct_points": -35.94
+            "delta_return_pct_points": -38.8
           },
           {
             "removed_strategy": "donchian_55",
@@ -1220,6 +1220,228 @@
         ]
       },
       {
+        "score": 39.87,
+        "grade": "B",
+        "validation_pass": true,
+        "strategies": [
+          "confirmed_pullback",
+          "rsi2_trend_reversion",
+          "momentum_pullback",
+          "volume_breakout",
+          "donchian_55"
+        ],
+        "strategy_names": [
+          "확인형 눌림반등",
+          "RSI2 추세내 과매도",
+          "모멘텀 눌림 지속",
+          "거래량 동반 돌파",
+          "Donchian 55일 돌파"
+        ],
+        "forced_profit_pct": null,
+        "hold_cap_days": null,
+        "capacity": 10,
+        "train": {
+          "ending": 5318488.95,
+          "return_pct": 77.28,
+          "cagr_pct": 8.71,
+          "mdd_pct": -22.94,
+          "trades": 532,
+          "win_rate_pct": 40.98,
+          "avg_trade_pct": 0.696,
+          "trades_per_year": 77.6,
+          "max_open": 10,
+          "reject_capacity": 219,
+          "reject_duplicate": 1384
+        },
+        "oos": {
+          "ending": 3062535.34,
+          "return_pct": 2.08,
+          "cagr_pct": 0.9,
+          "mdd_pct": -19.37,
+          "trades": 222,
+          "win_rate_pct": 38.29,
+          "avg_trade_pct": 0.374,
+          "trades_per_year": 96.1,
+          "max_open": 10,
+          "reject_capacity": 213,
+          "reject_duplicate": 584
+        },
+        "recent": {
+          "ending": 3417575.64,
+          "return_pct": 13.92,
+          "cagr_pct": 6.74,
+          "mdd_pct": -19.37,
+          "trades": 194,
+          "win_rate_pct": 39.69,
+          "avg_trade_pct": 0.622,
+          "trades_per_year": 97.1,
+          "max_open": 10,
+          "reject_capacity": 213,
+          "reject_duplicate": 518
+        },
+        "full": {
+          "ending": 6350353.56,
+          "return_pct": 111.68,
+          "cagr_pct": 8.52,
+          "mdd_pct": -22.94,
+          "trades": 754,
+          "win_rate_pct": 40.45,
+          "avg_trade_pct": 0.714,
+          "trades_per_year": 82.2,
+          "max_open": 10,
+          "reject_capacity": 432,
+          "reject_duplicate": 2006
+        },
+        "ablation": [
+          {
+            "removed_strategy": "confirmed_pullback",
+            "removed_strategy_name": "확인형 눌림반등",
+            "return_pct": 77.69,
+            "mdd_pct": -22.96,
+            "trades": 703,
+            "delta_return_pct_points": -33.99
+          },
+          {
+            "removed_strategy": "rsi2_trend_reversion",
+            "removed_strategy_name": "RSI2 추세내 과매도",
+            "return_pct": 53.83,
+            "mdd_pct": -22.31,
+            "trades": 655,
+            "delta_return_pct_points": -57.85
+          },
+          {
+            "removed_strategy": "momentum_pullback",
+            "removed_strategy_name": "모멘텀 눌림 지속",
+            "return_pct": 110.96,
+            "mdd_pct": -22.95,
+            "trades": 742,
+            "delta_return_pct_points": -0.72
+          },
+          {
+            "removed_strategy": "volume_breakout",
+            "removed_strategy_name": "거래량 동반 돌파",
+            "return_pct": 87.12,
+            "mdd_pct": -22.52,
+            "trades": 728,
+            "delta_return_pct_points": -24.55
+          },
+          {
+            "removed_strategy": "donchian_55",
+            "removed_strategy_name": "Donchian 55일 돌파",
+            "return_pct": -23.05,
+            "mdd_pct": -40.14,
+            "trades": 1003,
+            "delta_return_pct_points": -134.73
+          }
+        ]
+      },
+      {
+        "score": 38.95,
+        "grade": "B",
+        "validation_pass": true,
+        "strategies": [
+          "confirmed_pullback",
+          "rsi2_trend_reversion",
+          "volume_breakout",
+          "donchian_55"
+        ],
+        "strategy_names": [
+          "확인형 눌림반등",
+          "RSI2 추세내 과매도",
+          "거래량 동반 돌파",
+          "Donchian 55일 돌파"
+        ],
+        "forced_profit_pct": null,
+        "hold_cap_days": null,
+        "capacity": 10,
+        "train": {
+          "ending": 5306724.52,
+          "return_pct": 76.89,
+          "cagr_pct": 8.67,
+          "mdd_pct": -22.95,
+          "trades": 517,
+          "win_rate_pct": 39.46,
+          "avg_trade_pct": 0.646,
+          "trades_per_year": 75.4,
+          "max_open": 10,
+          "reject_capacity": 98,
+          "reject_duplicate": 1381
+        },
+        "oos": {
+          "ending": 3058941.98,
+          "return_pct": 1.96,
+          "cagr_pct": 0.85,
+          "mdd_pct": -19.7,
+          "trades": 225,
+          "win_rate_pct": 38.67,
+          "avg_trade_pct": 0.268,
+          "trades_per_year": 97.4,
+          "max_open": 10,
+          "reject_capacity": 257,
+          "reject_duplicate": 587
+        },
+        "recent": {
+          "ending": 3413565.7,
+          "return_pct": 13.79,
+          "cagr_pct": 6.68,
+          "mdd_pct": -19.7,
+          "trades": 197,
+          "win_rate_pct": 40.1,
+          "avg_trade_pct": 0.497,
+          "trades_per_year": 98.6,
+          "max_open": 10,
+          "reject_capacity": 257,
+          "reject_duplicate": 521
+        },
+        "full": {
+          "ending": 6328766.93,
+          "return_pct": 110.96,
+          "cagr_pct": 8.48,
+          "mdd_pct": -22.95,
+          "trades": 742,
+          "win_rate_pct": 39.49,
+          "avg_trade_pct": 0.646,
+          "trades_per_year": 80.9,
+          "max_open": 10,
+          "reject_capacity": 355,
+          "reject_duplicate": 2006
+        },
+        "ablation": [
+          {
+            "removed_strategy": "confirmed_pullback",
+            "removed_strategy_name": "확인형 눌림반등",
+            "return_pct": 80.7,
+            "mdd_pct": -22.61,
+            "trades": 694,
+            "delta_return_pct_points": -30.26
+          },
+          {
+            "removed_strategy": "rsi2_trend_reversion",
+            "removed_strategy_name": "RSI2 추세내 과매도",
+            "return_pct": 67.04,
+            "mdd_pct": -22.35,
+            "trades": 640,
+            "delta_return_pct_points": -43.92
+          },
+          {
+            "removed_strategy": "volume_breakout",
+            "removed_strategy_name": "거래량 동반 돌파",
+            "return_pct": 80.76,
+            "mdd_pct": -25.18,
+            "trades": 723,
+            "delta_return_pct_points": -30.2
+          },
+          {
+            "removed_strategy": "donchian_55",
+            "removed_strategy_name": "Donchian 55일 돌파",
+            "return_pct": -23.86,
+            "mdd_pct": -42.59,
+            "trades": 942,
+            "delta_return_pct_points": -134.82
+          }
+        ]
+      },
+      {
         "score": 48.03,
         "grade": "B",
         "validation_pass": true,
@@ -1340,7 +1562,7 @@
           "avg_trade_pct": 1.628,
           "trades_per_year": 12.1,
           "max_open": 1,
-          "reject_capacity": 5829,
+          "reject_capacity": 5822,
           "reject_duplicate": 228
         },
         "oos": {
@@ -1379,17 +1601,17 @@
           "avg_trade_pct": 2.02,
           "trades_per_year": 11.8,
           "max_open": 1,
-          "reject_capacity": 8332,
+          "reject_capacity": 8325,
           "reject_duplicate": 318
         },
         "ablation": [
           {
             "removed_strategy": "rsi2_trend_reversion",
             "removed_strategy_name": "RSI2 추세내 과매도",
-            "return_pct": 11.56,
-            "mdd_pct": -15.39,
+            "return_pct": 8.7,
+            "mdd_pct": -17.03,
             "trades": 96,
-            "delta_return_pct_points": -35.94
+            "delta_return_pct_points": -38.8
           },
           {
             "removed_strategy": "donchian_55",
@@ -1428,7 +1650,7 @@
           "avg_trade_pct": 1.55,
           "trades_per_year": 12.0,
           "max_open": 1,
-          "reject_capacity": 5905,
+          "reject_capacity": 5898,
           "reject_duplicate": 227
         },
         "oos": {
@@ -1467,17 +1689,17 @@
           "avg_trade_pct": 1.964,
           "trades_per_year": 11.7,
           "max_open": 1,
-          "reject_capacity": 8441,
+          "reject_capacity": 8434,
           "reject_duplicate": 318
         },
         "ablation": [
           {
             "removed_strategy": "rsi2_trend_reversion",
             "removed_strategy_name": "RSI2 추세내 과매도",
-            "return_pct": 13.95,
+            "return_pct": 11.04,
             "mdd_pct": -15.95,
             "trades": 99,
-            "delta_return_pct_points": -31.47
+            "delta_return_pct_points": -34.39
           },
           {
             "removed_strategy": "momentum_pullback",
@@ -1582,159 +1804,6 @@
             "delta_return_pct_points": -27.27
           }
         ]
-      },
-      {
-        "score": 45.04,
-        "grade": "B",
-        "validation_pass": true,
-        "strategies": [
-          "confirmed_pullback",
-          "sma200_20_squeeze"
-        ],
-        "strategy_names": [
-          "확인형 눌림반등",
-          "SMA200·20 스퀴즈"
-        ],
-        "forced_profit_pct": null,
-        "hold_cap_days": null,
-        "capacity": 10,
-        "train": {
-          "ending": 4031039.56,
-          "return_pct": 34.37,
-          "cagr_pct": 4.4,
-          "mdd_pct": -10.78,
-          "trades": 288,
-          "win_rate_pct": 43.06,
-          "avg_trade_pct": 0.328,
-          "trades_per_year": 42.0,
-          "max_open": 7,
-          "reject_capacity": 0,
-          "reject_duplicate": 48
-        },
-        "oos": {
-          "ending": 3081801.87,
-          "return_pct": 2.73,
-          "cagr_pct": 1.17,
-          "mdd_pct": -7.94,
-          "trades": 99,
-          "win_rate_pct": 48.48,
-          "avg_trade_pct": 0.33,
-          "trades_per_year": 42.8,
-          "max_open": 6,
-          "reject_capacity": 0,
-          "reject_duplicate": 11
-        },
-        "recent": {
-          "ending": 3197259.99,
-          "return_pct": 6.58,
-          "cagr_pct": 3.24,
-          "mdd_pct": -7.94,
-          "trades": 81,
-          "win_rate_pct": 50.62,
-          "avg_trade_pct": 0.633,
-          "trades_per_year": 40.5,
-          "max_open": 6,
-          "reject_capacity": 0,
-          "reject_duplicate": 10
-        },
-        "full": {
-          "ending": 4103723.01,
-          "return_pct": 36.79,
-          "cagr_pct": 3.47,
-          "mdd_pct": -10.78,
-          "trades": 389,
-          "win_rate_pct": 44.47,
-          "avg_trade_pct": 0.32,
-          "trades_per_year": 42.4,
-          "max_open": 7,
-          "reject_capacity": 0,
-          "reject_duplicate": 59
-        },
-        "ablation": [
-          {
-            "removed_strategy": "confirmed_pullback",
-            "removed_strategy_name": "확인형 눌림반등",
-            "return_pct": 25.75,
-            "mdd_pct": -14.85,
-            "trades": 244,
-            "delta_return_pct_points": -11.04
-          },
-          {
-            "removed_strategy": "sma200_20_squeeze",
-            "removed_strategy_name": "SMA200·20 스퀴즈",
-            "return_pct": 9.52,
-            "mdd_pct": -16.5,
-            "trades": 171,
-            "delta_return_pct_points": -27.27
-          }
-        ]
-      },
-      {
-        "score": 45.48,
-        "grade": "B",
-        "validation_pass": true,
-        "strategies": [
-          "sma200_20_squeeze"
-        ],
-        "strategy_names": [
-          "SMA200·20 스퀴즈"
-        ],
-        "forced_profit_pct": null,
-        "hold_cap_days": null,
-        "capacity": 1,
-        "train": {
-          "ending": 3575732.13,
-          "return_pct": 19.19,
-          "cagr_pct": 2.59,
-          "mdd_pct": -3.74,
-          "trades": 72,
-          "win_rate_pct": 40.28,
-          "avg_trade_pct": 0.657,
-          "trades_per_year": 10.5,
-          "max_open": 1,
-          "reject_capacity": 137,
-          "reject_duplicate": 13
-        },
-        "oos": {
-          "ending": 3075930.36,
-          "return_pct": 2.53,
-          "cagr_pct": 1.09,
-          "mdd_pct": -3.5,
-          "trades": 25,
-          "win_rate_pct": 44.0,
-          "avg_trade_pct": 0.96,
-          "trades_per_year": 10.8,
-          "max_open": 1,
-          "reject_capacity": 37,
-          "reject_duplicate": 3
-        },
-        "recent": {
-          "ending": 3057472.52,
-          "return_pct": 1.92,
-          "cagr_pct": 0.95,
-          "mdd_pct": -3.5,
-          "trades": 20,
-          "win_rate_pct": 45.0,
-          "avg_trade_pct": 1.286,
-          "trades_per_year": 10.0,
-          "max_open": 1,
-          "reject_capacity": 30,
-          "reject_duplicate": 3
-        },
-        "full": {
-          "ending": 3656557.78,
-          "return_pct": 21.89,
-          "cagr_pct": 2.18,
-          "mdd_pct": -3.74,
-          "trades": 95,
-          "win_rate_pct": 42.11,
-          "avg_trade_pct": 0.798,
-          "trades_per_year": 10.4,
-          "max_open": 1,
-          "reject_capacity": 178,
-          "reject_duplicate": 16
-        },
-        "ablation": []
       }
     ],
     "defensive": [
@@ -2517,7 +2586,7 @@
     ],
     "turnover": [
       {
-        "score": 34.43,
+        "score": 35.24,
         "grade": "B",
         "validation_pass": true,
         "strategies": [
@@ -2536,17 +2605,17 @@
         "hold_cap_days": null,
         "capacity": 10,
         "train": {
-          "ending": 3701917.45,
-          "return_pct": 23.4,
-          "cagr_pct": 3.11,
-          "mdd_pct": -24.32,
-          "trades": 486,
-          "win_rate_pct": 36.21,
-          "avg_trade_pct": 0.828,
-          "trades_per_year": 70.9,
+          "ending": 3890148.62,
+          "return_pct": 29.67,
+          "cagr_pct": 3.86,
+          "mdd_pct": -24.18,
+          "trades": 484,
+          "win_rate_pct": 36.78,
+          "avg_trade_pct": 0.898,
+          "trades_per_year": 70.6,
           "max_open": 10,
           "reject_capacity": 125,
-          "reject_duplicate": 1388
+          "reject_duplicate": 1396
         },
         "oos": {
           "ending": 3114703.07,
@@ -2575,42 +2644,42 @@
           "reject_duplicate": 514
         },
         "full": {
-          "ending": 4655321.91,
-          "return_pct": 55.18,
-          "cagr_pct": 4.91,
-          "mdd_pct": -24.32,
-          "trades": 679,
-          "win_rate_pct": 37.26,
-          "avg_trade_pct": 0.864,
-          "trades_per_year": 74.0,
+          "ending": 4892030.78,
+          "return_pct": 63.07,
+          "cagr_pct": 5.48,
+          "mdd_pct": -24.18,
+          "trades": 677,
+          "win_rate_pct": 37.67,
+          "avg_trade_pct": 0.915,
+          "trades_per_year": 73.8,
           "max_open": 10,
           "reject_capacity": 208,
-          "reject_duplicate": 2012
+          "reject_duplicate": 2020
         },
         "ablation": [
           {
             "removed_strategy": "confirmed_pullback",
             "removed_strategy_name": "확인형 눌림반등",
-            "return_pct": 86.31,
-            "mdd_pct": -23.73,
-            "trades": 599,
-            "delta_return_pct_points": 31.14
+            "return_pct": 94.5,
+            "mdd_pct": -22.5,
+            "trades": 594,
+            "delta_return_pct_points": 31.43
           },
           {
             "removed_strategy": "sma200_20_squeeze",
             "removed_strategy_name": "SMA200·20 스퀴즈",
-            "return_pct": 56.6,
+            "return_pct": 67.04,
             "mdd_pct": -22.35,
-            "trades": 641,
-            "delta_return_pct_points": 1.43
+            "trades": 640,
+            "delta_return_pct_points": 3.97
           },
           {
             "removed_strategy": "volume_breakout",
             "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 41.11,
-            "mdd_pct": -24.64,
-            "trades": 679,
-            "delta_return_pct_points": -14.07
+            "return_pct": 48.27,
+            "mdd_pct": -24.51,
+            "trades": 677,
+            "delta_return_pct_points": -14.8
           },
           {
             "removed_strategy": "donchian_55",
@@ -2618,12 +2687,12 @@
             "return_pct": 15.37,
             "mdd_pct": -19.98,
             "trades": 755,
-            "delta_return_pct_points": -39.81
+            "delta_return_pct_points": -47.7
           }
         ]
       },
       {
-        "score": 34.69,
+        "score": 36.19,
         "grade": "B",
         "validation_pass": true,
         "strategies": [
@@ -2640,17 +2709,17 @@
         "hold_cap_days": null,
         "capacity": 10,
         "train": {
-          "ending": 3937012.71,
-          "return_pct": 31.23,
-          "cagr_pct": 4.04,
-          "mdd_pct": -23.73,
-          "trades": 420,
-          "win_rate_pct": 35.0,
-          "avg_trade_pct": 0.939,
-          "trades_per_year": 61.2,
+          "ending": 4109989.38,
+          "return_pct": 37.0,
+          "cagr_pct": 4.7,
+          "mdd_pct": -22.5,
+          "trades": 415,
+          "win_rate_pct": 35.66,
+          "avg_trade_pct": 1.043,
+          "trades_per_year": 60.5,
           "max_open": 10,
           "reject_capacity": 155,
-          "reject_duplicate": 1334
+          "reject_duplicate": 1332
         },
         "oos": {
           "ending": 3498335.42,
@@ -2679,34 +2748,34 @@
           "reject_duplicate": 509
         },
         "full": {
-          "ending": 5589387.29,
-          "return_pct": 86.31,
-          "cagr_pct": 7.02,
-          "mdd_pct": -23.73,
-          "trades": 599,
-          "win_rate_pct": 36.23,
-          "avg_trade_pct": 1.032,
-          "trades_per_year": 65.3,
+          "ending": 5834962.72,
+          "return_pct": 94.5,
+          "cagr_pct": 7.52,
+          "mdd_pct": -22.5,
+          "trades": 594,
+          "win_rate_pct": 36.7,
+          "avg_trade_pct": 1.106,
+          "trades_per_year": 64.8,
           "max_open": 10,
           "reject_capacity": 155,
-          "reject_duplicate": 1966
+          "reject_duplicate": 1964
         },
         "ablation": [
           {
             "removed_strategy": "sma200_20_squeeze",
             "removed_strategy_name": "SMA200·20 스퀴즈",
-            "return_pct": 108.6,
+            "return_pct": 118.81,
             "mdd_pct": -18.39,
-            "trades": 566,
-            "delta_return_pct_points": 22.28
+            "trades": 561,
+            "delta_return_pct_points": 24.31
           },
           {
             "removed_strategy": "volume_breakout",
             "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 64.66,
-            "mdd_pct": -24.72,
-            "trades": 595,
-            "delta_return_pct_points": -21.66
+            "return_pct": 71.89,
+            "mdd_pct": -23.5,
+            "trades": 590,
+            "delta_return_pct_points": -22.61
           },
           {
             "removed_strategy": "donchian_55",
@@ -2714,214 +2783,12 @@
             "return_pct": 6.82,
             "mdd_pct": -29.09,
             "trades": 630,
-            "delta_return_pct_points": -79.49
+            "delta_return_pct_points": -87.68
           }
         ]
       },
       {
-        "score": 35.21,
-        "grade": "B",
-        "validation_pass": true,
-        "strategies": [
-          "confirmed_pullback",
-          "volume_breakout",
-          "donchian_55"
-        ],
-        "strategy_names": [
-          "확인형 눌림반등",
-          "거래량 동반 돌파",
-          "Donchian 55일 돌파"
-        ],
-        "forced_profit_pct": null,
-        "hold_cap_days": null,
-        "capacity": 7,
-        "train": {
-          "ending": 3656260.44,
-          "return_pct": 21.88,
-          "cagr_pct": 2.93,
-          "mdd_pct": -22.61,
-          "trades": 443,
-          "win_rate_pct": 35.89,
-          "avg_trade_pct": 0.863,
-          "trades_per_year": 64.6,
-          "max_open": 7,
-          "reject_capacity": 2234,
-          "reject_duplicate": 1280
-        },
-        "oos": {
-          "ending": 3196390.16,
-          "return_pct": 6.55,
-          "cagr_pct": 2.78,
-          "mdd_pct": -19.11,
-          "trades": 159,
-          "win_rate_pct": 39.62,
-          "avg_trade_pct": 0.621,
-          "trades_per_year": 68.8,
-          "max_open": 7,
-          "reject_capacity": 1012,
-          "reject_duplicate": 524
-        },
-        "recent": {
-          "ending": 3627153.03,
-          "return_pct": 20.91,
-          "cagr_pct": 9.96,
-          "mdd_pct": -13.45,
-          "trades": 135,
-          "win_rate_pct": 41.48,
-          "avg_trade_pct": 0.941,
-          "trades_per_year": 67.5,
-          "max_open": 7,
-          "reject_capacity": 936,
-          "reject_duplicate": 461
-        },
-        "full": {
-          "ending": 5121599.08,
-          "return_pct": 70.72,
-          "cagr_pct": 6.0,
-          "mdd_pct": -22.61,
-          "trades": 593,
-          "win_rate_pct": 38.11,
-          "avg_trade_pct": 1.053,
-          "trades_per_year": 64.7,
-          "max_open": 7,
-          "reject_capacity": 3299,
-          "reject_duplicate": 1843
-        },
-        "ablation": [
-          {
-            "removed_strategy": "confirmed_pullback",
-            "removed_strategy_name": "확인형 눌림반등",
-            "return_pct": 57.05,
-            "mdd_pct": -22.17,
-            "trades": 528,
-            "delta_return_pct_points": -13.67
-          },
-          {
-            "removed_strategy": "volume_breakout",
-            "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 69.49,
-            "mdd_pct": -22.95,
-            "trades": 575,
-            "delta_return_pct_points": -1.23
-          },
-          {
-            "removed_strategy": "donchian_55",
-            "removed_strategy_name": "Donchian 55일 돌파",
-            "return_pct": 6.54,
-            "mdd_pct": -20.16,
-            "trades": 621,
-            "delta_return_pct_points": -64.18
-          }
-        ]
-      },
-      {
-        "score": 36.08,
-        "grade": "B",
-        "validation_pass": true,
-        "strategies": [
-          "confirmed_pullback",
-          "momentum_pullback",
-          "volume_breakout",
-          "donchian_55"
-        ],
-        "strategy_names": [
-          "확인형 눌림반등",
-          "모멘텀 눌림 지속",
-          "거래량 동반 돌파",
-          "Donchian 55일 돌파"
-        ],
-        "forced_profit_pct": null,
-        "hold_cap_days": null,
-        "capacity": 7,
-        "train": {
-          "ending": 4003996.47,
-          "return_pct": 33.47,
-          "cagr_pct": 4.3,
-          "mdd_pct": -22.76,
-          "trades": 450,
-          "win_rate_pct": 36.67,
-          "avg_trade_pct": 0.842,
-          "trades_per_year": 65.6,
-          "max_open": 7,
-          "reject_capacity": 1992,
-          "reject_duplicate": 1269
-        },
-        "oos": {
-          "ending": 3209653.85,
-          "return_pct": 6.99,
-          "cagr_pct": 2.97,
-          "mdd_pct": -18.42,
-          "trades": 161,
-          "win_rate_pct": 39.75,
-          "avg_trade_pct": 0.583,
-          "trades_per_year": 69.7,
-          "max_open": 7,
-          "reject_capacity": 1049,
-          "reject_duplicate": 532
-        },
-        "recent": {
-          "ending": 3623613.91,
-          "return_pct": 20.79,
-          "cagr_pct": 9.91,
-          "mdd_pct": -15.11,
-          "trades": 133,
-          "win_rate_pct": 42.86,
-          "avg_trade_pct": 1.099,
-          "trades_per_year": 66.5,
-          "max_open": 7,
-          "reject_capacity": 932,
-          "reject_duplicate": 456
-        },
-        "full": {
-          "ending": 5452732.51,
-          "return_pct": 81.76,
-          "cagr_pct": 6.73,
-          "mdd_pct": -22.76,
-          "trades": 601,
-          "win_rate_pct": 38.77,
-          "avg_trade_pct": 1.023,
-          "trades_per_year": 65.5,
-          "max_open": 7,
-          "reject_capacity": 3044,
-          "reject_duplicate": 1831
-        },
-        "ablation": [
-          {
-            "removed_strategy": "confirmed_pullback",
-            "removed_strategy_name": "확인형 눌림반등",
-            "return_pct": 63.1,
-            "mdd_pct": -22.17,
-            "trades": 540,
-            "delta_return_pct_points": -18.66
-          },
-          {
-            "removed_strategy": "momentum_pullback",
-            "removed_strategy_name": "모멘텀 눌림 지속",
-            "return_pct": 70.72,
-            "mdd_pct": -22.61,
-            "trades": 593,
-            "delta_return_pct_points": -11.04
-          },
-          {
-            "removed_strategy": "volume_breakout",
-            "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 65.96,
-            "mdd_pct": -22.24,
-            "trades": 591,
-            "delta_return_pct_points": -15.79
-          },
-          {
-            "removed_strategy": "donchian_55",
-            "removed_strategy_name": "Donchian 55일 돌파",
-            "return_pct": 21.39,
-            "mdd_pct": -16.4,
-            "trades": 705,
-            "delta_return_pct_points": -60.36
-          }
-        ]
-      },
-      {
-        "score": 38.47,
+        "score": 39.38,
         "grade": "B",
         "validation_pass": true,
         "strategies": [
@@ -2936,17 +2803,17 @@
         "hold_cap_days": null,
         "capacity": 10,
         "train": {
-          "ending": 4213316.36,
-          "return_pct": 40.44,
-          "cagr_pct": 5.08,
+          "ending": 4419610.34,
+          "return_pct": 47.32,
+          "cagr_pct": 5.81,
           "mdd_pct": -18.39,
-          "trades": 394,
-          "win_rate_pct": 35.53,
-          "avg_trade_pct": 0.951,
-          "trades_per_year": 57.4,
+          "trades": 389,
+          "win_rate_pct": 36.25,
+          "avg_trade_pct": 1.086,
+          "trades_per_year": 56.7,
           "max_open": 10,
           "reject_capacity": 159,
-          "reject_duplicate": 1282
+          "reject_duplicate": 1278
         },
         "oos": {
           "ending": 3524436.42,
@@ -2975,26 +2842,26 @@
           "reject_duplicate": 510
         },
         "full": {
-          "ending": 6257906.87,
-          "return_pct": 108.6,
-          "cagr_pct": 8.35,
+          "ending": 6564308.87,
+          "return_pct": 118.81,
+          "cagr_pct": 8.91,
           "mdd_pct": -18.39,
-          "trades": 566,
-          "win_rate_pct": 36.75,
-          "avg_trade_pct": 1.079,
-          "trades_per_year": 61.7,
+          "trades": 561,
+          "win_rate_pct": 37.25,
+          "avg_trade_pct": 1.174,
+          "trades_per_year": 61.2,
           "max_open": 10,
           "reject_capacity": 159,
-          "reject_duplicate": 1906
+          "reject_duplicate": 1902
         },
         "ablation": [
           {
             "removed_strategy": "volume_breakout",
             "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 101.07,
-            "mdd_pct": -19.4,
-            "trades": 559,
-            "delta_return_pct_points": -7.53
+            "return_pct": 110.88,
+            "mdd_pct": -18.39,
+            "trades": 554,
+            "delta_return_pct_points": -7.93
           },
           {
             "removed_strategy": "donchian_55",
@@ -3002,12 +2869,214 @@
             "return_pct": -5.63,
             "mdd_pct": -27.86,
             "trades": 482,
-            "delta_return_pct_points": -114.23
+            "delta_return_pct_points": -124.44
           }
         ]
       },
       {
-        "score": 35.21,
+        "score": 36.08,
+        "grade": "B",
+        "validation_pass": true,
+        "strategies": [
+          "confirmed_pullback",
+          "volume_breakout",
+          "donchian_55"
+        ],
+        "strategy_names": [
+          "확인형 눌림반등",
+          "거래량 동반 돌파",
+          "Donchian 55일 돌파"
+        ],
+        "forced_profit_pct": null,
+        "hold_cap_days": null,
+        "capacity": 7,
+        "train": {
+          "ending": 3864895.47,
+          "return_pct": 28.83,
+          "cagr_pct": 3.76,
+          "mdd_pct": -22.61,
+          "trades": 440,
+          "win_rate_pct": 36.59,
+          "avg_trade_pct": 0.955,
+          "trades_per_year": 64.2,
+          "max_open": 7,
+          "reject_capacity": 2234,
+          "reject_duplicate": 1287
+        },
+        "oos": {
+          "ending": 3196390.16,
+          "return_pct": 6.55,
+          "cagr_pct": 2.78,
+          "mdd_pct": -19.11,
+          "trades": 159,
+          "win_rate_pct": 39.62,
+          "avg_trade_pct": 0.621,
+          "trades_per_year": 68.8,
+          "max_open": 7,
+          "reject_capacity": 1012,
+          "reject_duplicate": 524
+        },
+        "recent": {
+          "ending": 3627153.03,
+          "return_pct": 20.91,
+          "cagr_pct": 9.96,
+          "mdd_pct": -13.45,
+          "trades": 135,
+          "win_rate_pct": 41.48,
+          "avg_trade_pct": 0.941,
+          "trades_per_year": 67.5,
+          "max_open": 7,
+          "reject_capacity": 936,
+          "reject_duplicate": 461
+        },
+        "full": {
+          "ending": 5413849.86,
+          "return_pct": 80.46,
+          "cagr_pct": 6.65,
+          "mdd_pct": -22.61,
+          "trades": 590,
+          "win_rate_pct": 38.64,
+          "avg_trade_pct": 1.122,
+          "trades_per_year": 64.3,
+          "max_open": 7,
+          "reject_capacity": 3299,
+          "reject_duplicate": 1850
+        },
+        "ablation": [
+          {
+            "removed_strategy": "confirmed_pullback",
+            "removed_strategy_name": "확인형 눌림반등",
+            "return_pct": 63.81,
+            "mdd_pct": -22.17,
+            "trades": 524,
+            "delta_return_pct_points": -16.66
+          },
+          {
+            "removed_strategy": "volume_breakout",
+            "removed_strategy_name": "거래량 동반 돌파",
+            "return_pct": 79.15,
+            "mdd_pct": -22.95,
+            "trades": 572,
+            "delta_return_pct_points": -1.31
+          },
+          {
+            "removed_strategy": "donchian_55",
+            "removed_strategy_name": "Donchian 55일 돌파",
+            "return_pct": 6.54,
+            "mdd_pct": -20.16,
+            "trades": 621,
+            "delta_return_pct_points": -73.92
+          }
+        ]
+      },
+      {
+        "score": 36.95,
+        "grade": "B",
+        "validation_pass": true,
+        "strategies": [
+          "confirmed_pullback",
+          "momentum_pullback",
+          "volume_breakout",
+          "donchian_55"
+        ],
+        "strategy_names": [
+          "확인형 눌림반등",
+          "모멘텀 눌림 지속",
+          "거래량 동반 돌파",
+          "Donchian 55일 돌파"
+        ],
+        "forced_profit_pct": null,
+        "hold_cap_days": null,
+        "capacity": 7,
+        "train": {
+          "ending": 4232474.15,
+          "return_pct": 41.08,
+          "cagr_pct": 5.15,
+          "mdd_pct": -22.76,
+          "trades": 447,
+          "win_rate_pct": 37.36,
+          "avg_trade_pct": 0.932,
+          "trades_per_year": 65.2,
+          "max_open": 7,
+          "reject_capacity": 1992,
+          "reject_duplicate": 1276
+        },
+        "oos": {
+          "ending": 3209653.85,
+          "return_pct": 6.99,
+          "cagr_pct": 2.97,
+          "mdd_pct": -18.42,
+          "trades": 161,
+          "win_rate_pct": 39.75,
+          "avg_trade_pct": 0.583,
+          "trades_per_year": 69.7,
+          "max_open": 7,
+          "reject_capacity": 1049,
+          "reject_duplicate": 532
+        },
+        "recent": {
+          "ending": 3623613.91,
+          "return_pct": 20.79,
+          "cagr_pct": 9.91,
+          "mdd_pct": -15.11,
+          "trades": 133,
+          "win_rate_pct": 42.86,
+          "avg_trade_pct": 1.099,
+          "trades_per_year": 66.5,
+          "max_open": 7,
+          "reject_capacity": 932,
+          "reject_duplicate": 456
+        },
+        "full": {
+          "ending": 5763878.56,
+          "return_pct": 92.13,
+          "cagr_pct": 7.38,
+          "mdd_pct": -22.76,
+          "trades": 598,
+          "win_rate_pct": 39.3,
+          "avg_trade_pct": 1.091,
+          "trades_per_year": 65.2,
+          "max_open": 7,
+          "reject_capacity": 3044,
+          "reject_duplicate": 1838
+        },
+        "ablation": [
+          {
+            "removed_strategy": "confirmed_pullback",
+            "removed_strategy_name": "확인형 눌림반등",
+            "return_pct": 70.12,
+            "mdd_pct": -22.17,
+            "trades": 536,
+            "delta_return_pct_points": -22.01
+          },
+          {
+            "removed_strategy": "momentum_pullback",
+            "removed_strategy_name": "모멘텀 눌림 지속",
+            "return_pct": 80.46,
+            "mdd_pct": -22.61,
+            "trades": 590,
+            "delta_return_pct_points": -11.67
+          },
+          {
+            "removed_strategy": "volume_breakout",
+            "removed_strategy_name": "거래량 동반 돌파",
+            "return_pct": 75.42,
+            "mdd_pct": -22.24,
+            "trades": 588,
+            "delta_return_pct_points": -16.71
+          },
+          {
+            "removed_strategy": "donchian_55",
+            "removed_strategy_name": "Donchian 55일 돌파",
+            "return_pct": 21.39,
+            "mdd_pct": -16.4,
+            "trades": 705,
+            "delta_return_pct_points": -70.73
+          }
+        ]
+      },
+      {
+        "score": 36.17,
         "grade": "B",
         "validation_pass": true,
         "strategies": [
@@ -3024,17 +3093,17 @@
         "hold_cap_days": null,
         "capacity": 10,
         "train": {
-          "ending": 3586811.12,
-          "return_pct": 19.56,
-          "cagr_pct": 2.64,
+          "ending": 3825816.14,
+          "return_pct": 27.53,
+          "cagr_pct": 3.61,
           "mdd_pct": -22.35,
-          "trades": 450,
-          "win_rate_pct": 36.0,
-          "avg_trade_pct": 0.807,
-          "trades_per_year": 65.6,
+          "trades": 449,
+          "win_rate_pct": 36.75,
+          "avg_trade_pct": 0.904,
+          "trades_per_year": 65.5,
           "max_open": 10,
           "reject_capacity": 119,
-          "reject_duplicate": 1306
+          "reject_duplicate": 1315
         },
         "oos": {
           "ending": 3110244.02,
@@ -3063,34 +3132,34 @@
           "reject_duplicate": 521
         },
         "full": {
-          "ending": 4698102.27,
-          "return_pct": 56.6,
-          "cagr_pct": 5.01,
+          "ending": 5011157.52,
+          "return_pct": 67.04,
+          "cagr_pct": 5.75,
           "mdd_pct": -22.35,
-          "trades": 641,
-          "win_rate_pct": 37.44,
-          "avg_trade_pct": 0.905,
-          "trades_per_year": 69.9,
+          "trades": 640,
+          "win_rate_pct": 37.97,
+          "avg_trade_pct": 0.973,
+          "trades_per_year": 69.8,
           "max_open": 10,
           "reject_capacity": 197,
-          "reject_duplicate": 1953
+          "reject_duplicate": 1962
         },
         "ablation": [
           {
             "removed_strategy": "confirmed_pullback",
             "removed_strategy_name": "확인형 눌림반등",
-            "return_pct": 108.6,
+            "return_pct": 118.81,
             "mdd_pct": -18.39,
-            "trades": 566,
-            "delta_return_pct_points": 51.99
+            "trades": 561,
+            "delta_return_pct_points": 51.77
           },
           {
             "removed_strategy": "volume_breakout",
             "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 50.21,
+            "return_pct": 58.2,
             "mdd_pct": -24.86,
-            "trades": 642,
-            "delta_return_pct_points": -6.39
+            "trades": 640,
+            "delta_return_pct_points": -8.84
           },
           {
             "removed_strategy": "donchian_55",
@@ -3098,12 +3167,12 @@
             "return_pct": 6.54,
             "mdd_pct": -20.16,
             "trades": 621,
-            "delta_return_pct_points": -50.07
+            "delta_return_pct_points": -60.5
           }
         ]
       },
       {
-        "score": 36.05,
+        "score": 37.24,
         "grade": "B",
         "validation_pass": true,
         "strategies": [
@@ -3124,17 +3193,17 @@
         "hold_cap_days": null,
         "capacity": 7,
         "train": {
-          "ending": 3857229.91,
-          "return_pct": 28.57,
-          "cagr_pct": 3.73,
-          "mdd_pct": -22.47,
-          "trades": 472,
-          "win_rate_pct": 37.08,
-          "avg_trade_pct": 0.736,
-          "trades_per_year": 68.8,
+          "ending": 4077313.93,
+          "return_pct": 35.91,
+          "cagr_pct": 4.58,
+          "mdd_pct": -21.87,
+          "trades": 469,
+          "win_rate_pct": 37.74,
+          "avg_trade_pct": 0.822,
+          "trades_per_year": 68.4,
           "max_open": 7,
           "reject_capacity": 2590,
-          "reject_duplicate": 1311
+          "reject_duplicate": 1318
         },
         "oos": {
           "ending": 3193730.5,
@@ -3163,50 +3232,50 @@
           "reject_duplicate": 457
         },
         "full": {
-          "ending": 5241894.18,
-          "return_pct": 74.73,
-          "cagr_pct": 6.27,
-          "mdd_pct": -22.47,
-          "trades": 626,
-          "win_rate_pct": 38.98,
-          "avg_trade_pct": 0.923,
-          "trades_per_year": 68.3,
+          "ending": 5540983.73,
+          "return_pct": 84.7,
+          "cagr_pct": 6.92,
+          "mdd_pct": -21.87,
+          "trades": 623,
+          "win_rate_pct": 39.49,
+          "avg_trade_pct": 0.988,
+          "trades_per_year": 67.9,
           "max_open": 7,
           "reject_capacity": 3675,
-          "reject_duplicate": 1875
+          "reject_duplicate": 1882
         },
         "ablation": [
           {
             "removed_strategy": "confirmed_pullback",
             "removed_strategy_name": "확인형 눌림반등",
-            "return_pct": 53.94,
-            "mdd_pct": -23.67,
-            "trades": 578,
-            "delta_return_pct_points": -20.79
+            "return_pct": 60.57,
+            "mdd_pct": -22.5,
+            "trades": 574,
+            "delta_return_pct_points": -24.13
           },
           {
             "removed_strategy": "momentum_pullback",
             "removed_strategy_name": "모멘텀 눌림 지속",
-            "return_pct": 56.86,
-            "mdd_pct": -24.15,
-            "trades": 621,
-            "delta_return_pct_points": -17.87
+            "return_pct": 65.81,
+            "mdd_pct": -23.56,
+            "trades": 618,
+            "delta_return_pct_points": -18.89
           },
           {
             "removed_strategy": "sma200_20_squeeze",
             "removed_strategy_name": "SMA200·20 스퀴즈",
-            "return_pct": 81.76,
+            "return_pct": 92.13,
             "mdd_pct": -22.76,
-            "trades": 601,
-            "delta_return_pct_points": 7.03
+            "trades": 598,
+            "delta_return_pct_points": 7.43
           },
           {
             "removed_strategy": "volume_breakout",
             "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 52.19,
-            "mdd_pct": -25.54,
-            "trades": 612,
-            "delta_return_pct_points": -22.54
+            "return_pct": 60.86,
+            "mdd_pct": -24.97,
+            "trades": 609,
+            "delta_return_pct_points": -23.84
           },
           {
             "removed_strategy": "donchian_55",
@@ -3214,165 +3283,12 @@
             "return_pct": 26.94,
             "mdd_pct": -20.14,
             "trades": 823,
-            "delta_return_pct_points": -47.79
+            "delta_return_pct_points": -57.76
           }
         ]
       },
       {
-        "score": 36.95,
-        "grade": "B",
-        "validation_pass": true,
-        "strategies": [
-          "momentum_pullback",
-          "donchian_55"
-        ],
-        "strategy_names": [
-          "모멘텀 눌림 지속",
-          "Donchian 55일 돌파"
-        ],
-        "forced_profit_pct": null,
-        "hold_cap_days": null,
-        "capacity": 7,
-        "train": {
-          "ending": 3694823.99,
-          "return_pct": 23.16,
-          "cagr_pct": 3.08,
-          "mdd_pct": -19.42,
-          "trades": 390,
-          "win_rate_pct": 35.64,
-          "avg_trade_pct": 0.853,
-          "trades_per_year": 56.9,
-          "max_open": 7,
-          "reject_capacity": 1774,
-          "reject_duplicate": 1148
-        },
-        "oos": {
-          "ending": 3669442.23,
-          "return_pct": 22.31,
-          "cagr_pct": 9.11,
-          "mdd_pct": -17.06,
-          "trades": 147,
-          "win_rate_pct": 40.14,
-          "avg_trade_pct": 1.111,
-          "trades_per_year": 63.6,
-          "max_open": 7,
-          "reject_capacity": 870,
-          "reject_duplicate": 506
-        },
-        "recent": {
-          "ending": 3983822.47,
-          "return_pct": 32.79,
-          "cagr_pct": 15.25,
-          "mdd_pct": -13.98,
-          "trades": 122,
-          "win_rate_pct": 44.26,
-          "avg_trade_pct": 1.687,
-          "trades_per_year": 61.0,
-          "max_open": 7,
-          "reject_capacity": 840,
-          "reject_duplicate": 436
-        },
-        "full": {
-          "ending": 5043142.2,
-          "return_pct": 68.1,
-          "cagr_pct": 5.83,
-          "mdd_pct": -22.17,
-          "trades": 537,
-          "win_rate_pct": 37.43,
-          "avg_trade_pct": 1.098,
-          "trades_per_year": 58.5,
-          "max_open": 7,
-          "reject_capacity": 2962,
-          "reject_duplicate": 1709
-        },
-        "ablation": [
-          {
-            "removed_strategy": "momentum_pullback",
-            "removed_strategy_name": "모멘텀 눌림 지속",
-            "return_pct": 58.92,
-            "mdd_pct": -22.17,
-            "trades": 517,
-            "delta_return_pct_points": -9.18
-          },
-          {
-            "removed_strategy": "donchian_55",
-            "removed_strategy_name": "Donchian 55일 돌파",
-            "return_pct": 19.71,
-            "mdd_pct": -5.51,
-            "trades": 104,
-            "delta_return_pct_points": -48.4
-          }
-        ]
-      },
-      {
-        "score": 36.42,
-        "grade": "B",
-        "validation_pass": true,
-        "strategies": [
-          "donchian_55"
-        ],
-        "strategy_names": [
-          "Donchian 55일 돌파"
-        ],
-        "forced_profit_pct": null,
-        "hold_cap_days": null,
-        "capacity": 7,
-        "train": {
-          "ending": 3508813.88,
-          "return_pct": 16.96,
-          "cagr_pct": 2.31,
-          "mdd_pct": -19.33,
-          "trades": 370,
-          "win_rate_pct": 34.59,
-          "avg_trade_pct": 0.898,
-          "trades_per_year": 53.9,
-          "max_open": 7,
-          "reject_capacity": 1628,
-          "reject_duplicate": 1141
-        },
-        "oos": {
-          "ending": 3661951.75,
-          "return_pct": 22.07,
-          "cagr_pct": 9.01,
-          "mdd_pct": -17.31,
-          "trades": 146,
-          "win_rate_pct": 39.04,
-          "avg_trade_pct": 1.074,
-          "trades_per_year": 63.2,
-          "max_open": 7,
-          "reject_capacity": 870,
-          "reject_duplicate": 506
-        },
-        "recent": {
-          "ending": 3999079.42,
-          "return_pct": 33.3,
-          "cagr_pct": 15.47,
-          "mdd_pct": -13.39,
-          "trades": 118,
-          "win_rate_pct": 43.22,
-          "avg_trade_pct": 1.778,
-          "trades_per_year": 59.0,
-          "max_open": 7,
-          "reject_capacity": 824,
-          "reject_duplicate": 434
-        },
-        "full": {
-          "ending": 4767730.69,
-          "return_pct": 58.92,
-          "cagr_pct": 5.18,
-          "mdd_pct": -22.17,
-          "trades": 517,
-          "win_rate_pct": 36.56,
-          "avg_trade_pct": 1.134,
-          "trades_per_year": 56.4,
-          "max_open": 7,
-          "reject_capacity": 2795,
-          "reject_duplicate": 1695
-        },
-        "ablation": []
-      },
-      {
-        "score": 35.57,
+        "score": 37.06,
         "grade": "B",
         "validation_pass": true,
         "strategies": [
@@ -3391,17 +3307,17 @@
         "hold_cap_days": null,
         "capacity": 10,
         "train": {
-          "ending": 4028809.94,
-          "return_pct": 34.29,
-          "cagr_pct": 4.39,
-          "mdd_pct": -23.73,
-          "trades": 446,
-          "win_rate_pct": 37.0,
-          "avg_trade_pct": 0.745,
-          "trades_per_year": 65.0,
+          "ending": 4205819.81,
+          "return_pct": 40.19,
+          "cagr_pct": 5.05,
+          "mdd_pct": -22.5,
+          "trades": 441,
+          "win_rate_pct": 37.64,
+          "avg_trade_pct": 0.841,
+          "trades_per_year": 64.3,
           "max_open": 9,
           "reject_capacity": 0,
-          "reject_duplicate": 1347
+          "reject_duplicate": 1345
         },
         "oos": {
           "ending": 3423719.26,
@@ -3430,42 +3346,42 @@
           "reject_duplicate": 510
         },
         "full": {
-          "ending": 5656699.32,
-          "return_pct": 88.56,
-          "cagr_pct": 7.16,
-          "mdd_pct": -23.73,
-          "trades": 624,
-          "win_rate_pct": 37.98,
-          "avg_trade_pct": 0.866,
-          "trades_per_year": 68.0,
+          "ending": 5905232.18,
+          "return_pct": 96.84,
+          "cagr_pct": 7.66,
+          "mdd_pct": -22.5,
+          "trades": 619,
+          "win_rate_pct": 38.45,
+          "avg_trade_pct": 0.935,
+          "trades_per_year": 67.5,
           "max_open": 9,
           "reject_capacity": 0,
-          "reject_duplicate": 1976
+          "reject_duplicate": 1974
         },
         "ablation": [
           {
             "removed_strategy": "momentum_pullback",
             "removed_strategy_name": "모멘텀 눌림 지속",
-            "return_pct": 86.31,
-            "mdd_pct": -23.73,
-            "trades": 599,
-            "delta_return_pct_points": -2.24
+            "return_pct": 94.5,
+            "mdd_pct": -22.5,
+            "trades": 594,
+            "delta_return_pct_points": -2.34
           },
           {
             "removed_strategy": "sma200_20_squeeze",
             "removed_strategy_name": "SMA200·20 스퀴즈",
-            "return_pct": 101.58,
+            "return_pct": 111.45,
             "mdd_pct": -17.63,
-            "trades": 588,
-            "delta_return_pct_points": 13.03
+            "trades": 583,
+            "delta_return_pct_points": 14.61
           },
           {
             "removed_strategy": "volume_breakout",
             "removed_strategy_name": "거래량 동반 돌파",
-            "return_pct": 81.04,
-            "mdd_pct": -24.72,
-            "trades": 595,
-            "delta_return_pct_points": -7.51
+            "return_pct": 89.0,
+            "mdd_pct": -23.5,
+            "trades": 590,
+            "delta_return_pct_points": -7.84
           },
           {
             "removed_strategy": "donchian_55",
@@ -3473,7 +3389,209 @@
             "return_pct": 20.37,
             "mdd_pct": -22.55,
             "trades": 710,
-            "delta_return_pct_points": -68.19
+            "delta_return_pct_points": -76.47
+          }
+        ]
+      },
+      {
+        "score": 39.87,
+        "grade": "B",
+        "validation_pass": true,
+        "strategies": [
+          "confirmed_pullback",
+          "rsi2_trend_reversion",
+          "momentum_pullback",
+          "volume_breakout",
+          "donchian_55"
+        ],
+        "strategy_names": [
+          "확인형 눌림반등",
+          "RSI2 추세내 과매도",
+          "모멘텀 눌림 지속",
+          "거래량 동반 돌파",
+          "Donchian 55일 돌파"
+        ],
+        "forced_profit_pct": null,
+        "hold_cap_days": null,
+        "capacity": 10,
+        "train": {
+          "ending": 5318488.95,
+          "return_pct": 77.28,
+          "cagr_pct": 8.71,
+          "mdd_pct": -22.94,
+          "trades": 532,
+          "win_rate_pct": 40.98,
+          "avg_trade_pct": 0.696,
+          "trades_per_year": 77.6,
+          "max_open": 10,
+          "reject_capacity": 219,
+          "reject_duplicate": 1384
+        },
+        "oos": {
+          "ending": 3062535.34,
+          "return_pct": 2.08,
+          "cagr_pct": 0.9,
+          "mdd_pct": -19.37,
+          "trades": 222,
+          "win_rate_pct": 38.29,
+          "avg_trade_pct": 0.374,
+          "trades_per_year": 96.1,
+          "max_open": 10,
+          "reject_capacity": 213,
+          "reject_duplicate": 584
+        },
+        "recent": {
+          "ending": 3417575.64,
+          "return_pct": 13.92,
+          "cagr_pct": 6.74,
+          "mdd_pct": -19.37,
+          "trades": 194,
+          "win_rate_pct": 39.69,
+          "avg_trade_pct": 0.622,
+          "trades_per_year": 97.1,
+          "max_open": 10,
+          "reject_capacity": 213,
+          "reject_duplicate": 518
+        },
+        "full": {
+          "ending": 6350353.56,
+          "return_pct": 111.68,
+          "cagr_pct": 8.52,
+          "mdd_pct": -22.94,
+          "trades": 754,
+          "win_rate_pct": 40.45,
+          "avg_trade_pct": 0.714,
+          "trades_per_year": 82.2,
+          "max_open": 10,
+          "reject_capacity": 432,
+          "reject_duplicate": 2006
+        },
+        "ablation": [
+          {
+            "removed_strategy": "confirmed_pullback",
+            "removed_strategy_name": "확인형 눌림반등",
+            "return_pct": 77.69,
+            "mdd_pct": -22.96,
+            "trades": 703,
+            "delta_return_pct_points": -33.99
+          },
+          {
+            "removed_strategy": "rsi2_trend_reversion",
+            "removed_strategy_name": "RSI2 추세내 과매도",
+            "return_pct": 53.83,
+            "mdd_pct": -22.31,
+            "trades": 655,
+            "delta_return_pct_points": -57.85
+          },
+          {
+            "removed_strategy": "momentum_pullback",
+            "removed_strategy_name": "모멘텀 눌림 지속",
+            "return_pct": 110.96,
+            "mdd_pct": -22.95,
+            "trades": 742,
+            "delta_return_pct_points": -0.72
+          },
+          {
+            "removed_strategy": "volume_breakout",
+            "removed_strategy_name": "거래량 동반 돌파",
+            "return_pct": 87.12,
+            "mdd_pct": -22.52,
+            "trades": 728,
+            "delta_return_pct_points": -24.55
+          },
+          {
+            "removed_strategy": "donchian_55",
+            "removed_strategy_name": "Donchian 55일 돌파",
+            "return_pct": -23.05,
+            "mdd_pct": -40.14,
+            "trades": 1003,
+            "delta_return_pct_points": -134.73
+          }
+        ]
+      },
+      {
+        "score": 38.43,
+        "grade": "B",
+        "validation_pass": true,
+        "strategies": [
+          "momentum_pullback",
+          "donchian_55"
+        ],
+        "strategy_names": [
+          "모멘텀 눌림 지속",
+          "Donchian 55일 돌파"
+        ],
+        "forced_profit_pct": null,
+        "hold_cap_days": null,
+        "capacity": 7,
+        "train": {
+          "ending": 3853875.22,
+          "return_pct": 28.46,
+          "cagr_pct": 3.72,
+          "mdd_pct": -18.18,
+          "trades": 386,
+          "win_rate_pct": 36.27,
+          "avg_trade_pct": 0.957,
+          "trades_per_year": 56.3,
+          "max_open": 7,
+          "reject_capacity": 1774,
+          "reject_duplicate": 1145
+        },
+        "oos": {
+          "ending": 3669442.23,
+          "return_pct": 22.31,
+          "cagr_pct": 9.11,
+          "mdd_pct": -17.06,
+          "trades": 147,
+          "win_rate_pct": 40.14,
+          "avg_trade_pct": 1.111,
+          "trades_per_year": 63.6,
+          "max_open": 7,
+          "reject_capacity": 870,
+          "reject_duplicate": 506
+        },
+        "recent": {
+          "ending": 3983822.47,
+          "return_pct": 32.79,
+          "cagr_pct": 15.25,
+          "mdd_pct": -13.98,
+          "trades": 122,
+          "win_rate_pct": 44.26,
+          "avg_trade_pct": 1.687,
+          "trades_per_year": 61.0,
+          "max_open": 7,
+          "reject_capacity": 840,
+          "reject_duplicate": 436
+        },
+        "full": {
+          "ending": 5260234.53,
+          "return_pct": 75.34,
+          "cagr_pct": 6.31,
+          "mdd_pct": -22.17,
+          "trades": 533,
+          "win_rate_pct": 37.9,
+          "avg_trade_pct": 1.175,
+          "trades_per_year": 58.1,
+          "max_open": 7,
+          "reject_capacity": 2962,
+          "reject_duplicate": 1706
+        },
+        "ablation": [
+          {
+            "removed_strategy": "momentum_pullback",
+            "removed_strategy_name": "모멘텀 눌림 지속",
+            "return_pct": 65.77,
+            "mdd_pct": -22.17,
+            "trades": 513,
+            "delta_return_pct_points": -9.58
+          },
+          {
+            "removed_strategy": "donchian_55",
+            "removed_strategy_name": "Donchian 55일 돌파",
+            "return_pct": 19.71,
+            "mdd_pct": -5.51,
+            "trades": 104,
+            "delta_return_pct_points": -55.63
           }
         ]
       }
