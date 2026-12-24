@@ -1,8 +1,8 @@
 {
   "version": 1,
   "ready": true,
-  "generated_at": "2026-12-23T02:56:59+00:00",
-  "pool_generated_at": "2026-12-23T02:56:06+00:00",
+  "generated_at": "2026-12-24T02:59:15+00:00",
+  "pool_generated_at": "2026-12-24T02:57:53+00:00",
   "promotion_status": "research_only",
   "method": {
     "type": "rolling walk-forward regime gate",
@@ -44,20 +44,20 @@
     "entry_timing": "signal-day close regime is known before the strategy's next-session entry",
     "equity": "daily_close_mark_to_market"
   },
-  "available_start": "2017-10-19",
-  "available_end": "2026-12-21",
+  "available_start": "2017-10-26",
+  "available_end": "2026-12-23",
   "latest_market_regime": {
-    "date": "2026-12-21",
+    "date": "2026-12-23",
     "regime": "risk_off",
-    "spy_close": 731.48,
-    "spy_sma200": 736.18,
-    "qqq_close": 677.99,
-    "qqq_sma200": 687.5323
+    "spy_close": 734.44,
+    "spy_sma200": 736.7185,
+    "qqq_close": 677.26,
+    "qqq_sma200": 688.1869
   },
   "candidate_regime_counts": {
-    "risk_on": 28298,
+    "risk_on": 28290,
     "mixed": 958,
-    "risk_off": 1946
+    "risk_off": 1958
   },
   "families": [
     {
@@ -74,9 +74,9 @@
         "gate_helped_folds": 1,
         "median_gated_test_return_pct": -3.52,
         "median_no_gate_test_return_pct": -2.91,
-        "mean_gate_delta_return_pct": 0.17,
+        "mean_gate_delta_return_pct": 0.12,
         "stitched_gated_return_pct": -11.88,
-        "stitched_no_gate_return_pct": -12.59,
+        "stitched_no_gate_return_pct": -12.3,
         "worst_gated_mdd_pct": -22.64,
         "worst_no_gate_mdd_pct": -22.64,
         "total_gated_test_trades": 311,
@@ -96,7 +96,7 @@
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-10-19",
+          "train_start": "2017-10-26",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
@@ -105,17 +105,17 @@
           "selected_gate": "avoid_risk_off",
           "selected_gate_label": "빨간장만 끄기",
           "thresholds": {
-            "donchian_55": 54.390156
+            "donchian_55": 54.390925
           },
           "train": {
             "ending": 4080109.23,
             "return_pct": 36.0,
-            "cagr_pct": 10.08,
+            "cagr_pct": 10.15,
             "mdd_pct": -17.61,
             "trades": 109,
             "win_rate_pct": 33.94,
             "avg_trade_pct": 1.413,
-            "trades_per_year": 34.1,
+            "trades_per_year": 34.3,
             "max_open": 8,
             "underwater_days": 413
           },
@@ -494,7 +494,7 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-21",
+          "test_end": "2026-12-23",
           "selected_intensity": "loose",
           "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "selected_gate": "risk_on_only",
@@ -517,47 +517,47 @@
           "test_gated": {
             "ending": 3257373.28,
             "return_pct": 8.58,
-            "cagr_pct": 8.86,
+            "cagr_pct": 8.81,
             "mdd_pct": -19.35,
             "trades": 70,
             "win_rate_pct": 35.71,
             "avg_trade_pct": 1.892,
-            "trades_per_year": 72.2,
+            "trades_per_year": 71.8,
             "max_open": 10,
-            "underwater_days": 139
+            "underwater_days": 141
           },
           "test_same_quality_no_gate": {
-            "ending": 3171057.97,
-            "return_pct": 5.7,
-            "cagr_pct": 5.89,
+            "ending": 3181572.96,
+            "return_pct": 6.05,
+            "cagr_pct": 6.21,
             "mdd_pct": -20.95,
             "trades": 81,
             "win_rate_pct": 37.04,
-            "avg_trade_pct": 1.516,
-            "trades_per_year": 83.6,
+            "avg_trade_pct": 1.527,
+            "trades_per_year": 83.1,
             "max_open": 10,
-            "underwater_days": 139
+            "underwater_days": 141
           },
-          "test_delta_return_pct": 2.88,
+          "test_delta_return_pct": 2.53,
           "test_delta_mdd_pct": 1.6,
           "test_regime_trade_diagnosis": {
             "risk_on": {
               "label": "초록 · SPY/QQQ 모두 200일선 위",
               "trades": 470,
               "win_rate_pct": 31.7,
-              "avg_trade_pct": 1.97
+              "avg_trade_pct": 1.981
             },
             "mixed": {
               "label": "노랑 · 둘 중 하나만 200일선 위",
               "trades": 5,
               "win_rate_pct": 20.0,
-              "avg_trade_pct": -2.959
+              "avg_trade_pct": -2.976
             },
             "risk_off": {
               "label": "빨강 · SPY/QQQ 모두 200일선 아래",
               "trades": 15,
               "win_rate_pct": 46.67,
-              "avg_trade_pct": -1.135
+              "avg_trade_pct": -1.021
             },
             "unknown": {
               "label": "확인불가",
@@ -585,9 +585,9 @@
         "gate_helped_folds": 1,
         "median_gated_test_return_pct": -2.26,
         "median_no_gate_test_return_pct": -1.96,
-        "mean_gate_delta_return_pct": 0.18,
+        "mean_gate_delta_return_pct": 0.12,
         "stitched_gated_return_pct": -7.22,
-        "stitched_no_gate_return_pct": -8.0,
+        "stitched_no_gate_return_pct": -7.7,
         "worst_gated_mdd_pct": -19.36,
         "worst_no_gate_mdd_pct": -20.96,
         "total_gated_test_trades": 317,
@@ -605,7 +605,7 @@
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-10-19",
+          "train_start": "2017-10-26",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
@@ -615,17 +615,17 @@
           "selected_gate_label": "빨간장만 끄기",
           "thresholds": {
             "momentum_pullback": 56.46942,
-            "donchian_55": 54.390156
+            "donchian_55": 54.390925
           },
           "train": {
             "ending": 4040554.07,
             "return_pct": 34.69,
-            "cagr_pct": 9.75,
+            "cagr_pct": 9.81,
             "mdd_pct": -17.61,
             "trades": 114,
             "win_rate_pct": 33.33,
             "avg_trade_pct": 1.293,
-            "trades_per_year": 35.6,
+            "trades_per_year": 35.8,
             "max_open": 8,
             "underwater_days": 432
           },
@@ -1008,7 +1008,7 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-21",
+          "test_end": "2026-12-23",
           "selected_intensity": "loose",
           "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "selected_gate": "risk_on_only",
@@ -1032,47 +1032,47 @@
           "test_gated": {
             "ending": 3257099.67,
             "return_pct": 8.57,
-            "cagr_pct": 8.85,
+            "cagr_pct": 8.8,
             "mdd_pct": -19.36,
             "trades": 71,
             "win_rate_pct": 35.21,
             "avg_trade_pct": 1.817,
-            "trades_per_year": 73.3,
+            "trades_per_year": 72.8,
             "max_open": 10,
-            "underwater_days": 139
+            "underwater_days": 141
           },
           "test_same_quality_no_gate": {
-            "ending": 3170795.1,
-            "return_pct": 5.69,
-            "cagr_pct": 5.88,
+            "ending": 3181309.2,
+            "return_pct": 6.04,
+            "cagr_pct": 6.21,
             "mdd_pct": -20.96,
             "trades": 82,
             "win_rate_pct": 36.59,
-            "avg_trade_pct": 1.456,
-            "trades_per_year": 84.6,
+            "avg_trade_pct": 1.467,
+            "trades_per_year": 84.1,
             "max_open": 10,
-            "underwater_days": 139
+            "underwater_days": 141
           },
-          "test_delta_return_pct": 2.88,
+          "test_delta_return_pct": 2.53,
           "test_delta_mdd_pct": 1.6,
           "test_regime_trade_diagnosis": {
             "risk_on": {
               "label": "초록 · SPY/QQQ 모두 200일선 위",
               "trades": 479,
               "win_rate_pct": 31.94,
-              "avg_trade_pct": 1.928
+              "avg_trade_pct": 1.939
             },
             "mixed": {
               "label": "노랑 · 둘 중 하나만 200일선 위",
               "trades": 5,
               "win_rate_pct": 20.0,
-              "avg_trade_pct": -2.959
+              "avg_trade_pct": -2.976
             },
             "risk_off": {
               "label": "빨강 · SPY/QQQ 모두 200일선 아래",
               "trades": 15,
               "win_rate_pct": 46.67,
-              "avg_trade_pct": -1.135
+              "avg_trade_pct": -1.021
             },
             "unknown": {
               "label": "확인불가",
@@ -1096,17 +1096,17 @@
       "capacity": 10,
       "summary": {
         "fold_count": 6,
-        "positive_gated_folds": 3,
-        "positive_gated_fold_ratio": 0.5,
+        "positive_gated_folds": 2,
+        "positive_gated_fold_ratio": 0.333,
         "gate_helped_folds": 1,
-        "median_gated_test_return_pct": 1.02,
-        "median_no_gate_test_return_pct": 1.29,
-        "mean_gate_delta_return_pct": 0.48,
-        "stitched_gated_return_pct": 18.43,
-        "stitched_no_gate_return_pct": 15.69,
+        "median_gated_test_return_pct": -1.33,
+        "median_no_gate_test_return_pct": -1.06,
+        "mean_gate_delta_return_pct": 0.51,
+        "stitched_gated_return_pct": 12.74,
+        "stitched_no_gate_return_pct": 9.94,
         "worst_gated_mdd_pct": -15.85,
         "worst_no_gate_mdd_pct": -17.26,
-        "total_gated_test_trades": 320,
+        "total_gated_test_trades": 319,
         "selected_gate_counts": {
           "avoid_risk_off": 2,
           "risk_on_only": 2,
@@ -1121,7 +1121,7 @@
       "folds": [
         {
           "fold": "2021",
-          "train_start": "2017-10-19",
+          "train_start": "2017-10-26",
           "train_end": "2020-12-31",
           "test_start": "2021-01-01",
           "test_end": "2021-12-31",
@@ -1130,54 +1130,54 @@
           "selected_gate": "avoid_risk_off",
           "selected_gate_label": "빨간장만 끄기",
           "thresholds": {
-            "confirmed_pullback": 81.94257,
+            "confirmed_pullback": 82.376374,
             "sma200_20_squeeze": 45.681392,
-            "donchian_55": 54.390156
+            "donchian_55": 54.390925
           },
           "train": {
-            "ending": 3872253.51,
-            "return_pct": 29.08,
-            "cagr_pct": 8.3,
+            "ending": 3885725.63,
+            "return_pct": 29.52,
+            "cagr_pct": 8.47,
             "mdd_pct": -17.89,
-            "trades": 123,
-            "win_rate_pct": 34.96,
-            "avg_trade_pct": 1.366,
-            "trades_per_year": 38.4,
+            "trades": 122,
+            "win_rate_pct": 35.25,
+            "avg_trade_pct": 1.387,
+            "trades_per_year": 38.3,
             "max_open": 8,
             "underwater_days": 449
           },
           "test_gated": {
-            "ending": 3114516.1,
-            "return_pct": 3.82,
-            "cagr_pct": 3.83,
-            "mdd_pct": -8.63,
-            "trades": 59,
-            "win_rate_pct": 38.98,
-            "avg_trade_pct": 0.246,
-            "trades_per_year": 59.2,
+            "ending": 2964859.95,
+            "return_pct": -1.17,
+            "cagr_pct": -1.18,
+            "mdd_pct": -13.46,
+            "trades": 58,
+            "win_rate_pct": 36.21,
+            "avg_trade_pct": -0.118,
+            "trades_per_year": 58.2,
             "max_open": 8,
-            "underwater_days": 199
+            "underwater_days": 201
           },
           "test_same_quality_no_gate": {
-            "ending": 3114516.1,
-            "return_pct": 3.82,
-            "cagr_pct": 3.83,
-            "mdd_pct": -8.63,
-            "trades": 59,
-            "win_rate_pct": 38.98,
-            "avg_trade_pct": 0.246,
-            "trades_per_year": 59.2,
+            "ending": 2964859.95,
+            "return_pct": -1.17,
+            "cagr_pct": -1.18,
+            "mdd_pct": -13.46,
+            "trades": 58,
+            "win_rate_pct": 36.21,
+            "avg_trade_pct": -0.118,
+            "trades_per_year": 58.2,
             "max_open": 8,
-            "underwater_days": 199
+            "underwater_days": 201
           },
           "test_delta_return_pct": 0.0,
           "test_delta_mdd_pct": 0.0,
           "test_regime_trade_diagnosis": {
             "risk_on": {
               "label": "초록 · SPY/QQQ 모두 200일선 위",
-              "trades": 188,
-              "win_rate_pct": 32.98,
-              "avg_trade_pct": -0.696
+              "trades": 187,
+              "win_rate_pct": 32.62,
+              "avg_trade_pct": -0.715
             },
             "mixed": {
               "label": "노랑 · 둘 중 하나만 200일선 위",
@@ -1529,7 +1529,7 @@
           "train_start": "2022-01-01",
           "train_end": "2025-12-31",
           "test_start": "2026-01-01",
-          "test_end": "2026-12-21",
+          "test_end": "2026-12-23",
           "selected_intensity": "loose",
           "selected_intensity_label": "느슨한 엄선 · 상위 50%",
           "selected_gate": "risk_on_only",
@@ -1554,47 +1554,47 @@
           "test_gated": {
             "ending": 3484308.84,
             "return_pct": 16.14,
-            "cagr_pct": 16.7,
+            "cagr_pct": 16.6,
             "mdd_pct": -15.81,
             "trades": 71,
             "win_rate_pct": 38.03,
             "avg_trade_pct": 2.159,
-            "trades_per_year": 73.3,
+            "trades_per_year": 72.8,
             "max_open": 10,
-            "underwater_days": 139
+            "underwater_days": 141
           },
           "test_same_quality_no_gate": {
-            "ending": 3354755.84,
-            "return_pct": 11.83,
-            "cagr_pct": 12.22,
+            "ending": 3349299.03,
+            "return_pct": 11.64,
+            "cagr_pct": 11.96,
             "mdd_pct": -17.26,
             "trades": 82,
-            "win_rate_pct": 39.02,
-            "avg_trade_pct": 1.674,
-            "trades_per_year": 84.6,
+            "win_rate_pct": 37.8,
+            "avg_trade_pct": 1.644,
+            "trades_per_year": 84.1,
             "max_open": 10,
-            "underwater_days": 139
+            "underwater_days": 141
           },
-          "test_delta_return_pct": 4.32,
+          "test_delta_return_pct": 4.5,
           "test_delta_mdd_pct": 1.44,
           "test_regime_trade_diagnosis": {
             "risk_on": {
               "label": "초록 · SPY/QQQ 모두 200일선 위",
               "trades": 492,
               "win_rate_pct": 32.11,
-              "avg_trade_pct": 1.878
+              "avg_trade_pct": 1.888
             },
             "mixed": {
               "label": "노랑 · 둘 중 하나만 200일선 위",
               "trades": 5,
               "win_rate_pct": 20.0,
-              "avg_trade_pct": -2.959
+              "avg_trade_pct": -2.976
             },
             "risk_off": {
               "label": "빨강 · SPY/QQQ 모두 200일선 아래",
               "trades": 16,
-              "win_rate_pct": 50.0,
-              "avg_trade_pct": -1.051
+              "win_rate_pct": 43.75,
+              "avg_trade_pct": -1.159
             },
             "unknown": {
               "label": "확인불가",
