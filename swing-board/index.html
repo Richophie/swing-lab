@@ -441,6 +441,10 @@ function hero(o){
     </div></section>`;
 }
 /* 마지막 추천 날짜가 오래됐는지 (주말 포함 4일 넘게 지나면 경고) */
+/* 휴장일 (화면 안내용, 해마다 손으로 갱신) */
+const HOLI={kr:["2026-12-25","2026-12-31","2027-01-01"],us:["2026-12-25","2027-01-01","2027-01-18","2027-02-15"]};
+const isHoli=(m,today)=>!!today&&HOLI[m].includes(String(today).slice(0,10));
+const holiNote=m=>`오늘은 ${m==="kr"?"한국":"미국"} 증시가 쉬어요. 아래 할 일은 다음 거래일 기준이에요.`;
 function staleDays(asof,today){if(!asof)return 0;const t=today?new Date(today+"T00:00:00"):new Date(),a=new Date(String(asof).slice(0,10)+"T00:00:00");const d=Math.round((t-a)/864e5);return d>4?d:0}
 function todo(items,ctx){
   const G={buy:[],stop:[],time:[],soon:[],hold:[]};items.forEach(x=>G[x.k].push(x));
@@ -498,7 +502,7 @@ function viewKR(k){
   let h=markets()+intro()+hero({m:"kr",n:open.length,slots:k.slots,todo:items.filter(x=>x.k!=="hold").length,realized:k.stats});
   h+=todo(items,{hold:k.hold,dateLabel:k.sessionOpen?"장 열림":"다음 장 기준",buyWhy:"장 마감 가격(종가)으로 사요",buyWhen:"15:20 전",sellWhen:"오늘 종가",
     soonWhy:"보유 기간이 하루 남았어요",soonWhen:"다음 거래일",
-    ...(staleDays(k.asof,k.today)?{notice:`마지막 추천이 ${md(k.asof)}이에요. 그 뒤로 ${staleDays(k.asof,k.today)}일째 새 추천이 안 들어왔어요. 보유·할 일이 실제와 다를 수 있어요.`,noticeTone:"bad",noticeIcon:I.info}:{notice:k.regime?(down?"코스피가 약한 날이라 새로 사지 않고 쉬어요.":"코스피 흐름이 좋아서 새로 살 수 있는 날이에요."):"평일 오후 3시쯤 추천이 나와요. 산 지 5거래일째 팔고, 7% 떨어지면 먼저 팔아요.",noticeTone:k.regime?(down?"bad":"good"):"",noticeIcon:k.regime?(down?I.rain:I.sun):""}),
+    ...(isHoli("kr",k.today)&&!staleDays(k.asof,k.today)?{notice:holiNote("kr"),noticeTone:"",noticeIcon:I.info}:staleDays(k.asof,k.today)?{notice:`마지막 추천이 ${md(k.asof)}이에요. 그 뒤로 ${staleDays(k.asof,k.today)}일째 새 추천이 안 들어왔어요. 보유·할 일이 실제와 다를 수 있어요.`,noticeTone:"bad",noticeIcon:I.info}:{notice:k.regime?(down?"코스피가 약한 날이라 새로 사지 않고 쉬어요.":"코스피 흐름이 좋아서 새로 살 수 있는 날이에요."):"평일 오후 3시쯤 추천이 나와요. 산 지 5거래일째 팔고, 7% 떨어지면 먼저 팔아요.",noticeTone:k.regime?(down?"bad":"good"):"",noticeIcon:k.regime?(down?I.rain:I.sun):""}),
     emptyWhy:down?"":"새 추천이 나오면 여기에 할 일이 생겨요"});
   h+="<!--c2-->"+holdings("kr","11월 16일(월) 오후 3시부터 새 방식으로 추천해요");
   h+=perf(k.stats,"수수료·세금 0.25% 반영",(()=>{const c=(k.closed||[]).slice().sort((a,b)=>String(a.exit_date).localeCompare(String(b.exit_date)));return {m:"kr",rets:c.map(x=>x.ret_net),d0:c.length?c[0].exit_date:"",d1:c.length?c[c.length-1].exit_date:""}})());
@@ -523,7 +527,7 @@ function viewUS(u){
   let h=markets()+intro()+hero({m:"us",n:live.length,todo:items.filter(x=>x.k!=="hold").length,realized:stats});
   h+=todo(items,{hold:u.hold,dateLabel:`${md(u.asof)} 추천`,buyWhy:"미국 장 마감 가격으로 사요",buyWhen:"새벽 5:50 전",sellWhen:"장 마감",
     soonWhy:"추천에서 빠졌거나 기간이 하루 남았어요",soonWhen:"다음 거래일",
-    ...(staleDays(u.asof,u.today)?{notice:`마지막 추천이 ${md(u.asof)}이에요. 그 뒤로 ${staleDays(u.asof,u.today)}일째 새 추천이 안 들어왔어요. 보유·할 일이 실제와 다를 수 있어요.`,noticeTone:"bad",noticeIcon:I.info}:{notice:"매일 상위 5종목을 사고 3거래일째 팔아요. 다시 5위 안에 들면 계속 들고 가요."}),emptyWhy:"새 추천이 나오면 여기에 할 일이 생겨요"});
+    ...(isHoli("us",u.today)&&!staleDays(u.asof,u.today)?{notice:holiNote("us"),noticeTone:"",noticeIcon:I.info}:staleDays(u.asof,u.today)?{notice:`마지막 추천이 ${md(u.asof)}이에요. 그 뒤로 ${staleDays(u.asof,u.today)}일째 새 추천이 안 들어왔어요. 보유·할 일이 실제와 다를 수 있어요.`,noticeTone:"bad",noticeIcon:I.info}:{notice:"매일 상위 5종목을 사고 3거래일째 팔아요. 다시 5위 안에 들면 계속 들고 가요."}),emptyWhy:"새 추천이 나오면 여기에 할 일이 생겨요"});
   h+="<!--c2-->"+holdings("us","평일 새벽에 새 추천이 나와요");
   h+=perf(stats,"수수료 0.2% 반영",(()=>{const c=done.slice().sort((a,b)=>String(a.exitDate).localeCompare(String(b.exitDate)));return {m:"us",rets:c.map(x=>x.ret),d0:c.length?c[0].exitDate:"",d1:c.length?c[c.length-1].exitDate:""}})());
   let a="";
