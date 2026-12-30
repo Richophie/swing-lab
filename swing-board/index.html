@@ -325,6 +325,8 @@ const md=s=>{if(!s)return"";const[,m,d]=s.split("-");return `${+m}월 ${+d}일`}
 const mdS=s=>{if(!s)return"";const[,m,d]=s.split("-");return `${+m}.${+d}`};
 const UNIT={kr:1000000,us:1000};
 const HUES=[[244,72,60],[204,78,50],[160,62,38],[12,76,56],[280,58,58],[30,84,50],[190,70,40],[330,62,56]];
+const US_SHORT={"Advanced Micro Devices":"AMD","International Business Machines":"IBM","Thermo Fisher Scientific":"Thermo Fisher","Regeneron Pharmaceuticals":"Regeneron","Broadridge Financial Solutions":"Broadridge","Cboe Global Markets":"Cboe","Quest Diagnostics":"Quest","Palo Alto Networks":"Palo Alto","Marathon Petroleum":"Marathon Pet."};
+function usName(n){let s=String(n||""),c="";s=s.replace(/\s*\(Class ([A-C])\)/i,(m,x)=>{c=" "+x;return ""});for(let i=0;i<3;i++)s=s.replace(/,?\s+(Technology|Technologies|Inc\.?|Incorporated|Corporation|Corp\.?|Holdings|Company|Co\.|plc|Ltd\.?|Group)$/i,"");return (US_SHORT[s]||s)+c;}
 function mono(name,code){const h=HUES[[...String(code)].reduce((a,c)=>a+c.charCodeAt(0),0)%HUES.length];
   const ch=String(name||code).replace(/^\(주\)/,"").trim();const t=/^[A-Z]{1,5}$/.test(code)?code:ch[0];
   return {bg:`linear-gradient(145deg,hsl(${h[0]} ${h[1]}% ${h[2]+9}%),hsl(${h[0]+20} ${h[1]}% ${h[2]-7}%))`,t,fs:t.length>3?10.5:t.length>2?12:t.length>1?13.5:15};}
@@ -521,10 +523,10 @@ function viewUS(u){
   const live=u.tickers.filter(t=>t.openLots>0).sort((a,b)=>(b.inToday-a.inToday)||((b.avgRet||0)-(a.avgRet||0)));
   const done=u.rows.filter(r=>r.done);
   const stats=done.length?{n:done.length,avg:done.reduce((s,r)=>s+r.ret,0)/done.length,win:done.filter(r=>r.ret>0).length/done.length}:null;
-  const items=live.map(t=>({k:kind(t.act),name:t.code,code:t.code,full:t.name,ret:t.avgRet}));
+  const items=live.map(t=>({k:kind(t.act),name:t.code,code:t.code,full:usName(t.name),ret:t.avgRet}));
   ROWS=live.map(t=>{const lots=t.lots.filter(x=>!x.done).sort((a,b)=>a.date.localeCompare(b.date));
     const avgE=lots.reduce((s,x)=>s+x.entry,0)/lots.length;
-    return {m:"us",k:kind(t.act),name:String(t.name||t.code).replace(/,?\s+(Technology|Technologies|Inc\.?|Corporation|Corp\.?|Holdings)$/i,""),code:t.code,price:t.price,ret:t.avgRet,day:Math.max(...lots.map(x=>x.day)),hold:u.hold,spark:t.spark,base:avgE,
+    return {m:"us",k:kind(t.act),name:usName(t.name||t.code),code:t.code,price:t.price,ret:t.avgRet,day:Math.max(...lots.map(x=>x.day)),hold:u.hold,spark:t.spark,base:avgE,
       sub:lots.length>1?`평균 ${usd(avgE)}`:`매수 ${usd(avgE)}`,lots,inToday:t.inToday,avgE};});
   let h=markets()+intro()+hero({m:"us",n:live.length,todo:items.filter(x=>x.k!=="hold").length,realized:stats});
   h+=todo(items,{hold:u.hold,dateLabel:`${md(u.asof)} 추천`,buyWhy:"미국 장 마감 가격으로 사요",buyWhen:"새벽 5:50 전",sellWhen:"장 마감",
@@ -533,7 +535,7 @@ function viewUS(u){
   h+="<!--c2-->"+holdings("us","평일 새벽에 새 추천이 나와요");
   h+=perf(stats,"수수료 0.2% 반영",(()=>{const c=done.slice().sort((a,b)=>String(a.exitDate).localeCompare(String(b.exitDate)));return {m:"us",rets:c.map(x=>x.ret),d0:c.length?c[0].exitDate:"",d1:c.length?c[c.length-1].exitDate:""}})());
   let a="";
-  if(done.length)a+=acc("최근에 판 종목",sold(done.sort((x,y)=>(y.exitDate||"").localeCompare(x.exitDate||"")).slice(0,15).map(r=>({name:r.name,code:r.code,d0:r.date,d1:r.exitDate,why:"기간 끝",ret:r.ret}))));
+  if(done.length)a+=acc("최근에 판 종목",sold(done.sort((x,y)=>(y.exitDate||"").localeCompare(x.exitDate||"")).slice(0,15).map(r=>({name:usName(r.name),code:r.code,d0:r.date,d1:r.exitDate,why:"기간 끝",ret:r.ret}))));
   a+=acc("종목은 이렇게 골라요",`<ol class="steps"><li>지난 1년 동안 가장 많이 오른 종목 5개를 골라요 (최근 한 달은 빼고 봐요)</li><li>매일 장 마감 직전에 그날의 5종목을 사요</li><li>산 지 3거래일째 되는 날 장 마감 때 팔아요 · 기간 끝</li><li>목표가나 손절 없이 날짜로만 팔아요</li><li>오늘도 5위 안에 들면 사실상 계속 들고 가는 셈이에요</li></ol>`);
   return h+`<section class="block">${a}</section>`;
 }
